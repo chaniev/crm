@@ -1,0 +1,455 @@
+{
+  "schema_version": 5,
+  "runner_version": "5.0",
+  "started_at": "2026-11-29T13:13:11.551189+00:00",
+  "repository": "TASK-234-attendance-text-warning-contrast",
+  "profile": "local",
+  "verification_mode": "final",
+  "requested_check_ids": [],
+  "required_check_ids": [
+    "requirements.agent-instructions",
+    "requirements.architecture-decisions",
+    "requirements.plan-readiness",
+    "requirements.registry",
+    "frontend.install",
+    "frontend.audit",
+    "frontend.check",
+    "frontend.playwright.install",
+    "frontend.attendance-text-contrast",
+    "frontend.attention-secondary-contrast"
+  ],
+  "base": "origin/main",
+  "dry_run": false,
+  "status": "passed",
+  "git": {
+    "head_sha": "4d1ffed435b37558a8dd28ef9c983af997b8e719",
+    "head_tree_sha": "0d10c8ba801df0687bb13b3d91aff2fc8fb81a8e",
+    "base_sha": "228039472ddebfe5fd05e0d21204017f947c2d8a",
+    "merge_base_sha": "228039472ddebfe5fd05e0d21204017f947c2d8a",
+    "branch": "fix/TASK-234-attendance-text-warning-contrast",
+    "working_tree_dirty": false,
+    "base_error": null
+  },
+  "task_contract": {
+    "path": "backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json",
+    "task_id": "TASK-234",
+    "expected_branch": "fix/TASK-234-attendance-text-warning-contrast",
+    "sha256": "094462d30d00c33b94bc30651d5061331528bfae2cb893227e07bf5c6b8dd7c3",
+    "verified_head_sha": "4d1ffed435b37558a8dd28ef9c983af997b8e719",
+    "verified_head_tree_sha": "0d10c8ba801df0687bb13b3d91aff2fc8fb81a8e",
+    "content": "{\n  \"version\": 1,\n  \"task_id\": \"TASK-234\",\n  \"expected_branch\": \"fix/TASK-234-attendance-text-warning-contrast\",\n  \"areas\": [\"frontend\"],\n  \"playwright\": [\n    {\n      \"id\": \"frontend.attendance-text-contrast\",\n      \"spec\": \"e2e/attendance-today-worklist.spec.ts\",\n      \"projects\": [\"chromium\", \"iphone-air-webkit\", \"iphone-17-pro-max-webkit\"],\n      \"timeout_seconds\": 1200\n    },\n    {\n      \"id\": \"frontend.attention-secondary-contrast\",\n      \"spec\": \"e2e/attention-secondary-contrast.spec.ts\",\n      \"projects\": [\"chromium\", \"iphone-air-webkit\", \"iphone-17-pro-max-webkit\"],\n      \"timeout_seconds\": 1200\n    }\n  ]\n}\n",
+    "parsed": {
+      "version": 1,
+      "task_id": "TASK-234",
+      "expected_branch": "fix/TASK-234-attendance-text-warning-contrast",
+      "areas": [
+        "frontend"
+      ],
+      "playwright": [
+        {
+          "id": "frontend.attendance-text-contrast",
+          "spec": "e2e/attendance-today-worklist.spec.ts",
+          "projects": [
+            "chromium",
+            "iphone-air-webkit",
+            "iphone-17-pro-max-webkit"
+          ],
+          "timeout_seconds": 1200
+        },
+        {
+          "id": "frontend.attention-secondary-contrast",
+          "spec": "e2e/attention-secondary-contrast.spec.ts",
+          "projects": [
+            "chromium",
+            "iphone-air-webkit",
+            "iphone-17-pro-max-webkit"
+          ],
+          "timeout_seconds": 1200
+        }
+      ]
+    }
+  },
+  "task_id": "TASK-234",
+  "source_ref": null,
+  "e2e_port": 63122,
+  "github": {},
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "npm": "11.12.1",
+    "python3": "Python 3.9.6"
+  },
+  "changes": [
+    {
+      "status": "A",
+      "paths": [
+        "backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/e2e/attendance-today-worklist.spec.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/e2e/attention-secondary-contrast.spec.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "C053",
+      "paths": [
+        "frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend/e2e/support/readable-text.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/App.css"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceClientRow.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceSaveStatus.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceScreen.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceTodayWorklist.tsx"
+      ],
+      "source": "committed"
+    }
+  ],
+  "changed_paths": [
+    "backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json",
+    "frontend/e2e/attendance-today-worklist.spec.ts",
+    "frontend/e2e/attention-secondary-contrast.spec.ts",
+    "frontend/e2e/support/readable-text.ts",
+    "frontend/src/App.css",
+    "frontend/src/features/attendance/AttendanceClientRow.tsx",
+    "frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+    "frontend/src/features/attendance/AttendanceScreen.tsx",
+    "frontend/src/features/attendance/AttendanceTodayWorklist.tsx"
+  ],
+  "selected_areas": [
+    "requirements",
+    "frontend"
+  ],
+  "reasons": {
+    "requirements": [
+      "repository traceability is validated for every change",
+      "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json"
+    ],
+    "frontend": [
+      "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+      "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+      "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+      "frontend-owned path changed: frontend/src/App.css",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+      "task contract TASK-234 requires frontend"
+    ]
+  },
+  "manual_checks": [],
+  "checks": [
+    {
+      "id": "requirements.agent-instructions",
+      "area": "requirements",
+      "working_directory": ".",
+      "command": [
+        "python3",
+        "scripts/harness/validate_agent_instructions.py"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 60.0,
+      "selection_reasons": [
+        "repository traceability is validated for every change",
+        "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:13:11.675606+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.076,
+      "completed_at": "2026-11-29T13:13:11.752123+00:00"
+    },
+    {
+      "id": "requirements.architecture-decisions",
+      "area": "requirements",
+      "working_directory": ".",
+      "command": [
+        "python3",
+        "scripts/harness/validate_architecture_decisions.py"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 60.0,
+      "selection_reasons": [
+        "repository traceability is validated for every change",
+        "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:13:11.753530+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.078,
+      "completed_at": "2026-11-29T13:13:11.831938+00:00"
+    },
+    {
+      "id": "requirements.plan-readiness",
+      "area": "requirements",
+      "working_directory": ".",
+      "command": [
+        "python3",
+        "scripts/harness/validate_plan_readiness.py"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 60.0,
+      "selection_reasons": [
+        "repository traceability is validated for every change",
+        "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:13:11.833369+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.129,
+      "completed_at": "2026-11-29T13:13:11.962412+00:00"
+    },
+    {
+      "id": "requirements.registry",
+      "area": "requirements",
+      "working_directory": ".",
+      "command": [
+        "python3",
+        "scripts/validate_requirements.py",
+        "--base",
+        "origin/main"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 120.0,
+      "selection_reasons": [
+        "repository traceability is validated for every change",
+        "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:13:11.963672+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.127,
+      "completed_at": "2026-11-29T13:13:12.090256+00:00"
+    },
+    {
+      "id": "frontend.install",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "ci"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 600.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "task contract TASK-234 requires frontend"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:13:12.091566+00:00",
+      "exit_code": 0,
+      "duration_seconds": 62.715,
+      "completed_at": "2026-11-29T13:14:14.807437+00:00"
+    },
+    {
+      "id": "frontend.audit",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "audit"
+      ],
+      "depends_on": [
+        "frontend.install"
+      ],
+      "timeout_seconds": 300.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "task contract TASK-234 requires frontend"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:14:14.809764+00:00",
+      "exit_code": 0,
+      "duration_seconds": 3.509,
+      "completed_at": "2026-11-29T13:14:18.318690+00:00"
+    },
+    {
+      "id": "frontend.check",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "depends_on": [
+        "frontend.install"
+      ],
+      "timeout_seconds": 1800.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "task contract TASK-234 requires frontend"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:14:18.320947+00:00",
+      "exit_code": 0,
+      "duration_seconds": 35.371,
+      "completed_at": "2026-11-29T13:14:53.692225+00:00"
+    },
+    {
+      "id": "frontend.playwright.install",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e:install"
+      ],
+      "depends_on": [
+        "frontend.install"
+      ],
+      "timeout_seconds": 1200.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "task contract TASK-234 requires frontend",
+        "task contract TASK-234 defines this check"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:14:53.693764+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.993,
+      "completed_at": "2026-11-29T13:14:54.686609+00:00"
+    },
+    {
+      "id": "frontend.attendance-text-contrast",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "e2e/attendance-today-worklist.spec.ts",
+        "--project=chromium",
+        "--project=iphone-air-webkit",
+        "--project=iphone-17-pro-max-webkit"
+      ],
+      "depends_on": [
+        "frontend.playwright.install"
+      ],
+      "timeout_seconds": 1200.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "task contract TASK-234 requires frontend",
+        "task contract TASK-234 defines this check"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:14:54.688507+00:00",
+      "exit_code": 0,
+      "duration_seconds": 16.494,
+      "completed_at": "2026-11-29T13:15:11.183158+00:00"
+    },
+    {
+      "id": "frontend.attention-secondary-contrast",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "e2e/attention-secondary-contrast.spec.ts",
+        "--project=chromium",
+        "--project=iphone-air-webkit",
+        "--project=iphone-17-pro-max-webkit"
+      ],
+      "depends_on": [
+        "frontend.playwright.install"
+      ],
+      "timeout_seconds": 1200.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "task contract TASK-234 requires frontend",
+        "task contract TASK-234 defines this check"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:15:11.190479+00:00",
+      "exit_code": 0,
+      "duration_seconds": 6.9,
+      "completed_at": "2026-11-29T13:15:18.090557+00:00"
+    }
+  ],
+  "completed_at": "2026-11-29T13:15:18.091464+00:00"
+}

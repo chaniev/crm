@@ -1,7 +1,7 @@
 # Implementation Plan: TASK-232 Отметить посещение нужного клиента, подтвердить и исправить выбор
 
 ## Metadata
-- source_task: /backlog/implementation/TASK-232-attendance-named-save-feedback.md
+- source_task: /backlog/done/2026-11-29/TASK-232-attendance-named-save-feedback.md
 - requirements: REQ-ATT-001 (changes), REQ-ATT-003 (constrains), REQ-NFR-001 (implements)
 - branch: fix/TASK-232-attendance-named-save-feedback
 - readiness: yes

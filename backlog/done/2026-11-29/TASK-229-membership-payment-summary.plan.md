@@ -1,7 +1,7 @@
 # Implementation Plan: TASK-229 Сверить оплату и период продажи в карточке и истории
 
 ## Metadata
-- source_task: /backlog/implementation/TASK-229-membership-payment-summary.md
+- source_task: /backlog/done/2026-11-29/TASK-229-membership-payment-summary.md
 - requirements: REQ-CLI-001 (changes), REQ-SUB-002 (constrains), REQ-SUB-003 (constrains), REQ-SUB-005 (constrains), REQ-SUB-011 (constrains), REQ-NFR-001 (implements)
 - branch: feature/TASK-229-membership-payment-summary
 - readiness: yes

@@ -1,0 +1,1100 @@
+{
+  "before": {
+    "commit": "228039472ddebfe5fd05e0d21204017f947c2d8a",
+    "profiles": [
+      {
+        "project": "chromium",
+        "theme": "default-green-v1",
+        "screen": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 3.3210672256142577
+          },
+          "participant-hint": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(240,246,243)",
+            "ratio": 3.0334901329850976
+          },
+          "warning-label": {
+            "color": "rgb(230, 119, 0)",
+            "opacity": 1,
+            "background": "rgb(212,208,178)",
+            "ratio": 1.9226042374499033
+          },
+          "warning-reason": {
+            "color": "rgb(201, 138, 46)",
+            "opacity": 1,
+            "background": "rgb(241,247,244)",
+            "ratio": 2.703249511146073
+          },
+          "idle": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(245,249,247)",
+            "ratio": 3.1274724512533827
+          },
+          "pending": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(246,249,247)",
+            "ratio": 3.133176872167572
+          },
+          "saved": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(246,249,248)",
+            "ratio": 3.135135054437689
+          },
+          "denied-client": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,247,246)",
+            "ratio": 3.080952362313684
+          },
+          "denied-lesson": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 2.9086685368641674
+          }
+        }
+      },
+      {
+        "project": "chromium",
+        "theme": "default-green-v1",
+        "screen": [
+          1440,
+          1200
+        ],
+        "viewport": [
+          1440,
+          1200
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 3.3210672256142577
+          },
+          "participant-hint": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 3.0087794513996116
+          },
+          "warning-label": {
+            "color": "rgb(230, 119, 0)",
+            "opacity": 1,
+            "background": "rgb(212,208,178)",
+            "ratio": 1.9226042374499033
+          },
+          "warning-reason": {
+            "color": "rgb(201, 138, 46)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 2.657782244388067
+          },
+          "idle": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(252,253,253)",
+            "ratio": 3.2590061326274937
+          },
+          "pending": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(253,253,253)",
+            "ratio": 3.264927115555806
+          },
+          "saved": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(253,253,253)",
+            "ratio": 3.264927115555806
+          },
+          "denied-client": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(249,251,250)",
+            "ratio": 3.195696148091834
+          },
+          "denied-lesson": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,242,236)",
+            "ratio": 2.9666140482357375
+          }
+        }
+      },
+      {
+        "project": "chromium",
+        "theme": "test-blue-coral-v1",
+        "screen": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 3.3210672256142577
+          },
+          "participant-hint": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(240,245,253)",
+            "ratio": 3.0339350123130853
+          },
+          "warning-label": {
+            "color": "rgb(230, 119, 0)",
+            "opacity": 1,
+            "background": "rgb(212,208,178)",
+            "ratio": 1.9226042374499033
+          },
+          "warning-reason": {
+            "color": "rgb(201, 138, 46)",
+            "opacity": 1,
+            "background": "rgb(241,246,253)",
+            "ratio": 2.701858157691456
+          },
+          "idle": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(245,248,254)",
+            "ratio": 3.1218992745880665
+          },
+          "pending": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(246,249,254)",
+            "ratio": 3.1471050088252044
+          },
+          "saved": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(246,249,254)",
+            "ratio": 3.1471050088252044
+          },
+          "denied-client": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(243,247,254)",
+            "ratio": 3.0911852354090072
+          },
+          "denied-lesson": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 2.9086685368641674
+          }
+        }
+      },
+      {
+        "project": "chromium",
+        "theme": "test-blue-coral-v1",
+        "screen": [
+          1440,
+          1200
+        ],
+        "viewport": [
+          1440,
+          1200
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 3.3210672256142577
+          },
+          "participant-hint": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(239,244,253)",
+            "ratio": 3.009327770929174
+          },
+          "warning-label": {
+            "color": "rgb(230, 119, 0)",
+            "opacity": 1,
+            "background": "rgb(212,208,178)",
+            "ratio": 1.9226042374499033
+          },
+          "warning-reason": {
+            "color": "rgb(201, 138, 46)",
+            "opacity": 1,
+            "background": "rgb(239,245,253)",
+            "ratio": 2.675126596965194
+          },
+          "idle": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(252,253,254)",
+            "ratio": 3.261027497593074
+          },
+          "pending": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(253,253,254)",
+            "ratio": 3.2669484805213864
+          },
+          "saved": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(253,253,254)",
+            "ratio": 3.2669484805213864
+          },
+          "denied-client": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(249,251,253)",
+            "ratio": 3.2016968852392282
+          },
+          "denied-lesson": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,242,236)",
+            "ratio": 2.9666140482357375
+          }
+        }
+      },
+      {
+        "project": "iphone-air-webkit",
+        "theme": "default-green-v1",
+        "screen": [
+          420,
+          912
+        ],
+        "viewport": [
+          420,
+          719
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 3.3210672256142577
+          },
+          "participant-hint": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 3.0087794513996116
+          },
+          "warning-label": {
+            "color": "rgb(230, 119, 0)",
+            "opacity": 1,
+            "background": "rgb(212,208,178)",
+            "ratio": 1.9226042374499033
+          },
+          "warning-reason": {
+            "color": "rgb(201, 138, 46)",
+            "opacity": 1,
+            "background": "rgb(241,245,244)",
+            "ratio": 2.6692552534254377
+          },
+          "idle": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(243,247,245)",
+            "ratio": 3.073372141780123
+          },
+          "pending": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,247,246)",
+            "ratio": 3.080952362313684
+          },
+          "saved": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,247,246)",
+            "ratio": 3.080952362313684
+          },
+          "denied-client": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(241,246,245)",
+            "ratio": 3.0428844750112267
+          },
+          "denied-lesson": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 2.9086685368641674
+          }
+        }
+      },
+      {
+        "project": "iphone-air-webkit",
+        "theme": "test-blue-coral-v1",
+        "screen": [
+          420,
+          912
+        ],
+        "viewport": [
+          420,
+          719
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 3.3210672256142577
+          },
+          "participant-hint": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(239,244,252)",
+            "ratio": 3.007316976162363
+          },
+          "warning-label": {
+            "color": "rgb(230, 119, 0)",
+            "opacity": 1,
+            "background": "rgb(212,208,178)",
+            "ratio": 1.9226042374499033
+          },
+          "warning-reason": {
+            "color": "rgb(201, 138, 46)",
+            "opacity": 1,
+            "background": "rgb(240,245,252)",
+            "ratio": 2.678226995992077
+          },
+          "idle": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(243,246,252)",
+            "ratio": 3.06785943905509
+          },
+          "pending": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,247,252)",
+            "ratio": 3.092796046962741
+          },
+          "saved": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,247,252)",
+            "ratio": 3.092796046962741
+          },
+          "denied-client": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(243,245,253)",
+            "ratio": 3.0506801969553514
+          },
+          "denied-lesson": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 2.9086685368641674
+          }
+        }
+      },
+      {
+        "project": "iphone-17-pro-max-webkit",
+        "theme": "default-green-v1",
+        "screen": [
+          440,
+          956
+        ],
+        "viewport": [
+          440,
+          763
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 3.3210672256142577
+          },
+          "participant-hint": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 3.0087794513996116
+          },
+          "warning-label": {
+            "color": "rgb(230, 119, 0)",
+            "opacity": 1,
+            "background": "rgb(212,208,178)",
+            "ratio": 1.9226042374499033
+          },
+          "warning-reason": {
+            "color": "rgb(201, 138, 46)",
+            "opacity": 1,
+            "background": "rgb(240,245,244)",
+            "ratio": 2.6643516836920287
+          },
+          "idle": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(243,247,245)",
+            "ratio": 3.073372141780123
+          },
+          "pending": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,247,246)",
+            "ratio": 3.080952362313684
+          },
+          "saved": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,247,246)",
+            "ratio": 3.080952362313684
+          },
+          "denied-client": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(241,246,244)",
+            "ratio": 3.040957668133135
+          },
+          "denied-lesson": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 2.9086685368641674
+          }
+        }
+      },
+      {
+        "project": "iphone-17-pro-max-webkit",
+        "theme": "test-blue-coral-v1",
+        "screen": [
+          440,
+          956
+        ],
+        "viewport": [
+          440,
+          763
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 3.3210672256142577
+          },
+          "participant-hint": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(239,244,252)",
+            "ratio": 3.007316976162363
+          },
+          "warning-label": {
+            "color": "rgb(230, 119, 0)",
+            "opacity": 1,
+            "background": "rgb(212,208,178)",
+            "ratio": 1.9226042374499033
+          },
+          "warning-reason": {
+            "color": "rgb(201, 138, 46)",
+            "opacity": 1,
+            "background": "rgb(240,245,252)",
+            "ratio": 2.678226995992077
+          },
+          "idle": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(243,246,252)",
+            "ratio": 3.06785943905509
+          },
+          "pending": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,246,254)",
+            "ratio": 3.0775345700736088
+          },
+          "saved": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(244,246,254)",
+            "ratio": 3.0775345700736088
+          },
+          "denied-client": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(242,245,254)",
+            "ratio": 3.047089244030031
+          },
+          "denied-lesson": {
+            "color": "rgb(134, 142, 150)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 2.9086685368641674
+          }
+        }
+      }
+    ]
+  },
+  "after": {
+    "commit": "4d1ffed435b37558a8dd28ef9c983af997b8e719",
+    "profiles": [
+      {
+        "project": "chromium",
+        "theme": "default-green-v1",
+        "screen": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 7.557378129674007
+          },
+          "participant-hint": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(240,246,243)",
+            "ratio": 6.902971373415443
+          },
+          "warning-label": {
+            "color": "rgb(23, 49, 45)",
+            "opacity": 1,
+            "background": "rgb(241,246,244)",
+            "ratio": 12.703599612089159
+          },
+          "warning-reason": {
+            "color": "rgb(138, 90, 17)",
+            "opacity": 1,
+            "background": "rgb(241,247,244)",
+            "ratio": 5.449062600681879
+          },
+          "idle": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(245,249,247)",
+            "ratio": 7.116836335611573
+          },
+          "pending": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(245,249,247)",
+            "ratio": 7.116836335611573
+          },
+          "saved": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(246,249,248)",
+            "ratio": 7.134273257476573
+          },
+          "denied-client": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(243,248,246)",
+            "ratio": 7.0422752079043
+          },
+          "denied-lesson": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 6.618928944716686
+          }
+        }
+      },
+      {
+        "project": "chromium",
+        "theme": "default-green-v1",
+        "screen": [
+          1440,
+          1200
+        ],
+        "viewport": [
+          1440,
+          1200
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 7.557378129674007
+          },
+          "participant-hint": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 6.846740062244393
+          },
+          "warning-label": {
+            "color": "rgb(23, 49, 45)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 12.569175122758905
+          },
+          "warning-reason": {
+            "color": "rgb(138, 90, 17)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 5.357412169663679
+          },
+          "idle": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(252,253,253)",
+            "ratio": 7.41615269972051
+          },
+          "pending": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(253,253,253)",
+            "ratio": 7.429626412791864
+          },
+          "saved": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(253,253,253)",
+            "ratio": 7.429626412791864
+          },
+          "denied-client": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(249,251,250)",
+            "ratio": 7.272085308121324
+          },
+          "denied-lesson": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(244,242,236)",
+            "ratio": 6.750789009750836
+          }
+        }
+      },
+      {
+        "project": "chromium",
+        "theme": "test-blue-coral-v1",
+        "screen": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 7.557378129674007
+          },
+          "participant-hint": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(240,245,253)",
+            "ratio": 6.903983735127891
+          },
+          "warning-label": {
+            "color": "rgb(23, 49, 45)",
+            "opacity": 1,
+            "background": "rgb(241,246,253)",
+            "ratio": 12.777618788215548
+          },
+          "warning-reason": {
+            "color": "rgb(138, 90, 17)",
+            "opacity": 1,
+            "background": "rgb(241,246,253)",
+            "ratio": 5.446257986441639
+          },
+          "idle": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(245,248,254)",
+            "ratio": 7.1041540860267345
+          },
+          "pending": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(245,249,254)",
+            "ratio": 7.148531025364211
+          },
+          "saved": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(246,249,254)",
+            "ratio": 7.161511932684261
+          },
+          "denied-client": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(243,247,254)",
+            "ratio": 7.034261611048953
+          },
+          "denied-lesson": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 6.618928944716686
+          }
+        }
+      },
+      {
+        "project": "chromium",
+        "theme": "test-blue-coral-v1",
+        "screen": [
+          1440,
+          1200
+        ],
+        "viewport": [
+          1440,
+          1200
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 7.557378129674007
+          },
+          "participant-hint": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(239,244,253)",
+            "ratio": 6.847987811157402
+          },
+          "warning-label": {
+            "color": "rgb(23, 49, 45)",
+            "opacity": 1,
+            "background": "rgb(239,244,253)",
+            "ratio": 12.57146572740495
+          },
+          "warning-reason": {
+            "color": "rgb(138, 90, 17)",
+            "opacity": 1,
+            "background": "rgb(239,245,253)",
+            "ratio": 5.392373967518955
+          },
+          "idle": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(252,253,254)",
+            "ratio": 7.420752491999676
+          },
+          "pending": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(253,253,254)",
+            "ratio": 7.434226205071028
+          },
+          "saved": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(253,253,254)",
+            "ratio": 7.434226205071028
+          },
+          "denied-client": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(249,251,253)",
+            "ratio": 7.285740508874223
+          },
+          "denied-lesson": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(244,242,236)",
+            "ratio": 6.750789009750836
+          }
+        }
+      },
+      {
+        "project": "iphone-air-webkit",
+        "theme": "default-green-v1",
+        "screen": [
+          420,
+          912
+        ],
+        "viewport": [
+          420,
+          719
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 7.557378129674007
+          },
+          "participant-hint": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 6.846740062244393
+          },
+          "warning-label": {
+            "color": "rgb(23, 49, 45)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 12.569175122758905
+          },
+          "warning-reason": {
+            "color": "rgb(138, 90, 17)",
+            "opacity": 1,
+            "background": "rgb(240,245,244)",
+            "ratio": 5.370654486316679
+          },
+          "idle": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(243,247,245)",
+            "ratio": 6.993726362868946
+          },
+          "pending": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(244,247,246)",
+            "ratio": 7.0109758158268995
+          },
+          "saved": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(244,247,246)",
+            "ratio": 7.0109758158268995
+          },
+          "denied-client": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,246,244)",
+            "ratio": 6.919964400950414
+          },
+          "denied-lesson": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 6.618928944716686
+          }
+        }
+      },
+      {
+        "project": "iphone-air-webkit",
+        "theme": "test-blue-coral-v1",
+        "screen": [
+          420,
+          912
+        ],
+        "viewport": [
+          420,
+          719
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 7.557378129674007
+          },
+          "participant-hint": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(239,244,252)",
+            "ratio": 6.843412072287451
+          },
+          "warning-label": {
+            "color": "rgb(23, 49, 45)",
+            "opacity": 1,
+            "background": "rgb(239,244,252)",
+            "ratio": 12.563065632958606
+          },
+          "warning-reason": {
+            "color": "rgb(138, 90, 17)",
+            "opacity": 1,
+            "background": "rgb(240,245,252)",
+            "ratio": 5.398623582404639
+          },
+          "idle": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(243,246,252)",
+            "ratio": 6.981181727009654
+          },
+          "pending": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(244,247,252)",
+            "ratio": 7.037927153231696
+          },
+          "saved": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(244,247,252)",
+            "ratio": 7.037927153231696
+          },
+          "denied-client": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(242,245,252)",
+            "ratio": 6.92474180554022
+          },
+          "denied-lesson": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 6.618928944716686
+          }
+        }
+      },
+      {
+        "project": "iphone-17-pro-max-webkit",
+        "theme": "default-green-v1",
+        "screen": [
+          440,
+          956
+        ],
+        "viewport": [
+          440,
+          763
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 7.557378129674007
+          },
+          "participant-hint": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 6.846740062244393
+          },
+          "warning-label": {
+            "color": "rgb(23, 49, 45)",
+            "opacity": 1,
+            "background": "rgb(239,245,243)",
+            "ratio": 12.569175122758905
+          },
+          "warning-reason": {
+            "color": "rgb(138, 90, 17)",
+            "opacity": 1,
+            "background": "rgb(240,246,243)",
+            "ratio": 5.40141184075462
+          },
+          "idle": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(243,247,245)",
+            "ratio": 6.993726362868946
+          },
+          "pending": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(244,247,245)",
+            "ratio": 7.006567436200806
+          },
+          "saved": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(244,247,246)",
+            "ratio": 7.0109758158268995
+          },
+          "denied-client": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,246,244)",
+            "ratio": 6.919964400950414
+          },
+          "denied-lesson": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 6.618928944716686
+          }
+        }
+      },
+      {
+        "project": "iphone-17-pro-max-webkit",
+        "theme": "test-blue-coral-v1",
+        "screen": [
+          440,
+          956
+        ],
+        "viewport": [
+          440,
+          763
+        ],
+        "measurements": {
+          "trainer": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(255,255,255)",
+            "ratio": 7.557378129674007
+          },
+          "participant-hint": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(239,244,252)",
+            "ratio": 6.843412072287451
+          },
+          "warning-label": {
+            "color": "rgb(23, 49, 45)",
+            "opacity": 1,
+            "background": "rgb(239,244,252)",
+            "ratio": 12.563065632958606
+          },
+          "warning-reason": {
+            "color": "rgb(138, 90, 17)",
+            "opacity": 1,
+            "background": "rgb(240,245,252)",
+            "ratio": 5.398623582404639
+          },
+          "idle": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(243,246,252)",
+            "ratio": 6.981181727009654
+          },
+          "pending": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(245,246,254)",
+            "ratio": 7.016109267727291
+          },
+          "saved": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(245,246,254)",
+            "ratio": 7.016109267727291
+          },
+          "denied-client": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,245,253)",
+            "ratio": 6.9166158713432
+          },
+          "denied-lesson": {
+            "color": "rgb(75, 85, 99)",
+            "opacity": 1,
+            "background": "rgb(241,240,234)",
+            "ratio": 6.618928944716686
+          }
+        }
+      }
+    ]
+  }
+}

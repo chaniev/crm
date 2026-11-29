@@ -1,0 +1,1012 @@
+{
+  "schema_version": 5,
+  "runner_version": "5.0",
+  "started_at": "2026-11-29T13:31:58.608701+00:00",
+  "repository": "TASK-235-attendance-roster-compact-marking",
+  "profile": "local",
+  "verification_mode": "final",
+  "requested_check_ids": [],
+  "required_check_ids": [
+    "requirements.agent-instructions",
+    "requirements.architecture-decisions",
+    "requirements.plan-readiness",
+    "requirements.registry",
+    "frontend.install",
+    "frontend.audit",
+    "frontend.check",
+    "frontend.playwright.install",
+    "frontend.attendance-roster-geometry",
+    "frontend.attendance-profile-return"
+  ],
+  "base": "origin/main",
+  "dry_run": false,
+  "status": "passed",
+  "git": {
+    "head_sha": "969fedcd05e6aa10c4c4c345ad466ffd4e52dd2c",
+    "head_tree_sha": "7c156934234fb90994fc70f49ab0508211f9885b",
+    "base_sha": "228039472ddebfe5fd05e0d21204017f947c2d8a",
+    "merge_base_sha": "228039472ddebfe5fd05e0d21204017f947c2d8a",
+    "branch": "feature/TASK-235-attendance-roster-compact-marking",
+    "working_tree_dirty": false,
+    "base_error": null
+  },
+  "task_contract": {
+    "path": "backlog/implementation/TASK-235-verification-contract.json",
+    "task_id": "TASK-235",
+    "expected_branch": "feature/TASK-235-attendance-roster-compact-marking",
+    "sha256": "81c07bc0c1046bd4ec50b0ff250c2e30c3f8252f9c3141a07831237149b14cda",
+    "verified_head_sha": "969fedcd05e6aa10c4c4c345ad466ffd4e52dd2c",
+    "verified_head_tree_sha": "7c156934234fb90994fc70f49ab0508211f9885b",
+    "content": "{\n  \"version\": 1,\n  \"task_id\": \"TASK-235\",\n  \"expected_branch\": \"feature/TASK-235-attendance-roster-compact-marking\",\n  \"areas\": [\"frontend\"],\n  \"playwright\": [\n    {\n      \"id\": \"frontend.attendance-roster-geometry\",\n      \"spec\": \"e2e/attendance-today-worklist.spec.ts\",\n      \"projects\": [\"chromium\", \"iphone-air-webkit\", \"iphone-17-pro-max-webkit\"]\n    },\n    {\n      \"id\": \"frontend.attendance-profile-return\",\n      \"spec\": \"e2e/client-profile-context-navigation.spec.ts\",\n      \"projects\": [\"chromium\", \"iphone-air-webkit\", \"iphone-17-pro-max-webkit\"]\n    }\n  ]\n}\n",
+    "parsed": {
+      "version": 1,
+      "task_id": "TASK-235",
+      "expected_branch": "feature/TASK-235-attendance-roster-compact-marking",
+      "areas": [
+        "frontend"
+      ],
+      "playwright": [
+        {
+          "id": "frontend.attendance-roster-geometry",
+          "spec": "e2e/attendance-today-worklist.spec.ts",
+          "projects": [
+            "chromium",
+            "iphone-air-webkit",
+            "iphone-17-pro-max-webkit"
+          ]
+        },
+        {
+          "id": "frontend.attendance-profile-return",
+          "spec": "e2e/client-profile-context-navigation.spec.ts",
+          "projects": [
+            "chromium",
+            "iphone-air-webkit",
+            "iphone-17-pro-max-webkit"
+          ]
+        }
+      ]
+    }
+  },
+  "task_id": "TASK-235",
+  "source_ref": null,
+  "e2e_port": 3235,
+  "github": {},
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "npm": "11.12.1",
+    "python3": "Python 3.9.6"
+  },
+  "changes": [
+    {
+      "status": "A",
+      "paths": [
+        "backlog/implementation/TASK-228-verification-contract.json"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "backlog/implementation/TASK-229-verification-contract.json"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "backlog/implementation/TASK-232-verification-contract.json"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "backlog/implementation/TASK-235-verification-contract.json"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "backlog/implementation/TASK-236-attendance-membership-warning-meaning.verification-contract.json"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/e2e/attendance-today-worklist.spec.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/e2e/attendance.spec.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/e2e/attention-secondary-contrast.spec.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/e2e/client-profile-context-navigation.spec.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "frontend/e2e/membership-payment-summary.spec.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/e2e/membership-sale-pricing.spec.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "frontend/e2e/support/readable-text.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/playwright.config.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/App.css"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/App.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/app/RouteViewport.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/app/useAppReturnNavigation.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/app/useAppRoute.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceClientRow.test.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceClientRow.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceSaveStatus.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceScreen.test.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceScreen.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceStateControl.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/AttendanceTodayWorklist.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attendance/attendanceLessonContext.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "frontend/src/features/attendance/attendanceMarking.css"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "A",
+      "paths": [
+        "frontend/src/features/attendance/attendanceStateLabels.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attention/AttentionDashboard.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/attention/AttentionPanel.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/ClientDetailScreen.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/ClientManagement.formatting.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/ClientManagement.test.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/clientProfileReturnState.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/membership/ClientMembershipSection.css"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/membership/ClientMembershipSection.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/membership/MembershipHistory.tsx"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/features/clients/membership/membershipForms.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/lib/api/attendance.test.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/lib/api/attendance.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/lib/appRoutes.test.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/lib/appRoutes.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/resources/client-detail-tabs.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/resources/fe-4-attendance.ts"
+      ],
+      "source": "committed"
+    },
+    {
+      "status": "M",
+      "paths": [
+        "frontend/src/resources/fe-7-client-membership.ts"
+      ],
+      "source": "committed"
+    }
+  ],
+  "changed_paths": [
+    "backlog/implementation/TASK-228-verification-contract.json",
+    "backlog/implementation/TASK-229-verification-contract.json",
+    "backlog/implementation/TASK-232-verification-contract.json",
+    "backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json",
+    "backlog/implementation/TASK-235-verification-contract.json",
+    "backlog/implementation/TASK-236-attendance-membership-warning-meaning.verification-contract.json",
+    "frontend/e2e/attendance-today-worklist.spec.ts",
+    "frontend/e2e/attendance.spec.ts",
+    "frontend/e2e/attention-secondary-contrast.spec.ts",
+    "frontend/e2e/client-profile-context-navigation.spec.ts",
+    "frontend/e2e/membership-payment-summary.spec.ts",
+    "frontend/e2e/membership-sale-pricing.spec.ts",
+    "frontend/e2e/support/readable-text.ts",
+    "frontend/playwright.config.ts",
+    "frontend/src/App.css",
+    "frontend/src/App.tsx",
+    "frontend/src/app/RouteViewport.tsx",
+    "frontend/src/app/useAppReturnNavigation.ts",
+    "frontend/src/app/useAppRoute.ts",
+    "frontend/src/features/attendance/AttendanceClientRow.test.tsx",
+    "frontend/src/features/attendance/AttendanceClientRow.tsx",
+    "frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+    "frontend/src/features/attendance/AttendanceScreen.test.tsx",
+    "frontend/src/features/attendance/AttendanceScreen.tsx",
+    "frontend/src/features/attendance/AttendanceStateControl.tsx",
+    "frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+    "frontend/src/features/attendance/attendanceLessonContext.ts",
+    "frontend/src/features/attendance/attendanceMarking.css",
+    "frontend/src/features/attendance/attendanceStateLabels.ts",
+    "frontend/src/features/attention/AttentionDashboard.tsx",
+    "frontend/src/features/attention/AttentionPanel.tsx",
+    "frontend/src/features/clients/ClientDetailScreen.tsx",
+    "frontend/src/features/clients/ClientManagement.formatting.ts",
+    "frontend/src/features/clients/ClientManagement.test.tsx",
+    "frontend/src/features/clients/clientProfileReturnState.ts",
+    "frontend/src/features/clients/membership/ClientMembershipSection.css",
+    "frontend/src/features/clients/membership/ClientMembershipSection.tsx",
+    "frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx",
+    "frontend/src/features/clients/membership/MembershipHistory.tsx",
+    "frontend/src/features/clients/membership/membershipForms.ts",
+    "frontend/src/lib/api/attendance.test.ts",
+    "frontend/src/lib/api/attendance.ts",
+    "frontend/src/lib/appRoutes.test.ts",
+    "frontend/src/lib/appRoutes.ts",
+    "frontend/src/resources/client-detail-tabs.ts",
+    "frontend/src/resources/fe-4-attendance.ts",
+    "frontend/src/resources/fe-7-client-membership.ts"
+  ],
+  "selected_areas": [
+    "requirements",
+    "frontend"
+  ],
+  "reasons": {
+    "requirements": [
+      "repository traceability is validated for every change",
+      "documentation or instructions changed: backlog/implementation/TASK-228-verification-contract.json",
+      "documentation or instructions changed: backlog/implementation/TASK-229-verification-contract.json",
+      "documentation or instructions changed: backlog/implementation/TASK-232-verification-contract.json",
+      "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json",
+      "documentation or instructions changed: backlog/implementation/TASK-235-verification-contract.json",
+      "documentation or instructions changed: backlog/implementation/TASK-236-attendance-membership-warning-meaning.verification-contract.json"
+    ],
+    "frontend": [
+      "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+      "frontend-owned path changed: frontend/e2e/attendance.spec.ts",
+      "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+      "frontend-owned path changed: frontend/e2e/client-profile-context-navigation.spec.ts",
+      "frontend-owned path changed: frontend/e2e/membership-payment-summary.spec.ts",
+      "frontend-owned path changed: frontend/e2e/membership-sale-pricing.spec.ts",
+      "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+      "frontend-owned path changed: frontend/playwright.config.ts",
+      "frontend-owned path changed: frontend/src/App.css",
+      "frontend-owned path changed: frontend/src/App.tsx",
+      "frontend-owned path changed: frontend/src/app/RouteViewport.tsx",
+      "frontend-owned path changed: frontend/src/app/useAppReturnNavigation.ts",
+      "frontend-owned path changed: frontend/src/app/useAppRoute.ts",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.test.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.test.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceStateControl.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+      "frontend-owned path changed: frontend/src/features/attendance/attendanceLessonContext.ts",
+      "frontend-owned path changed: frontend/src/features/attendance/attendanceMarking.css",
+      "frontend-owned path changed: frontend/src/features/attendance/attendanceStateLabels.ts",
+      "frontend-owned path changed: frontend/src/features/attention/AttentionDashboard.tsx",
+      "frontend-owned path changed: frontend/src/features/attention/AttentionPanel.tsx",
+      "frontend-owned path changed: frontend/src/features/clients/ClientDetailScreen.tsx",
+      "frontend-owned path changed: frontend/src/features/clients/ClientManagement.formatting.ts",
+      "frontend-owned path changed: frontend/src/features/clients/ClientManagement.test.tsx",
+      "frontend-owned path changed: frontend/src/features/clients/clientProfileReturnState.ts",
+      "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.css",
+      "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.tsx",
+      "frontend-owned path changed: frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx",
+      "frontend-owned path changed: frontend/src/features/clients/membership/MembershipHistory.tsx",
+      "frontend-owned path changed: frontend/src/features/clients/membership/membershipForms.ts",
+      "frontend-owned path changed: frontend/src/lib/api/attendance.test.ts",
+      "frontend-owned path changed: frontend/src/lib/api/attendance.ts",
+      "frontend-owned path changed: frontend/src/lib/appRoutes.test.ts",
+      "frontend-owned path changed: frontend/src/lib/appRoutes.ts",
+      "frontend-owned path changed: frontend/src/resources/client-detail-tabs.ts",
+      "frontend-owned path changed: frontend/src/resources/fe-4-attendance.ts",
+      "frontend-owned path changed: frontend/src/resources/fe-7-client-membership.ts",
+      "task contract TASK-235 requires frontend"
+    ]
+  },
+  "manual_checks": [],
+  "checks": [
+    {
+      "id": "requirements.agent-instructions",
+      "area": "requirements",
+      "working_directory": ".",
+      "command": [
+        "python3",
+        "scripts/harness/validate_agent_instructions.py"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 60.0,
+      "selection_reasons": [
+        "repository traceability is validated for every change",
+        "documentation or instructions changed: backlog/implementation/TASK-228-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-229-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-232-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-235-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-236-attendance-membership-warning-meaning.verification-contract.json"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:31:58.694091+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.043,
+      "completed_at": "2026-11-29T13:31:58.737471+00:00"
+    },
+    {
+      "id": "requirements.architecture-decisions",
+      "area": "requirements",
+      "working_directory": ".",
+      "command": [
+        "python3",
+        "scripts/harness/validate_architecture_decisions.py"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 60.0,
+      "selection_reasons": [
+        "repository traceability is validated for every change",
+        "documentation or instructions changed: backlog/implementation/TASK-228-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-229-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-232-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-235-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-236-attendance-membership-warning-meaning.verification-contract.json"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:31:58.738411+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.044,
+      "completed_at": "2026-11-29T13:31:58.782811+00:00"
+    },
+    {
+      "id": "requirements.plan-readiness",
+      "area": "requirements",
+      "working_directory": ".",
+      "command": [
+        "python3",
+        "scripts/harness/validate_plan_readiness.py"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 60.0,
+      "selection_reasons": [
+        "repository traceability is validated for every change",
+        "documentation or instructions changed: backlog/implementation/TASK-228-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-229-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-232-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-235-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-236-attendance-membership-warning-meaning.verification-contract.json"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:31:58.783952+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.135,
+      "completed_at": "2026-11-29T13:31:58.918834+00:00"
+    },
+    {
+      "id": "requirements.registry",
+      "area": "requirements",
+      "working_directory": ".",
+      "command": [
+        "python3",
+        "scripts/validate_requirements.py",
+        "--base",
+        "origin/main"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 120.0,
+      "selection_reasons": [
+        "repository traceability is validated for every change",
+        "documentation or instructions changed: backlog/implementation/TASK-228-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-229-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-232-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-234-attendance-text-warning-contrast.verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-235-verification-contract.json",
+        "documentation or instructions changed: backlog/implementation/TASK-236-attendance-membership-warning-meaning.verification-contract.json"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:31:58.920141+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.141,
+      "completed_at": "2026-11-29T13:31:59.061132+00:00"
+    },
+    {
+      "id": "frontend.install",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "ci"
+      ],
+      "depends_on": [],
+      "timeout_seconds": 600.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attendance.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/client-profile-context-navigation.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-payment-summary.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-sale-pricing.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/playwright.config.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/App.tsx",
+        "frontend-owned path changed: frontend/src/app/RouteViewport.tsx",
+        "frontend-owned path changed: frontend/src/app/useAppReturnNavigation.ts",
+        "frontend-owned path changed: frontend/src/app/useAppRoute.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceStateControl.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceLessonContext.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceMarking.css",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceStateLabels.ts",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionDashboard.tsx",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientDetailScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.formatting.ts",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.test.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/clientProfileReturnState.ts",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.css",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipHistory.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/membershipForms.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.test.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.test.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.ts",
+        "frontend-owned path changed: frontend/src/resources/client-detail-tabs.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-4-attendance.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-7-client-membership.ts",
+        "task contract TASK-235 requires frontend"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:31:59.062256+00:00",
+      "exit_code": 0,
+      "duration_seconds": 12.279,
+      "completed_at": "2026-11-29T13:32:11.341463+00:00"
+    },
+    {
+      "id": "frontend.audit",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "audit"
+      ],
+      "depends_on": [
+        "frontend.install"
+      ],
+      "timeout_seconds": 300.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attendance.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/client-profile-context-navigation.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-payment-summary.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-sale-pricing.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/playwright.config.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/App.tsx",
+        "frontend-owned path changed: frontend/src/app/RouteViewport.tsx",
+        "frontend-owned path changed: frontend/src/app/useAppReturnNavigation.ts",
+        "frontend-owned path changed: frontend/src/app/useAppRoute.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceStateControl.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceLessonContext.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceMarking.css",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceStateLabels.ts",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionDashboard.tsx",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientDetailScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.formatting.ts",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.test.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/clientProfileReturnState.ts",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.css",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipHistory.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/membershipForms.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.test.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.test.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.ts",
+        "frontend-owned path changed: frontend/src/resources/client-detail-tabs.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-4-attendance.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-7-client-membership.ts",
+        "task contract TASK-235 requires frontend"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:32:11.344126+00:00",
+      "exit_code": 0,
+      "duration_seconds": 1.296,
+      "completed_at": "2026-11-29T13:32:12.639982+00:00"
+    },
+    {
+      "id": "frontend.check",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "depends_on": [
+        "frontend.install"
+      ],
+      "timeout_seconds": 1800.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attendance.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/client-profile-context-navigation.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-payment-summary.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-sale-pricing.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/playwright.config.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/App.tsx",
+        "frontend-owned path changed: frontend/src/app/RouteViewport.tsx",
+        "frontend-owned path changed: frontend/src/app/useAppReturnNavigation.ts",
+        "frontend-owned path changed: frontend/src/app/useAppRoute.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceStateControl.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceLessonContext.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceMarking.css",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceStateLabels.ts",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionDashboard.tsx",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientDetailScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.formatting.ts",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.test.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/clientProfileReturnState.ts",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.css",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipHistory.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/membershipForms.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.test.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.test.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.ts",
+        "frontend-owned path changed: frontend/src/resources/client-detail-tabs.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-4-attendance.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-7-client-membership.ts",
+        "task contract TASK-235 requires frontend"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:32:12.641906+00:00",
+      "exit_code": 0,
+      "duration_seconds": 26.348,
+      "completed_at": "2026-11-29T13:32:38.990110+00:00"
+    },
+    {
+      "id": "frontend.playwright.install",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e:install"
+      ],
+      "depends_on": [
+        "frontend.install"
+      ],
+      "timeout_seconds": 1200.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attendance.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/client-profile-context-navigation.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-payment-summary.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-sale-pricing.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/playwright.config.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/App.tsx",
+        "frontend-owned path changed: frontend/src/app/RouteViewport.tsx",
+        "frontend-owned path changed: frontend/src/app/useAppReturnNavigation.ts",
+        "frontend-owned path changed: frontend/src/app/useAppRoute.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceStateControl.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceLessonContext.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceMarking.css",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceStateLabels.ts",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionDashboard.tsx",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientDetailScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.formatting.ts",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.test.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/clientProfileReturnState.ts",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.css",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipHistory.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/membershipForms.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.test.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.test.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.ts",
+        "frontend-owned path changed: frontend/src/resources/client-detail-tabs.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-4-attendance.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-7-client-membership.ts",
+        "task contract TASK-235 requires frontend",
+        "task contract TASK-235 defines this check"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:32:38.991460+00:00",
+      "exit_code": 0,
+      "duration_seconds": 0.479,
+      "completed_at": "2026-11-29T13:32:39.470876+00:00"
+    },
+    {
+      "id": "frontend.attendance-roster-geometry",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "e2e/attendance-today-worklist.spec.ts",
+        "--project=chromium",
+        "--project=iphone-air-webkit",
+        "--project=iphone-17-pro-max-webkit"
+      ],
+      "depends_on": [
+        "frontend.playwright.install"
+      ],
+      "timeout_seconds": 1800.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attendance.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/client-profile-context-navigation.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-payment-summary.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-sale-pricing.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/playwright.config.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/App.tsx",
+        "frontend-owned path changed: frontend/src/app/RouteViewport.tsx",
+        "frontend-owned path changed: frontend/src/app/useAppReturnNavigation.ts",
+        "frontend-owned path changed: frontend/src/app/useAppRoute.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceStateControl.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceLessonContext.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceMarking.css",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceStateLabels.ts",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionDashboard.tsx",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientDetailScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.formatting.ts",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.test.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/clientProfileReturnState.ts",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.css",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipHistory.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/membershipForms.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.test.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.test.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.ts",
+        "frontend-owned path changed: frontend/src/resources/client-detail-tabs.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-4-attendance.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-7-client-membership.ts",
+        "task contract TASK-235 requires frontend",
+        "task contract TASK-235 defines this check"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:32:39.472051+00:00",
+      "exit_code": 0,
+      "duration_seconds": 17.781,
+      "completed_at": "2026-11-29T13:32:57.253563+00:00"
+    },
+    {
+      "id": "frontend.attendance-profile-return",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "e2e/client-profile-context-navigation.spec.ts",
+        "--project=chromium",
+        "--project=iphone-air-webkit",
+        "--project=iphone-17-pro-max-webkit"
+      ],
+      "depends_on": [
+        "frontend.playwright.install"
+      ],
+      "timeout_seconds": 1800.0,
+      "selection_reasons": [
+        "frontend-owned path changed: frontend/e2e/attendance-today-worklist.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attendance.spec.ts",
+        "frontend-owned path changed: frontend/e2e/attention-secondary-contrast.spec.ts",
+        "frontend-owned path changed: frontend/e2e/client-profile-context-navigation.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-payment-summary.spec.ts",
+        "frontend-owned path changed: frontend/e2e/membership-sale-pricing.spec.ts",
+        "frontend-owned path changed: frontend/e2e/support/readable-text.ts",
+        "frontend-owned path changed: frontend/playwright.config.ts",
+        "frontend-owned path changed: frontend/src/App.css",
+        "frontend-owned path changed: frontend/src/App.tsx",
+        "frontend-owned path changed: frontend/src/app/RouteViewport.tsx",
+        "frontend-owned path changed: frontend/src/app/useAppReturnNavigation.ts",
+        "frontend-owned path changed: frontend/src/app/useAppRoute.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceClientRow.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceSaveStatus.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.test.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceStateControl.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/AttendanceTodayWorklist.tsx",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceLessonContext.ts",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceMarking.css",
+        "frontend-owned path changed: frontend/src/features/attendance/attendanceStateLabels.ts",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionDashboard.tsx",
+        "frontend-owned path changed: frontend/src/features/attention/AttentionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientDetailScreen.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.formatting.ts",
+        "frontend-owned path changed: frontend/src/features/clients/ClientManagement.test.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/clientProfileReturnState.ts",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.css",
+        "frontend-owned path changed: frontend/src/features/clients/membership/ClientMembershipSection.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipCorrectionPanel.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/MembershipHistory.tsx",
+        "frontend-owned path changed: frontend/src/features/clients/membership/membershipForms.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.test.ts",
+        "frontend-owned path changed: frontend/src/lib/api/attendance.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.test.ts",
+        "frontend-owned path changed: frontend/src/lib/appRoutes.ts",
+        "frontend-owned path changed: frontend/src/resources/client-detail-tabs.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-4-attendance.ts",
+        "frontend-owned path changed: frontend/src/resources/fe-7-client-membership.ts",
+        "task contract TASK-235 requires frontend",
+        "task contract TASK-235 defines this check"
+      ],
+      "status": "passed",
+      "started_at": "2026-11-29T13:32:57.254879+00:00",
+      "exit_code": 0,
+      "duration_seconds": 49.345,
+      "completed_at": "2026-11-29T13:33:46.599640+00:00"
+    }
+  ],
+  "completed_at": "2026-11-29T13:33:46.601116+00:00"
+}

@@ -1,7 +1,7 @@
 # Implementation Plan: TASK-228 Открывать из «Внимания» конкретную продажу и возвращаться к строке
 
 ## Metadata
-- source_task: /backlog/implementation/TASK-228-attention-open-specific-sale.md
+- source_task: /backlog/done/2026-11-29/TASK-228-attention-open-specific-sale.md
 - requirements: REQ-CLI-001 (changes), REQ-ATTN-001 (changes), REQ-NFR-001 (constrains)
 - branch: feature/TASK-228-attention-open-specific-sale
 - readiness: yes

@@ -1,7 +1,7 @@
 # Implementation Plan: TASK-236 Объяснить тренеру, можно ли отметить посещение при предупреждении об абонементе
 
 ## Metadata
-- source_task: /backlog/implementation/TASK-236-attendance-membership-warning-meaning.md
+- source_task: /backlog/done/2026-11-29/TASK-236-attendance-membership-warning-meaning.md
 - requirements: REQ-SUB-008 (changes), REQ-ATT-003 (constrains), REQ-CLI-009 (constrains)
 - branch: fix/TASK-236-attendance-membership-warning-meaning
 - readiness: yes

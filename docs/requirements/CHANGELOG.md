@@ -1,13 +1,19 @@
 # Журнал изменения требований
 
+## 2026-11-29 — реализация продаж и посещений
+
+Из очереди сотрудник открывает нужную продажу и возвращается к исходной причине. Карточка и история показывают фактическую оплату и период каждой версии. REQ-CLI-001 и REQ-ATTN-001 реализованы.
+
+В составе занятия ФИО открывает профиль, а «Изменить» возвращает к подтверждённой отметке. Серверное предупреждение учитывает право на запись. REQ-ATT-001 и REQ-SUB-008 реализованы. Проверки контраста и размера целей уточняют покрытие REQ-NFR-001. [Карточки, планы и результаты браузерных проверок](../../backlog/done/2026-11-29/).
+
 ## 2026-11-29 — продажа из «Внимания» и отметка посещения
 
-- REQ-CLI-001. Приняты выбор продажи из причины, сводка оплаты и периода, история по версиям. [TASK-228](../../backlog/implementation/TASK-228-attention-open-specific-sale.md) · [TASK-229](../../backlog/implementation/TASK-229-membership-payment-summary.md).
-- REQ-ATTN-001. Приняты отдельные ссылки на продажи и восстановление исходной строки. [TASK-228](../../backlog/implementation/TASK-228-attention-open-specific-sale.md).
-- REQ-ATT-001. Приняты компактная строка, поимённое подтверждение и исправление отметки. [TASK-232](../../backlog/implementation/TASK-232-attendance-named-save-feedback.md) · [TASK-235](../../backlog/implementation/TASK-235-attendance-roster-compact-marking.md).
-- REQ-SUB-008. Предупреждение учитывает разрешение записи и серверный конфликт. [TASK-236](../../backlog/implementation/TASK-236-attendance-membership-warning-meaning.md).
+- REQ-CLI-001. Приняты выбор продажи из причины, сводка оплаты и периода, история по версиям. [TASK-228](../../backlog/done/2026-11-29/TASK-228-attention-open-specific-sale.md) · [TASK-229](../../backlog/done/2026-11-29/TASK-229-membership-payment-summary.md).
+- REQ-ATTN-001. Приняты отдельные ссылки на продажи и восстановление исходной строки. [TASK-228](../../backlog/done/2026-11-29/TASK-228-attention-open-specific-sale.md).
+- REQ-ATT-001. Приняты компактная строка, поимённое подтверждение и исправление отметки. [TASK-232](../../backlog/done/2026-11-29/TASK-232-attendance-named-save-feedback.md) · [TASK-235](../../backlog/done/2026-11-29/TASK-235-attendance-roster-compact-marking.md).
+- REQ-SUB-008. Предупреждение учитывает разрешение записи и серверный конфликт. [TASK-236](../../backlog/done/2026-11-29/TASK-236-attendance-membership-warning-meaning.md).
 
-Реализация четырёх обновлённых требований — «частично». Проверки прототипа и критерии приёмки приведены в [решении владельца](../../backlog/mockups/2026-11-29-sales-attendance/README.md#решение-владельца).
+На момент согласования прототипа реализация четырёх обновлённых требований была частичной. Проверки прототипа и критерии приёмки приведены в [решении владельца](../../backlog/mockups/2026-11-29-sales-attendance/README.md#решение-владельца).
 
 ## 2026-11-22 — проверка личного пароля при смене
 

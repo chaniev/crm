@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "Chromium, клавиатура",
+    "writes": [
+      {
+        "ClientId": "b",
+        "State": "Present"
+      },
+      {
+        "ClientId": "a",
+        "State": "Present"
+      }
+    ],
+    "snapshot": "- text: ПМ\n- paragraph: Петров Максим Александрович\n- paragraph: Есть предупреждение по абонементу\n- radiogroup \"Петров Максим Александрович\":\n  - radio \"Не отмечено\" [checked] [disabled]\n  - text: Не отмечено\n  - radio \"Был\" [disabled]\n  - text: Был\n  - radio \"Не был\" [disabled]\n  - text: Не был\n- paragraph: Занятие доступно только для просмотра.\n- button \"Открыть карточку клиента Петров Максим Александрович\":\n  - img\n  - text: Карточка клиента\n- paragraph: Выберите состояние"
+  },
+  {
+    "kind": "iPhone Air WebKit, касание",
+    "writes": [
+      {
+        "ClientId": "b",
+        "State": "Present"
+      },
+      {
+        "ClientId": "a",
+        "State": "Present"
+      }
+    ],
+    "snapshot": "- text: ПМ\n- paragraph: Петров Максим Александрович\n- paragraph: Есть предупреждение по абонементу\n- radiogroup \"Петров Максим Александрович\":\n  - radio \"Не отмечено\" [checked] [disabled]\n  - text: Не отмечено\n  - radio \"Был\" [disabled]\n  - text: Был\n  - radio \"Не был\" [disabled]\n  - text: Не был\n- paragraph: Занятие доступно только для просмотра.\n- button \"Открыть карточку клиента Петров Максим Александрович\":\n  - img\n  - text: Карточка клиента\n- paragraph: Выберите состояние"
+  }
+]

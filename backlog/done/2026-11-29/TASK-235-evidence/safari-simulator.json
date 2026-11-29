@@ -1,0 +1,150 @@
+{
+  "observation": {
+    "step": "edited",
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1",
+    "screen": {
+      "width": 440,
+      "height": 956
+    },
+    "safeArea": "0px",
+    "before": {
+      "width": 440,
+      "height": 796,
+      "offsetTop": 0,
+      "innerHeight": 796,
+      "scrollY": 838,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 72,
+        "top": 0,
+        "right": 440,
+        "bottom": 72,
+        "left": 0
+      },
+      "navigation": {
+        "x": 0,
+        "y": 719,
+        "width": 440,
+        "height": 77,
+        "top": 719,
+        "right": 440,
+        "bottom": 796,
+        "left": 0
+      },
+      "mark": {
+        "x": 165.453125,
+        "y": 467,
+        "width": 96.78125,
+        "height": 44,
+        "top": 467,
+        "right": 262.234375,
+        "bottom": 511,
+        "left": 165.453125
+      },
+      "name": "Петров Максим Дмитриевич"
+    },
+    "confirmation": {
+      "width": 440,
+      "height": 796,
+      "offsetTop": 0,
+      "innerHeight": 796,
+      "scrollY": 766,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 72,
+        "top": 0,
+        "right": 440,
+        "bottom": 72,
+        "left": 0
+      },
+      "navigation": {
+        "x": 0,
+        "y": 719,
+        "width": 440,
+        "height": 77,
+        "top": 719,
+        "right": 440,
+        "bottom": 796,
+        "left": 0
+      },
+      "message": "Петров Максим Дмитриевич — был",
+      "box": {
+        "x": 25,
+        "y": 81,
+        "width": 276.53125,
+        "height": 24,
+        "top": 81,
+        "right": 301.53125,
+        "bottom": 105,
+        "left": 25
+      },
+      "edit": {
+        "x": 25,
+        "y": 113,
+        "width": 105.71875,
+        "height": 44,
+        "top": 113,
+        "right": 130.71875,
+        "bottom": 157,
+        "left": 25
+      }
+    },
+    "edit": {
+      "width": 440,
+      "height": 796,
+      "offsetTop": 0,
+      "innerHeight": 796,
+      "scrollY": 980,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 72,
+        "top": 0,
+        "right": 440,
+        "bottom": 72,
+        "left": 0
+      },
+      "navigation": {
+        "x": 0,
+        "y": 719,
+        "width": 440,
+        "height": 77,
+        "top": 719,
+        "right": 440,
+        "bottom": 796,
+        "left": 0
+      },
+      "focused": {
+        "x": 165.453125,
+        "y": 439,
+        "width": 96.78125,
+        "height": 44,
+        "top": 439,
+        "right": 262.234375,
+        "bottom": 483,
+        "left": 165.453125
+      },
+      "receipt": {
+        "x": 16,
+        "y": 72,
+        "width": 408,
+        "height": 94,
+        "top": 72,
+        "right": 424,
+        "bottom": 166,
+        "left": 16
+      }
+    }
+  },
+  "posts": [
+    {
+      "ClientId": "client-7",
+      "State": "Present"
+    }
+  ]
+}

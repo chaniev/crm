@@ -1,7 +1,7 @@
 # Implementation Plan: TASK-234 Повысить контраст предупреждений и вторичного текста в посещениях
 
 ## Metadata
-- source_task: /backlog/implementation/TASK-234-attendance-text-warning-contrast.md
+- source_task: /backlog/done/2026-11-29/TASK-234-attendance-text-warning-contrast.md
 - requirements: REQ-NFR-001 (implements), REQ-SUB-008 (constrains)
 - branch: fix/TASK-234-attendance-text-warning-contrast
 - readiness: yes
@@ -23,7 +23,7 @@ REQ-NFR-001 задаёт порог для обычного текста на ф
 ## Decision evidence
 
 - product: [Принятая карточка REQ-NFR-001](/docs/requirements/08-нефункциональные.md) — owner: владелец продукта CRM; decision: обычный вторичный текст на фактическом фоне проходит контраст 4,5:1, используется семантическая шкала Onest.
-- Правило локальных правок закреплено в [процессе дизайна](/docs/DESIGN_PROCESS.md). Воспроизводимые исходные дефекты перечислены в [карточке задачи](/backlog/implementation/TASK-234-attendance-text-warning-contrast.md); замеры временного оформления для этой задачи — [Проверка прототипа](/backlog/mockups/2026-11-29-sales-attendance/README.md).
+- Правило локальных правок закреплено в [процессе дизайна](/docs/DESIGN_PROCESS.md). Воспроизводимые исходные дефекты перечислены в [карточке задачи](/backlog/done/2026-11-29/TASK-234-attendance-text-warning-contrast.md); замеры временного оформления для этой задачи — [Проверка прототипа](/backlog/mockups/2026-11-29-sales-attendance/README.md).
 
 ## Implementation slices
 

@@ -2452,3 +2452,14 @@ REQ-USR-001/004 реализованы; REQ-USR-002 остаётся части�
 - skipped: none
 - plans: [228](../implementation-plans/TASK-228-attention-open-specific-sale.plan.md), [229](../implementation-plans/TASK-229-membership-payment-summary.plan.md), [232](../implementation-plans/TASK-232-attendance-named-save-feedback.plan.md), [234](../implementation-plans/TASK-234-attendance-text-warning-contrast.plan.md), [235](../implementation-plans/TASK-235-attendance-roster-compact-marking.plan.md), [236](../implementation-plans/TASK-236-attendance-membership-warning-meaning.plan.md).
 - Приняты сценарии продаж и посещений, обновлены четыре требования. Переход из существующей абонементной причины принимается в TASK-228. Ссылка «Продлено» проверяется в TASK-227 после решения о покрытии. [Решение владельца](../mockups/2026-11-29-sales-attendance/README.md#решение-владельца).
+
+## 2026-11-29 — локальная интеграция продаж и посещений
+
+- [TASK-228](../done/2026-11-29/TASK-228-attention-open-specific-sale.md), проверенный кандидат `786b322f`. Карточка, план и контракт перенесены в `done/2026-11-29`.
+- [TASK-229](../done/2026-11-29/TASK-229-membership-payment-summary.md), проверенный кандидат `c00702c5`. Карточка, план и контракт перенесены в `done/2026-11-29`.
+- [TASK-232](../done/2026-11-29/TASK-232-attendance-named-save-feedback.md), проверенный кандидат `3a37d421`. Карточка, план и контракт перенесены в `done/2026-11-29`.
+- [TASK-234](../done/2026-11-29/TASK-234-attendance-text-warning-contrast.md), проверенный кандидат `4d1ffed4`. Карточка, план и контракт перенесены в `done/2026-11-29`.
+- [TASK-235](../done/2026-11-29/TASK-235-attendance-roster-compact-marking.md), проверенный кандидат `969fedcd`. Карточка, план и контракт перенесены в `done/2026-11-29`.
+- [TASK-236](../done/2026-11-29/TASK-236-attendance-membership-warning-meaning.md), проверенный кандидат `34348f43`. Карточка, план и контракт перенесены в `done/2026-11-29`.
+
+На интегрированной версии прошли сборка, 866 модульных и 137 браузерных проверок. В Chromium и двух профилях iPhone/WebKit проверены продажи, возврат из профиля, контраст, состав и отметки. В Safari 26.4 на симуляторе iPhone 17 Pro Max тренерский сценарий выполнил одну запись и восстановил фокус после «Изменить». Очная проверка с тренером и речевой вывод VoiceOver остаются открытыми. npm audit сообщил о семи уязвимостях умеренного уровня. [Проверка посещений](../done/2026-11-29/TASK-235-evidence/README.md) · [Проверка продаж](../done/2026-11-29/TASK-228-evidence/README.md).

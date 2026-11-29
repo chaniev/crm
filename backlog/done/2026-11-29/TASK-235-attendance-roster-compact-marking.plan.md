@@ -1,7 +1,7 @@
 # Implementation Plan: TASK-235 Упростить поиск клиента и выбор отметки в составе занятия
 
 ## Metadata
-- source_task: /backlog/implementation/TASK-235-attendance-roster-compact-marking.md
+- source_task: /backlog/done/2026-11-29/TASK-235-attendance-roster-compact-marking.md
 - requirements: REQ-NFR-001 (implements), REQ-ATT-001 (changes), REQ-CLI-009 (constrains)
 - branch: feature/TASK-235-attendance-roster-compact-marking
 - readiness: yes
@@ -25,7 +25,7 @@
 ## Decision evidence
 
 - product: [Решение от 29.11.2026](/backlog/mockups/2026-11-29-sales-attendance/README.md#решение-владельца) — owner: владелец CRM; decision: Полное ФИО открывает профиль. На телефоне отметки находятся под именем и предупреждением, на компьютере — в соседней колонке. Выбор виден без цвета, после возврата сохраняются занятие, режим и клиент.
-- Аудит дал исходные высоты строк, жесты и расстояние до «Был» в [карточке задачи](/backlog/implementation/TASK-235-attendance-roster-compact-marking.md). Требования к ролевому срезу закреплены в [REQ-CLI-009](/docs/requirements/01-клиенты.md).
+- Аудит дал исходные высоты строк, жесты и расстояние до «Был» в [карточке задачи](/backlog/done/2026-11-29/TASK-235-attendance-roster-compact-marking.md). Требования к ролевому срезу закреплены в [REQ-CLI-009](/docs/requirements/01-клиенты.md).
 - [Интерактивный прототип](/backlog/mockups/2026-11-29-sales-attendance/index.html), «Тренер» → занятие → Петров Максим Дмитриевич. [Проверка прототипа](/backlog/mockups/2026-11-29-sales-attendance/README.md).
 
 ## Implementation slices
