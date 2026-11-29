@@ -1,7 +1,7 @@
 # TASK-234: Повысить контраст предупреждений и вторичного текста в посещениях
 
 ## Status
-tasks-ready
+implementation
 
 ## Requirements
 - REQ-NFR-001 — implements
@@ -36,3 +36,9 @@ tasks-ready
 - Created by skill: codex-backlog-skill.
 - Приоритет аудита: P1.
 - Duplicate check: [TASK-174](../done/2026-11-21/TASK-174-secondary-text-contrast-regression.md) исправляла другие рабочие поверхности. Здесь приведены измерения на списке занятий и в составе.
+
+## Implementation lifecycle
+- moved_to_implementation_at: 2026-11-29 15:23
+- moved_from: /backlog/tasks-ready
+- implementation_plan: /backlog/implementation-plans/TASK-234-attendance-text-warning-contrast.plan.md
+- implementation_branch: fix/TASK-234-attendance-text-warning-contrast

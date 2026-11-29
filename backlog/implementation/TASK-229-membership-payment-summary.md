@@ -1,7 +1,7 @@
 # TASK-229: Сверить оплату и период продажи в карточке и истории
 
 ## Status
-tasks-ready
+implementation
 
 ## Requirements
 - REQ-CLI-001 — changes
@@ -40,7 +40,7 @@ tasks-ready
 - Reason: Меняется представление сохранённых данных. Расчёт и запись платежа остаются в действующем контракте.
 
 ## Definition of done
-До реализации принять целевую редакцию REQ-CLI-001 о сводке продажи. Актуализировать затронутые карточки требований и [журнал требований](../../docs/requirements/CHANGELOG.md) по принятому решению и результатам проверки.
+Актуализировать затронутые карточки требований и [журнал требований](../../docs/requirements/CHANGELOG.md) по принятому решению и результатам проверки.
 
 ## Source notes
 - Source file: [Предложения по результатам UX-аудита, пункт 3](../processed/2026-11-29-admin-membership-payment-ux.md#пункт-3).
@@ -53,3 +53,13 @@ tasks-ready
 - Created by skill: codex-backlog-skill.
 - Duplicate check: [TASK-019](../done/2026-11-21/TASK-019-client-card-tabs.md) ввела вкладку и редактор, [TASK-185](../needs-clarification/TASK-185-ui-copy-and-unit-consistency.md) касается общих подписей и единиц. Здесь администратор сверяет сохранённые сумму, дату оплаты и период продажи в сводке и истории.
 - 29.11.2026 по решению пользователя в задачу включена [TASK-230](../done/2026-11-29/TASK-230-membership-history-responsive-period.md).
+
+## Решение владельца
+
+Сводка выбранной продажи показывает сумму с фактической датой оплаты, индивидуальный период и отдельно дату оформления. Каждая версия истории видна карточкой до 768 px включительно и строкой таблицы на большей ширине. [Решение от 29.11.2026](../mockups/2026-11-29-sales-attendance/README.md#решение-владельца).
+
+## Implementation lifecycle
+- moved_to_implementation_at: 2026-11-29 15:48
+- moved_from: /backlog/tasks-ready
+- implementation_plan: /backlog/implementation-plans/TASK-229-membership-payment-summary.plan.md
+- implementation_branch: feature/TASK-229-membership-payment-summary

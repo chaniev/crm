@@ -4,7 +4,7 @@
 done
 
 ## Closure
-Объём задачи и критерии приёмки перенесены в [TASK-232](../../tasks-ready/TASK-232-attendance-named-save-feedback.md). Реализация и проверка результата ведутся по этой карточке.
+Объём задачи и критерии приёмки перенесены в [TASK-232](../../implementation/TASK-232-attendance-named-save-feedback.md). Реализация и проверка результата ведутся по этой карточке.
 
 - completed_at: 2026-11-29
 - completion_date_evidence: [решение пользователя об объединении](../../logs/triage-log.md#2026-11-29--task-230-включена-в-task-229-task-233-включена-в-task-232).

@@ -1,0 +1,39 @@
+* { box-sizing: border-box }
+body { margin: 0; color: var(--crm-text-heading); background: var(--crm-surface-page); font-family: Onest, sans-serif }
+header { background: var(--crm-surface-card); border-bottom: 1px solid var(--crm-border-default); padding: 16px max(16px, calc((100vw - 1040px) / 2)); display: flex; gap: 22px; align-items: center }
+main { max-width: 1072px; margin: auto; padding: 16px }
+nav, .filters, .receipt, .reason { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+nav { margin-bottom: 22px }
+h2, h3 { margin: 12px 0 }
+p, dl { margin: 4px 0 8px }
+.secondary, small, dt { color: var(--crm-status-neutral-fg) }
+.queue, .roster { display: grid; gap: 8px; margin: 8px 0 }
+.reason a, .queue a, .name { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--crm-accent-1-fg); text-decoration: underline; text-underline-offset: 3px }
+.name { font: inherit; font-weight: 700; text-align: left; padding: 0; border: 0; background: transparent; cursor: pointer }
+.row { padding: 10px 14px; background: linear-gradient(135deg, var(--crm-brand-soft-overlay), var(--crm-surface-card-alpha-98)); display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 380px); gap: 16px; align-items: center }
+.choices { display: flex; flex-wrap: wrap; gap: 8px }
+.choices label { position: relative; display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 0 8px; background: var(--crm-surface-card); border: 1px solid var(--crm-border-strong); border-radius: 8px; font: 700 14px Onest, sans-serif; cursor: pointer }
+.choices label:has(:checked) { background: var(--crm-brand-primary-soft); border-color: var(--crm-accent-1-fg) }
+.choices input { margin: 0; accent-color: var(--crm-accent-1-fg) }
+:focus-visible, .choices label:has(:focus-visible) { outline: 3px solid var(--crm-accent-1-fg); outline-offset: 2px }
+.warning, .error { font-size: 14px; line-height: 1.35; color: var(--crm-status-warning-fg) }
+.receipt { position: sticky; top: 8px; z-index: 1; background: var(--crm-surface-card); border: 1px solid var(--crm-border-strong); border-radius: 12px; margin: 8px 0; padding: 8px 12px }
+.row { scroll-margin: 110px }
+.amount { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums }
+.history summary { cursor: pointer; padding: 12px 0 }
+table { width: 100%; border-collapse: collapse; text-align: left }
+th, td { padding: 8px 4px; border-top: 1px solid var(--crm-border-strong) }
+table caption { text-align: left }
+.version { display: none }
+dd { margin: 0 }
+footer { margin-top: 28px; padding: 14px 0; max-width: 460px; border-top: 1px solid var(--crm-border-strong) }
+@media (max-width: 768px) {
+  main { padding: 12px }
+  .row { grid-template-columns: 1fr; gap: 8px }
+  .choices label { flex: 1 1 auto }
+  .version { display: grid; gap: 8px }
+  table { display: none }
+}
+
+.identity { display: inline-flex; gap: 8px; align-items: center }
+.avatar { width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center; font-size: 12px; font-weight: 700; border-radius: 50%; background: var(--crm-brand-primary-soft) }

@@ -2438,3 +2438,17 @@ REQ-USR-001/004 реализованы; REQ-USR-002 остаётся части�
 ## 2026-11-22 — завершена TASK-172
 
 Коммит `4af049f4` интегрирован в локальную main. [Карточка](../done/2026-11-22/TASK-172-password-policy.md) · [Приёмка и отчёт harness](../done/2026-11-22/TASK-172-evidence/acceptance.md).
+
+# 2026-11-29 15:23
+- moved: TASK-234
+- planned_in_place: TASK-228, TASK-229, TASK-232, TASK-235, TASK-236 — черновики, карточки перенесены в needs-clarification для выбора владельца.
+- skipped: none
+- plans: [228](../implementation-plans/TASK-228-attention-open-specific-sale.plan.md), [229](../implementation-plans/TASK-229-membership-payment-summary.plan.md), [232](../implementation-plans/TASK-232-attendance-named-save-feedback.plan.md), [234](../implementation-plans/TASK-234-attendance-text-warning-contrast.plan.md), [235](../implementation-plans/TASK-235-attendance-roster-compact-marking.plan.md), [236](../implementation-plans/TASK-236-attendance-membership-warning-meaning.plan.md)
+- Порядок тренерского сценария: TASK-234 → TASK-232 → TASK-236 → TASK-235. Административный сценарий может идти параллельно: TASK-229 → TASK-228. TASK-227 нужна только для ссылки из продления. [Проверенный прототип и сравнение контраста](../mockups/2026-11-29-sales-attendance/README.md).
+
+# 2026-11-29 15:48
+- moved: TASK-228, TASK-229, TASK-232, TASK-235, TASK-236
+- planned_in_place: TASK-234 — готовый план уточняет повторный замер контраста на итоговой строке.
+- skipped: none
+- plans: [228](../implementation-plans/TASK-228-attention-open-specific-sale.plan.md), [229](../implementation-plans/TASK-229-membership-payment-summary.plan.md), [232](../implementation-plans/TASK-232-attendance-named-save-feedback.plan.md), [234](../implementation-plans/TASK-234-attendance-text-warning-contrast.plan.md), [235](../implementation-plans/TASK-235-attendance-roster-compact-marking.plan.md), [236](../implementation-plans/TASK-236-attendance-membership-warning-meaning.plan.md).
+- Приняты сценарии продаж и посещений, обновлены четыре требования. Переход из существующей абонементной причины принимается в TASK-228. Ссылка «Продлено» проверяется в TASK-227 после решения о покрытии. [Решение владельца](../mockups/2026-11-29-sales-attendance/README.md#решение-владельца).
