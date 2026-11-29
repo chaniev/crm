@@ -280,14 +280,16 @@ test.describe('Attention dashboard', () => {
         const call = first.getByRole('link', { name: /Позвонить/ })
         await expect(call).toHaveText(items[0].phone!)
         await expect(call).toHaveAttribute('href', `tel:${items[0].phone}`)
-        await expect(first.locator('.attention-client-row__reasons').locator(':scope > *'))
+        await expect(first.locator('.attention-mobile-reason'))
           .toHaveText(['Абонемент истёк 58 дней назад', '3 пропуска подряд'])
         await expect(cards.nth(2).getByRole('link', { name: /Telegram/ })).toBeVisible()
         await expect(cards.nth(2).locator('a[href^="tel:"]')).toHaveCount(0)
         for (const [i, card] of (await cards.all()).entries()) {
-          await expect(card).toContainText(items[i].notes)
-          await expect(card).toContainText(items[i].reasons[0].targetGroups[0].groupName)
-          await expect(card).toContainText(items[i].reasons[0].targetGroups[0].branchName)
+          const sale = items[i].reasons[0]
+          const group = sale.targetGroups[0]
+          await expect(card).toContainText([sale.membershipName, group.groupName, group.branchName, items[i].notes].join(' · '))
+          await expect(card.getByRole('link', { name: sale.membershipName, exact: true }))
+            .toHaveAccessibleDescription(new RegExp(items[i].notes))
           await expectTextInsideCard(card)
           await expectSpacedActions(card)
         }

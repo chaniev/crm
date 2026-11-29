@@ -22,5 +22,24 @@
         "iphone-17-pro-max-webkit"
       ]
     }
+  ],
+  "runtime_smoke": [
+    {
+      "id": "frontend.attention-sale-iphone-layout",
+      "area": "frontend",
+      "working_directory": "frontend",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "e2e/iphone-target-devices.spec.ts",
+        "--project=iphone-air-webkit",
+        "--project=iphone-17-pro-max-webkit",
+        "--grep",
+        "attention keeps long|keeps both sales"
+      ],
+      "timeout_seconds": 600
+    }
   ]
 }

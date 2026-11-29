@@ -218,17 +218,36 @@ function AttentionClientRow({
   const multipleSales = memberships.length > 1
   const membership = memberships[0]
   const mobileSale = mobile && !multipleSales ? membership : undefined
-  const saleBesideReason = hasMissedTraining && mobileSale
-  function saleLink(reason: ClientAttentionMembershipReason) {
+  const mobileDetails = [
+    multipleSales ? null : targetLabel(membership, true),
+    client.notes || fe9AttentionText.attentionPanel_string_20df618a,
+    client.phone ? null : fe9AttentionText.noPhone,
+  ].filter(Boolean).join(' · ')
+  function saleLink(reason: ClientAttentionMembershipReason, showSummary = false) {
+    const id = saleLinkId(client.clientId, reason.saleId)
     const href = getRoutePath({ kind: 'clientDetails', clientId: client.clientId, saleId: reason.saleId })
     return (
-      <a className="attention-sale-link" href={href} id={saleLinkId(client.clientId, reason.saleId)}
+      <a
+        aria-describedby={showSummary ? `${id}-reason ${id}-context` : undefined}
+        aria-label={showSummary ? membershipLabel(reason) : undefined}
+        className="attention-sale-link"
+        data-summary={showSummary || undefined}
+        href={href}
+        id={id}
+        key={reason.saleId}
         onClick={event => {
           if (!onOpenClient || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
           event.preventDefault()
           onOpenClient(client.clientId, reason.saleId)
         }}>
-        {membershipLabel(reason)}
+        {showSummary ? (
+          <>
+            <span className="attention-mobile-reason" id={`${id}-reason`}>{mobileReasonLabel(reason)}</span>
+            <span className="attention-client-row__details">
+              <u>{membershipLabel(reason)}</u> · <span id={`${id}-context`}>{mobileDetails}</span>
+            </span>
+          </>
+        ) : membershipLabel(reason)}
       </a>
     )
   }
@@ -251,35 +270,33 @@ function AttentionClientRow({
       tabIndex={0}
       withBorder
     >
-      <div className="attention-client-row__content" data-sale-beside-reason={saleBesideReason ? true : undefined}>
+      <div className="attention-client-row__content">
         <Text className="attention-client-row__name" fw={800} title={client.fullName}>
           {client.fullName}
         </Text>
-        {saleBesideReason && saleLink(saleBesideReason)}
         <div
           aria-label={fe9AttentionText.attentionPanel_ariaLabel_93096e67}
           className="attention-client-row__reasons"
           data-multiple-sales={multipleSales || undefined}
         >
           {client.reasons.length > 0
-            ? client.reasons.map((reason) => (
-                <ReasonSummary
-                  key={reason.type === 'missedTraining' ? reason.type : `${reason.membershipId}:${reason.saleId}`}
-                  reason={reason}
-                  mobile={mobile}
-                  saleLink={multipleSales && reason.type !== 'missedTraining' ? saleLink(reason) : undefined}
-                />
-              ))
+            ? client.reasons.map(reason => {
+                if (mobileSale && reason.type !== 'missedTraining') return saleLink(reason, true)
+                return (
+                  <ReasonSummary
+                    key={reason.type === 'missedTraining' ? reason.type : `${reason.membershipId}:${reason.saleId}`}
+                    reason={reason}
+                    mobile={mobile}
+                    saleLink={multipleSales && reason.type !== 'missedTraining' ? saleLink(reason) : undefined}
+                  />
+                )
+              })
             : <Text component="span">{fe9AttentionText.attentionPanel_jsxText_bffdeff3}</Text>}
         </div>
         {mobile ? (
-          <div className="attention-client-row__details">
+          !mobileSale && <div className="attention-client-row__details">
             {!membership && <>{membershipLabel()} · </>}
-            {[
-              multipleSales ? null : targetLabel(membership, true),
-              client.notes || fe9AttentionText.attentionPanel_string_20df618a,
-              client.phone ? null : fe9AttentionText.noPhone,
-            ].filter(Boolean).join(' · ')}
+            {mobileDetails}
           </div>
         ) : (
           <div className="attention-client-row__metadata">
@@ -301,7 +318,6 @@ function AttentionClientRow({
         )}
       </div>
       <div className="attention-client-row__actions">
-        {mobileSale && !hasMissedTraining && saleLink(mobileSale)}
         {mobile && primaryKind === 'contacted' && client.phone ? (
           <a
             aria-label={fe9AttentionText.callNumber(client.fullName, client.phone)}
@@ -489,7 +505,7 @@ function ReasonSummary({ reason, mobile, saleLink }: {
 }) {
   if (mobile) {
     const label = mobileReasonLabel(reason)
-    return <span>{label}{saleLink && reason.type !== 'missedTraining' &&
+    return <span><span className="attention-mobile-reason">{label}</span>{saleLink && reason.type !== 'missedTraining' &&
       <> · {saleLink} · {targetLabel(reason, true)}</>}</span>
   }
 
