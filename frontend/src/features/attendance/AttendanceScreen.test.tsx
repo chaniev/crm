@@ -242,7 +242,73 @@ describe('AttendanceWorkspace', () => {
       attendanceMarks: [{ clientId: 'client-1', state }],
     }))
     await waitFor(() => expect(getLessonRoster).toHaveBeenCalledTimes(2))
+    expect(screen.getByRole('status')).toHaveTextContent(`Иван Иванов — ${name.toLowerCase()}`)
+    fireEvent.click(screen.getByRole('button', { name: 'Изменить' }))
+    const group = screen.getByRole('radiogroup', { name: 'Иван Иванов' })
+    expect(within(group).getByRole('radio', { name })).toHaveFocus()
+    expect(saveLessonMarks).toHaveBeenCalledOnce()
     expect(getLessonRoster.mock.calls[1].slice(0, 2)).toEqual(['lesson-1', lessonTarget.lessonDate])
+  })
+
+  test.each([
+    { lessonOccurrenceId: 'another-lesson' },
+    { trainingDate: '2026-07-11' },
+    { attendanceMarks: [{ clientId: 'another-client', state: 'Present' as const }] },
+  ])('requires the current lesson, date and client in the reply before announcing success %j', async (overrides) => {
+    saveLessonMarks.mockResolvedValueOnce({
+      ...lessonRoster, attendanceMarks: [{ clientId: 'client-1', state: 'Present' }], ...overrides,
+    })
+    renderWithProviders(<AttendanceScreen lessonTarget={lessonTarget} user={user} />)
+    fireEvent.click(await screen.findByRole('radio', { name: 'Был' }))
+    expect(await screen.findByRole('button', { name: 'Повторить' })).toBeVisible()
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    expect(screen.queryByRole('button', { name: 'Изменить' })).not.toBeInTheDocument()
+  })
+
+  test('confirms the server state for the named client only after a successful retry', async () => {
+    saveLessonMarks.mockRejectedValueOnce(new ApiError('Offline', 503)).mockResolvedValueOnce({
+      ...lessonRoster, attendanceMarks: [{ clientId: 'client-1', state: 'Absent' }],
+    })
+    renderWithProviders(<AttendanceScreen lessonTarget={lessonTarget} user={user} />)
+    fireEvent.click(await screen.findByRole('radio', { name: 'Был' }))
+    const retry = await screen.findByRole('button', { name: 'Повторить' })
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    fireEvent.click(retry)
+    expect(await screen.findByText('Иван Иванов — не был')).toBeVisible()
+    expect(saveLessonMarks).toHaveBeenCalledTimes(2)
+  })
+
+  test('a late save cannot confirm or open a mark in another lesson', async () => {
+    const pending = createDeferred<Awaited<ReturnType<typeof saveAttendanceLessonMarks>>>()
+    saveLessonMarks.mockReturnValueOnce(pending.promise)
+    const next = { ...lessonTarget, lessonOccurrenceId: 'other' }
+    getLesson.mockResolvedValueOnce(lesson).mockResolvedValueOnce({ ...lesson, ...next })
+    getLessonRoster.mockResolvedValueOnce(lessonRoster).mockResolvedValueOnce({ ...lessonRoster, ...next })
+    const { rerender } = renderWithProviders(<AttendanceScreen lessonTarget={lessonTarget} user={user} />)
+    fireEvent.click(await screen.findByRole('radio', { name: 'Был' }))
+    rerender(<AttendanceScreen lessonTarget={next} user={user} />)
+    await screen.findByRole('radiogroup', { name: 'Иван Иванов' })
+    await act(() => pending.resolve({ ...lessonRoster, attendanceMarks: [{ clientId: 'client-1', state: 'Present' }] }))
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    expect(screen.queryByRole('button', { name: 'Изменить' })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('radiogroup', { name: 'Иван Иванов' })).getByRole('radio', { name: 'Не отмечено' })).toBeChecked()
+  })
+
+  test('a second pending save cannot reopen confirmation after lesson access is revoked', async () => {
+    const stale = createDeferred<Awaited<ReturnType<typeof saveAttendanceLessonMarks>>>()
+    getLessonRoster.mockResolvedValueOnce({
+      ...lessonRoster, clients: [...lessonRoster.clients, buildClient('client-2', 'Анна Петрова', 'Unmarked')],
+    })
+    saveLessonMarks.mockReturnValueOnce(stale.promise).mockRejectedValueOnce(new ApiError('Forbidden', 403))
+    renderWithProviders(<AttendanceScreen lessonTarget={lessonTarget} user={user} />)
+    const first = await screen.findByRole('radiogroup', { name: 'Иван Иванов' })
+    fireEvent.click(within(first).getByRole('radio', { name: 'Был' }))
+    const second = screen.getByRole('radiogroup', { name: 'Анна Петрова' })
+    fireEvent.click(within(second).getByRole('radio', { name: 'Был' }))
+    await waitFor(() => expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument())
+    await act(() => stale.resolve({ ...lessonRoster, attendanceMarks: [{ clientId: 'client-1', state: 'Present' }] }))
+    expect(screen.queryByRole('button', { name: 'Изменить' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Иван Иванов — был')).not.toBeInTheDocument()
   })
 
   test('switches lesson roster views while a mark is pending and filters it only after confirmation', async () => {
@@ -268,7 +334,7 @@ describe('AttendanceWorkspace', () => {
       expect(pendingCard).toBeVisible()
       const pendingMark = within(pendingCard).getByRole('radio', { name: 'Был' })
       expect(pendingMark).toBeChecked()
-      expect(pendingMark).toBeDisabled()
+      expect(pendingMark).toHaveAttribute('aria-disabled', 'true')
       if (mode === 'Все') {
         const markedCard = screen.getByTestId('attendance-client-card-client-2')
         expect(within(markedCard).getByRole('radio', { name: 'Был' })).toBeChecked()
@@ -326,7 +392,7 @@ describe('AttendanceWorkspace', () => {
     } else {
       await act(() => retryRead.resolve(roster))
       const pendingCard = await screen.findByTestId('attendance-client-card-client-2')
-      expect(within(pendingCard).getByRole('radio', { name: 'Был' })).toBeDisabled()
+      expect(within(pendingCard).getByRole('radio', { name: 'Был' })).toHaveAttribute('aria-disabled', 'true')
       await act(completeSave)
     }
     await waitFor(() => expect(screen.queryByTestId('attendance-client-card-client-2')).not.toBeInTheDocument())
@@ -697,7 +763,7 @@ describe('AttendanceWorkspace', () => {
 
     renderWithProviders(<AttendanceWorkspace user={user} />)
 
-    expect(await screen.findByLabelText('Посещение: Иван Иванов')).toBeVisible()
+    expect(await screen.findByRole('radiogroup', { name: 'Иван Иванов' })).toBeVisible()
     expect(screen.getByTestId('attendance-toolbar')).toHaveClass(
       'attendance-context-controls',
       'crm-context-surface',
@@ -729,7 +795,7 @@ describe('AttendanceWorkspace', () => {
     })
     await waitFor(() => expect(getRoster).toHaveBeenCalledTimes(3))
     fireEvent.click(within(screen.getByTestId('attendance-roster-view-control')).getByRole('radio', { name: 'Все' }))
-    expect(await screen.findByLabelText('Посещение: Иван Иванов')).toBeVisible()
+    expect(await screen.findByRole('radiogroup', { name: 'Иван Иванов' })).toBeVisible()
     expect(screen.getByRole('radio', { name: 'Был' })).toBeChecked()
     expect(screen.getByText('Отмечено 1 из 1')).toBeVisible()
   })
@@ -796,7 +862,7 @@ describe('AttendanceWorkspace', () => {
     const pendingSave = createDeferred<Awaited<ReturnType<typeof saveAttendanceMarks>>>()
     saveMarks.mockReturnValueOnce(pendingSave.promise)
     renderWithProviders(<AttendanceWorkspace user={user} />)
-    await screen.findByLabelText('Посещение: Иван Иванов')
+    await screen.findByRole('radiogroup', { name: 'Иван Иванов' })
 
     fireEvent.click(screen.getByText('Был'))
 
@@ -912,7 +978,7 @@ describe('AttendanceWorkspace', () => {
 
     renderWithProviders(<AttendanceWorkspace user={user} />)
 
-    await screen.findByLabelText('Посещение: Иван Иванов')
+    await screen.findByRole('radiogroup', { name: 'Иван Иванов' })
     fireEvent.click(screen.getByText('Был'))
 
     expect(await screen.findByText('Все клиенты отмечены')).toBeVisible()
@@ -983,7 +1049,7 @@ describe('AttendanceWorkspace', () => {
       })
 
     renderWithProviders(<AttendanceWorkspace user={user} />)
-    await screen.findByLabelText('Посещение: Иван Иванов')
+    await screen.findByRole('radiogroup', { name: 'Иван Иванов' })
     fireEvent.click(screen.getByText('Был'))
     await screen.findByText('Все клиенты отмечены')
     fireEvent.click(within(screen.getByTestId('attendance-roster-view-control')).getByRole('radio', { name: 'Все' }))

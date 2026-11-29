@@ -256,3 +256,85 @@ async function expectNoHorizontalScroll(page: Page) {
     document.documentElement.scrollWidth <= document.documentElement.clientWidth
   ))).toBe(true)
 }
+
+test('TASK-232 confirms the exact client, keeps keyboard progress and opens the saved mark without writing', async ({ page, hasTouch }) => {
+  const names = [
+    'Алексеева Анна Александровна', 'Власов Игорь Павлович', 'Денисова Ольга Ивановна',
+    'Захарова Полина Константиновна', 'Орлов Александр Евгеньевич',
+    'Петров Максим Александрович', 'Петров Максим Дмитриевич', 'Смирнов Роман Александрович',
+  ]
+  const postMarks: Array<{ ClientId: string; State: string }> = []
+  const roster = attendanceRoster()
+  roster.clients = names.map((fullName, index) => ({
+    ...roster.clients[0], id: `client-${index + 1}`, fullName,
+    state: index < 5 ? 'Present' : 'Unmarked',
+  }))
+  await mockToday(page, { eveningMarked: false, detailsUnavailable: false })
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}/clients?**`, route => fulfillJson(route, roster))
+  let releaseSave!: () => void
+  const gate = new Promise<void>(resolve => { releaseSave = resolve })
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}?**`, async route => {
+    const [mark] = route.request().postDataJSON().AttendanceMarks
+    postMarks.push(mark)
+    await gate
+    roster.clients.find(client => client.id === mark.ClientId)!.state = mark.State
+    return fulfillJson(route, { ...roster, attendanceMarks: [{ clientId: mark.ClientId, state: mark.State }] })
+  })
+  await page.goto(`/attendance/${OCCURRENCE_ID}?lessonDate=${TODAY}`)
+  const group = (index: number) => page.getByRole('radiogroup', { name: names[index], exact: true })
+  const mark = (index: number, label: string) => group(index).getByRole('radio', { name: label, exact: true })
+  const target = 6
+  const selected = mark(target, 'Не отмечено')
+  const edit = page.getByRole('button', { name: 'Изменить', exact: true })
+  await expect(group(5)).toBeVisible()
+  if (hasTouch) {
+    await mark(target, 'Был').tap()
+  } else {
+    await selected.focus()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: `Открыть карточку клиента ${names[target]}` })).toBeFocused()
+    await page.keyboard.press('Shift+Tab')
+    await expect(selected).toBeFocused()
+    expect(postMarks).toHaveLength(0)
+    await page.keyboard.press('ArrowRight')
+  }
+  await expect.poll(() => postMarks).toEqual([{ ClientId: 'client-7', State: 'Present' }])
+  await expect(group(target).getByRole('radio', { name: 'Был', exact: true })).toBeDisabled()
+  await expect(edit).toHaveCount(0)
+  releaseSave()
+  await expect(group(target)).toHaveCount(0)
+  await expect(page.getByRole('status')).toHaveText(`${names[target]} — был`)
+  if (!hasTouch) await expect(mark(7, 'Не отмечено')).toBeFocused()
+  if (hasTouch) await edit.tap()
+  else await edit.press('Enter')
+  const present = mark(target, 'Был')
+  await expect(present).toBeChecked()
+  await expect(present).toBeFocused()
+  await expect(present).toBeInViewport()
+  const confirmation = page.getByRole('status')
+  await expect(confirmation).toBeInViewport()
+  const [headerBox, messageBox, focusedBox] = await Promise.all([
+    page.locator('.app-shell__header').boundingBox(), confirmation.boundingBox(), present.boundingBox(),
+  ])
+  expect(messageBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 1)
+  expect(focusedBox!.y).toBeGreaterThanOrEqual(messageBox!.y + messageBox!.height)
+  expect(postMarks).toHaveLength(1)
+  if (hasTouch) await mark(target, 'Не был').tap()
+  else await present.press('ArrowRight')
+  await expect(page.getByRole('status')).toHaveText(`${names[target]} — не был`)
+  expect(postMarks[1]).toEqual({ ClientId: 'client-7', State: 'Absent' })
+
+  await page.reload()
+  await expect(edit).toHaveCount(0)
+  await page.getByTestId('attendance-roster-view-control').getByText('Все', { exact: true }).click()
+  await expect(mark(target, 'Не был')).toBeChecked()
+  expect(postMarks).toHaveLength(2)
+  if (!hasTouch) {
+    await page.getByTestId('attendance-roster-view-control').getByText('Не отмечено', { exact: true }).click()
+    await mark(7, 'Не отмечено').press('ArrowRight')
+    await expect(mark(5, 'Не отмечено')).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await expect(edit).toBeFocused()
+    expect(postMarks).toHaveLength(4)
+  }
+})

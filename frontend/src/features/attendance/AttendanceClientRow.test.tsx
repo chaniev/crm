@@ -39,6 +39,11 @@ describe('AttendanceClientRow profile action', () => {
     )
 
     const card = screen.getByTestId('attendance-client-card-client-1')
+    const group = within(card).getByRole('radiogroup', { name: 'Иван Иванов' })
+    const radios = within(group).getAllByRole('radio')
+    expect(radios.every((radio) => radio.matches('input[type="radio"]'))).toBe(true)
+    expect(new Set(radios.map((radio) => radio.getAttribute('name'))).size).toBe(1)
+    expect(radios[0]).toBeChecked()
     const action = within(card).getByRole('button', {
       name: 'Открыть карточку клиента Иван Иванов',
     })

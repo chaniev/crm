@@ -1,42 +1,34 @@
-import { Radio, Text } from '@mantine/core'
 import type { AttendanceState } from '../../lib/api'
-import { fe4AttendanceText } from '../../resources/fe-4-attendance'
-
+import { attendanceStateLabels } from './attendanceStateLabels'
+import './attendanceMarking.css'
 
 type AttendanceStateControlProps = {
-  clientName: string
+  nameId: string
   disabled: boolean
+  pending: boolean
   value: AttendanceState
   onChange: (state: AttendanceState) => void
 }
 
-const options: Array<{ label: string; value: AttendanceState }> = [
-  { label: fe4AttendanceText.attendanceStateControl_label_7c7cca86, value: 'Unmarked' },
-  { label: fe4AttendanceText.attendanceStateControl_label_ff13de89, value: 'Present' },
-  { label: fe4AttendanceText.attendanceStateControl_label_cd2e8ad3, value: 'Absent' },
-]
+const states: AttendanceState[] = ['Unmarked', 'Present', 'Absent']
 
-export function AttendanceStateControl({ clientName, disabled, value, onChange }: AttendanceStateControlProps) {
+export function AttendanceStateControl({ nameId, disabled, pending, value, onChange }: AttendanceStateControlProps) {
   return (
-    <Radio.Group
-      aria-label={fe4AttendanceText.attendanceStateControl_template_63505065(clientName)}
-      disabled={disabled}
-      onChange={(nextValue) => onChange(nextValue as AttendanceState)}
-      value={value}
-    >
-      <div className="attendance-state-control">
-        {options.map((option) => (
-          <Radio.Card
-            aria-label={option.label}
-            className="attendance-state-option"
-            disabled={disabled}
-            key={option.value}
-            value={option.value}
-          >
-            <Text fw={600} size="sm">{option.label}</Text>
-          </Radio.Card>
-        ))}
-      </div>
-    </Radio.Group>
+    <div aria-labelledby={nameId} className="attendance-state-control" role="radiogroup">
+      {states.map((state) => (
+        <label className="attendance-state-option" data-checked={state === value || undefined} key={state}>
+          <input
+            aria-disabled={pending || undefined}
+            checked={state === value}
+            disabled={disabled || (pending && state !== value)}
+            name={nameId}
+            onChange={() => { if (!pending && !disabled) onChange(state) }}
+            type="radio"
+            value={state}
+          />
+          {attendanceStateLabels[state]}
+        </label>
+      ))}
+    </div>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Button, Stack, Text } from '@mantine/core'
 import { IconCircleCheck, IconUsers, IconUsersGroup } from '@tabler/icons-react'
 import {
@@ -27,6 +27,7 @@ import {
   TaskToolbarActions,
   TaskToolbarRefreshAction,
 } from '../shared/ux'
+import { attendanceStateLabels } from './attendanceStateLabels'
 import { AttendanceClientRow } from './AttendanceClientRow'
 import { AttendanceContextControls } from './AttendanceContextControls'
 import { AttendanceProgress } from './AttendanceProgress'
@@ -133,11 +134,22 @@ function AttendanceRosterWorkspace({
   const [refreshVersion, setRefreshVersion] = useState(0)
   const [groupsReloadKey, setGroupsReloadKey] = useState(0)
   const [rosterView, setRosterView] = useState<AttendanceRosterView>(restoredLesson?.rosterView ?? 'unmarked')
+  const [confirmation, setConfirmation] = useState<{
+    clientId: string
+    state: AttendanceState
+    actionVersion: number
+  } | null>(null)
+  const editButtonRef = useRef<HTMLButtonElement>(null)
+  const keyboardInteraction = useRef(false)
+  const focusRequest = useRef<{ kind: 'edit' | 'removed'; clientId: string } | null>(null)
   const [rosterRefreshError, setRosterRefreshError] = useState(false)
   const [rosterEditAction, setRosterEditAction] = useState<AttendanceRosterResponse['canEditAttendance']>()
   const attendanceEditDeniedReason = lessonContext.status === 'ready'
     ? getLessonEditDeniedReason(lessonContext.lesson, { canEditAttendance: rosterEditAction, today })
     : rosterEditAction && !rosterEditAction.allowed ? getAttendanceEditDeniedReason(rosterEditAction.reason) : null
+  useEffect(() => {
+    if (attendanceEditDeniedReason) setConfirmation(null)
+  }, [attendanceEditDeniedReason, confirmation])
   const [returnFocusClientId, setReturnFocusClientId] = useState<string | null>(
     restoredLesson?.anchorClientId ?? null,
   )
@@ -223,6 +235,7 @@ function AttendanceRosterWorkspace({
     contextKeyRef.current = contextKey
     if (isContextChange) {
       actionVersionsRef.current = {}
+      setConfirmation(null)
       setRows({})
       setRosterLoaded(false)
     }
@@ -288,6 +301,7 @@ function AttendanceRosterWorkspace({
       : `${selectedGroupId}:${trainingDate}`
     const actionVersion = ++nextActionVersionRef.current
     actionVersionsRef.current[clientId] = actionVersion
+    setConfirmation(null)
 
     setRows((current) => updateRow(current, clientId, (row) => ({
       ...row,
@@ -309,9 +323,19 @@ function AttendanceRosterWorkspace({
             attendanceMarks: [{ clientId, state: attemptedState }],
           })
       if (contextKeyRef.current !== contextKey || actionVersionsRef.current[clientId] !== actionVersion) return
-      setCurrentRosterGroupId(response.groupId)
+      const matchingContext = lessonContext.status === 'ready'
+        ? matchesLessonRoster(lessonContext.lesson, response)
+        : response.groupId === selectedGroupId && response.trainingDate === trainingDate
+      if (!matchingContext) throw new Error(fe4AttendanceText.attendanceScreen_string_04540f1a)
       const authoritativeState = response.attendanceMarks.find((mark) => mark.clientId === clientId)?.state
       if (!authoritativeState) throw new Error(fe4AttendanceText.attendanceScreen_string_04540f1a)
+      const focusedCard = document.activeElement?.closest<HTMLElement>('[data-attendance-client]')
+      if (keyboardInteraction.current && focusedCard?.dataset.attendanceClient === clientId) {
+        focusRequest.current = { kind: 'removed', clientId }
+      }
+      setConfirmation((previous) => previous && previous.actionVersion > actionVersion
+        ? previous
+        : { clientId, state: authoritativeState, actionVersion })
       savesDuringReloadRef.current?.add(clientId)
       setMaxTrainingDate(response.maxTrainingDate)
       setToday(response.today)
@@ -384,6 +408,10 @@ function AttendanceRosterWorkspace({
         clearLessonContext('unavailable')
         return
       }
+      if (!lessonTarget && isAttendanceGroupForbidden(error)) {
+        handleScopeChanged()
+        return
+      }
       setRosterRefreshError(true)
     }
   }
@@ -396,6 +424,7 @@ function AttendanceRosterWorkspace({
       contextKeyRef.current = nextKey
       contextVersionRef.current += 1
       actionVersionsRef.current = {}
+      setConfirmation(null)
       setRows({})
       setRosterLoaded(false)
       setCurrentRosterGroupId(null)
@@ -410,6 +439,7 @@ function AttendanceRosterWorkspace({
   function clearLessonContext(status: 'error' | 'unavailable') {
     contextVersionRef.current += 1
     actionVersionsRef.current = {}
+    setConfirmation(null)
     setRows({})
     setRosterLoaded(false)
     setRosterLoading(false)
@@ -420,6 +450,7 @@ function AttendanceRosterWorkspace({
   function handleScopeChanged() {
     contextVersionRef.current += 1
     actionVersionsRef.current = {}
+    setConfirmation(null)
     setSelectedGroupId(null)
     setCurrentRosterGroupId(null)
     setRows({})
@@ -436,6 +467,37 @@ function AttendanceRosterWorkspace({
   const visibleRows = rosterView === 'all'
     ? allRows
     : allRows.filter((row) => row.persistedState === 'Unmarked')
+  const confirmedRow = confirmation && !attendanceEditDeniedReason && rosterLoaded
+    ? rows[confirmation.clientId]
+    : undefined
+
+  useLayoutEffect(() => {
+    const request = focusRequest.current
+    if (!request) return
+    focusRequest.current = null
+    const current = selectedAttendanceRadio(request.clientId)
+    let target: HTMLElement | null = current
+    if (request.kind === 'removed') {
+      // A changed filter can keep the original row on screen while the POST is pending.
+      if (current || document.activeElement !== document.body) return
+      const index = allRows.findIndex((row) => row.client.id === request.clientId)
+      const nearby = [...allRows.slice(index + 1), ...allRows.slice(0, index).reverse()]
+      const next = nearby.find((row) => row.saveState !== 'pending' && selectedAttendanceRadio(row.client.id))
+      target = next ? selectedAttendanceRadio(next.client.id) : editButtonRef.current
+    }
+    focusMarkTarget(target)
+  })
+
+  function editConfirmedMark() {
+    if (!confirmedRow) return
+    if (rosterView === 'all') {
+      focusMarkTarget(selectedAttendanceRadio(confirmedRow.client.id))
+    } else {
+      focusRequest.current = { kind: 'edit', clientId: confirmedRow.client.id }
+      setRosterView('all')
+    }
+  }
+
   const markedCount = allRows.filter((row) => row.persistedState !== 'Unmarked').length
   const hasPendingSave = allRows.some((row) => row.saveState === 'pending')
   const refreshRoster = () => setRefreshVersion((current) => current + 1)
@@ -512,7 +574,12 @@ function AttendanceRosterWorkspace({
   }
 
   return (
-    <Stack data-testid="attendance-workspace" gap="var(--page-section-gap)">
+    <Stack
+      data-testid="attendance-workspace"
+      gap="var(--page-section-gap)"
+      onKeyDownCapture={() => { keyboardInteraction.current = true }}
+      onPointerDownCapture={() => { keyboardInteraction.current = false }}
+    >
       {lessonTarget ? (
         <AttendanceLessonHeader
           context={lessonContext}
@@ -589,6 +656,18 @@ function AttendanceRosterWorkspace({
             {rosterError ? <ErrorState message={rosterError} title={fe4AttendanceText.attendanceScreen_title_d81f487a} /> : null}
             {rosterLoading && !rosterLoaded ? <LoadingState label={fe4AttendanceText.attendanceScreen_label_f63b7eb9} /> : null}
             {lessonContext.status === 'ready' && rosterLoaded && allRows.length > 0 ? rosterViewControl : null}
+            <div className={confirmedRow ? 'attendance-confirmation' : 'visually-hidden'}>
+              <Text fw={600} role="status">
+                {confirmedRow && confirmation
+                  ? fe4AttendanceText.confirmedMark(confirmedRow.client.fullName, attendanceStateLabels[confirmation.state])
+                  : ''}
+              </Text>
+              {confirmedRow && (
+                <Button onClick={editConfirmedMark} ref={editButtonRef} variant="light">
+                  {fe4AttendanceText.editConfirmedMark}
+                </Button>
+              )}
+            </div>
             {!rosterLoading && !rosterError && rosterLoaded && allRows.length === 0 ? (
               <EmptyState description={fe4AttendanceText.attendanceScreen_description_acbeac4d} icon={<IconUsers size={24} />} title={fe4AttendanceText.attendanceScreen_title_59fc779f} />
             ) : null}
@@ -610,7 +689,11 @@ function AttendanceRosterWorkspace({
                     disabledReason={attendanceEditDeniedReason}
                     onChange={(state) => void saveClientState(row.client.id, state)}
                     onOpenClient={onOpenClient ? openClient : undefined}
-                    onRetry={() => row.attemptedState && void saveClientState(row.client.id, row.attemptedState)}
+                    onRetry={() => {
+                      if (!row.attemptedState) return
+                      if (keyboardInteraction.current) selectedAttendanceRadio(row.client.id)?.focus()
+                      void saveClientState(row.client.id, row.attemptedState)
+                    }}
                     row={row}
                   />
                 ))}
@@ -695,6 +778,17 @@ function escapeCssIdentifier(value: string) {
   }
 
   return value.replace(/["\\]/g, '\\$&')
+}
+
+function selectedAttendanceRadio(clientId: string) {
+  return document.querySelector<HTMLInputElement>(
+    `input[name="attendance-client-name-${escapeCssIdentifier(clientId)}"]:checked:enabled`,
+  )
+}
+
+function focusMarkTarget(target: HTMLElement | null) {
+  target?.scrollIntoView({ block: 'center' })
+  target?.focus({ preventScroll: true })
 }
 
 function buildRowState(clients: AttendanceClient[]): Record<string, AttendanceClientRowState> {
