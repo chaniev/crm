@@ -445,7 +445,7 @@ export function useAppReturnNavigation({
 
     saveClientProfileReturnContext(originContext)
     navigateWithClientProfileReturnContext(
-      { kind: 'clientDetails', clientId },
+      { kind: 'clientDetails', clientId, saleId: origin.kind === 'attention' ? origin.saleId : undefined },
       originContext,
     )
   }

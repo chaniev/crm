@@ -1,4 +1,5 @@
 export const clientDetailText = {
+  saleUnavailable: 'Выбранная продажа недоступна.',
   tabList: 'Разделы карточки клиента',
   tabs: {
     info: 'Основная информация',

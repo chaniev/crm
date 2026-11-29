@@ -27,6 +27,8 @@ export type ClientProfileGroupEditOrigin = {
 
 export type ClientProfileAttentionOrigin = {
   kind: 'attention'
+  saleId?: string
+  scrollY?: number
   route: { kind: 'section'; section: 'Attention' }
   anchorClientId: string
 }
@@ -236,7 +238,12 @@ function sanitizeOrigin(payload: unknown): ClientProfileOrigin | null {
   if (payload.kind === 'attention') {
     const anchorClientId = sanitizeRequiredString(payload.anchorClientId)
     if (!anchorClientId || !isRecord(payload.route) || payload.route.kind !== 'section' || payload.route.section !== 'Attention') return null
-    return { kind: 'attention', route: { kind: 'section', section: 'Attention' }, anchorClientId }
+    return {
+      kind: 'attention', route: { kind: 'section', section: 'Attention' }, anchorClientId,
+      saleId: sanitizeRequiredString(payload.saleId) ?? undefined,
+      scrollY: typeof payload.scrollY === 'number' && Number.isFinite(payload.scrollY)
+        ? Math.max(0, payload.scrollY) : undefined,
+    }
   }
 
   if (payload.kind === 'attendance') {

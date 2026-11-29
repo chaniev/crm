@@ -34,6 +34,7 @@ import {
 import type { AuthStageBackground } from './theme'
 import {
   getDefaultRouteRecoveryDestination,
+  getRoutePath,
   getSectionPath,
   resolveRouteAccess,
   type AppRoute,
@@ -246,7 +247,7 @@ export function App({ appConfig, authBackground }: AppProps) {
       previousRouteAccess?.kind === 'allowed' &&
       routeAccess.kind === 'restricted' &&
       previousRouteAccess.requestedPath === routeAccess.requestedPath &&
-      previousRouteAccess.requestedPath === pathname
+      previousRouteAccess.requestedPath.split('#', 1)[0] === pathname
     ) {
       routeAccessBoundaryRef.current = routeAccess
 
@@ -564,6 +565,12 @@ export function App({ appConfig, authBackground }: AppProps) {
           onSettingsNavigationGuardChange={registerSettingsNavigationGuard}
           onCreateClient={() => navigate({ kind: 'clientCreate' })}
           onOpenClient={openClientDetails}
+          onSelectSale={(clientId, saleId) => {
+            const path = getRoutePath({ kind: 'clientDetails', clientId, saleId })
+            navigate(saleId === undefined ? path + '#memberships' : path, {
+              replace: true, state: window.history.state, preventScroll: true,
+            })
+          }}
           onPreviewClient={(clientId, returnSnapshot) =>
             navigateWithClientListReturnState(
               { kind: 'clientPreview', clientId },

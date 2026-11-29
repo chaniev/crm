@@ -2,6 +2,7 @@ import './ClientMembershipSection.css'
 import { useCallback, useRef, useState } from 'react'
 import { Alert, Button, Group, NativeSelect, Paper, Stack, Text } from '@mantine/core'
 import type { ClientDetails, ClientMembership } from '../../../lib/api'
+import { clientDetailText } from '../../../resources/client-detail-tabs'
 import { fe7ClientMembershipText as text } from '../../../resources/fe-7-client-membership'
 import type { MembershipActionMode, MembershipActionSubmission } from '../ClientManagement.types'
 import { formatDateValue } from '../ClientManagement.formatting'
@@ -13,6 +14,8 @@ import { MembershipRenewPanel } from './MembershipRenewPanel'
 import { MembershipDraftContext } from './membershipDrafts'
 
 type ClientMembershipSectionProps = {
+  targetSaleId?: string
+  onSelectSale?: (saleId?: string) => void
   client: ClientDetails
   pending: boolean
   onClientChange: (client: ClientDetails) => void
@@ -22,7 +25,7 @@ type ClientMembershipSectionProps = {
 }
 
 export function ClientMembershipSection({
-  client, pending, onClientChange, onSubmit, onMembershipCommentChange, onDirtyChange,
+  targetSaleId, onSelectSale, client, pending, onClientChange, onSubmit, onMembershipCommentChange, onDirtyChange,
 }: ClientMembershipSectionProps) {
   const [saleId, setSaleId] = useState<string>()
   const [action, setAction] = useState<MembershipActionMode | null>(null)
@@ -30,7 +33,8 @@ export function ClientMembershipSection({
   const [transferVisited, setTransferVisited] = useState(false)
   const [historyVisited, setHistoryVisited] = useState(false)
   const dirtyForms = useRef(new Set<string>())
-  const selected = client.currentMemberships.find(sale => sale.saleId === saleId) ?? client.currentMemberships[0]
+  const matchingSale = client.currentMemberships.find(sale => sale.saleId === (targetSaleId ?? saleId))
+  const selected = matchingSale ?? (targetSaleId === undefined ? client.currentMemberships[0] : undefined)
   const mode = action ?? (selected ? 'correct' : 'purchase')
   const canRenew = selected && selected.behaviorKind !== 'SingleVisit' && selected.entitlementState !== 'LegacyTargetMissing'
   const reportDirty = useCallback((form: string, dirty: boolean) => {
@@ -43,6 +47,7 @@ export function ClientMembershipSection({
     if (dirtyForms.current.has('editor') && !window.confirm(text.discardEditor)) return
     setAction(next)
     setSaleId(nextSaleId)
+    if (nextSaleId !== selected?.saleId) onSelectSale?.(nextSaleId)
     setRevision(previous => previous + 1)
   }
 
@@ -53,9 +58,14 @@ export function ClientMembershipSection({
 
   async function save(submission: MembershipActionSubmission) {
     await onSubmit(submission)
-    if (submission.kind !== 'correct') setSaleId(undefined)
+    if (submission.kind !== 'correct') {
+      setSaleId(undefined)
+      if (targetSaleId !== undefined) onSelectSale?.()
+    }
     resetEditor()
   }
+
+  if (targetSaleId !== undefined && !selected) return <Alert>{clientDetailText.saleUnavailable}</Alert>
 
   const panelProps = { businessDate: client.businessDate, pending, onCancel: resetEditor, onSubmit: save }
 
