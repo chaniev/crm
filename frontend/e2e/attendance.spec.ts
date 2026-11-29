@@ -189,7 +189,7 @@ test.describe('Мобильный сценарий посещений трене
     await page.getByRole('button', { name: /Открыть:/ }).click()
     await expect(page.getByRole('heading', { name: assignedLesson.groupName })).toBeVisible()
     await expect(page.getByText('Показывать клиентов')).toBeVisible()
-    await expect(page.getByText(CLIENT_FULL_NAME)).toBeVisible()
+    await expect(page.getByRole('radiogroup', { name: CLIENT_FULL_NAME, exact: true })).toBeVisible()
     await expect(page.getByText(ABSENT_CLIENT_FULL_NAME)).toHaveCount(0)
     await expect(page.getByText(/абонемент/i)).toHaveCount(1)
     await expect(page.getByText('Не оплачено')).toHaveCount(0)
@@ -262,7 +262,7 @@ test.describe('Мобильный сценарий посещений трене
     })
     await expect(savedClientCard.getByRole('radio', { name: 'Не отмечено' })).toBeChecked()
     await rosterViewControl.getByText('Не отмечено', { exact: true }).click()
-    await expect(page.getByText(CLIENT_FULL_NAME)).toBeVisible()
+    await expect(page.getByRole('radiogroup', { name: CLIENT_FULL_NAME, exact: true })).toBeVisible()
     await expect(page.getByText(ABSENT_CLIENT_FULL_NAME)).toHaveCount(0)
   })
 })
@@ -283,7 +283,7 @@ test.describe('TASK-111 attendance role and scope regression', () => {
     await page.getByRole('button', { name: /Открыть:/ }).click()
     await expect(page.getByRole('heading', { name: assignedLesson.groupName })).toBeVisible()
     await expect(page.getByTestId(`attendance-client-card-${CLIENT_ID}`)).toBeVisible()
-    await expect(savedClientCard.getByRole('radiogroup', { name: CLIENT_FULL_NAME, exact: true })).toBeVisible()
+    await expect(page.getByRole('radiogroup', { name: CLIENT_FULL_NAME, exact: true })).toBeVisible()
   })
 
   test('Coach without an assigned backend scope gets the restricted empty state', async ({
