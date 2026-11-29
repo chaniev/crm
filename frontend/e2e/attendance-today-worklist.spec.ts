@@ -205,6 +205,19 @@ test('TASK-235 keeps the full profile name and radio options together in an eigh
     const actionBox = (await action.boundingBox())!
     const nameGap = actionBox.x - nameBox.x - nameBox.width
     const optionGap = optionBoxes[2].x - optionBoxes[1].right
+    const boxes = [await profile.evaluate(node => node.getBoundingClientRect().toJSON()), ...optionBoxes]
+    for (const [index, box] of boxes.entries()) {
+      expect(box.height).toBeGreaterThanOrEqual(44)
+      expect(box.width).toBeGreaterThanOrEqual(44)
+      for (const sibling of boxes.slice(index + 1)) {
+        const gap = Math.max(sibling.left - box.right, box.left - sibling.right, sibling.top - box.bottom, box.top - sibling.bottom)
+        expect(gap).toBeGreaterThanOrEqual(8)
+      }
+    }
+    // The selected marker remains distinguishable in grayscale.
+    const indicatorWidth = (selector: string) => target.locator(selector).first()
+      .evaluate(label => parseFloat(getComputedStyle(label, '::before').borderTopWidth))
+    expect(await indicatorWidth('label[data-checked]')).toBeGreaterThan(await indicatorWidth('label:not([data-checked])'))
     let swipes: number | undefined
     if (browserName === 'chromium' && viewport.width === 390) {
       // The same slow 555 px gesture as the initial audit, with no fling after release.
@@ -229,10 +242,12 @@ test('TASK-235 keeps the full profile name and radio options together in an eigh
     })
     expect.soft(profileText.trim()).toBe(names[6])
     expect.soft(optionGap).toBeGreaterThanOrEqual(8)
-    for (const box of [...optionBoxes, (await profile.boundingBox())!]) {
-      expect.soft(box.height).toBeGreaterThanOrEqual(44)
-      expect.soft(box.width).toBeGreaterThanOrEqual(44)
-    }
+    const imagePath = info.outputPath(`roster-${viewport.width}.png`)
+    await target.screenshot({ path: imagePath })
+    await info.attach(`roster-${viewport.width}`, { path: imagePath, contentType: 'image/png' })
+    const longName = cards.nth(3).getByRole('button')
+    await expect(longName).toHaveText(names[3])
+    expect(await longName.evaluate(node => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight + 1)).toBe(true)
     if (swipes !== undefined) expect.soft(swipes).toBeLessThan(3)
     if (viewport.width === 1440) expect.soft(nameGap).toBeLessThan(300)
     await expect.soft(target.getByText('Выберите состояние', { exact: true })).toHaveCount(0)
@@ -313,7 +328,7 @@ for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
       await sample(explanation, 'warning-reason')
       expect.soft(await explanation.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14)
       expect.soft(await explanation.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
-      await sample(row.getByText('Выберите состояние'), 'idle')
+      await sample(row.getByText('Не отмечено', { exact: true }), 'idle-choice')
       let resume!: () => void
       const pending = new Promise<void>(resolve => { resume = resolve })
       await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}?*`, async route => {
@@ -459,11 +474,13 @@ test('TASK-232 confirms the exact client, keeps keyboard progress and opens the 
   if (hasTouch) {
     await mark(target, 'Был').tap()
   } else {
-    await selected.focus()
+    const profile = page.getByRole('button', { name: `Открыть карточку клиента ${names[target]}` })
+    await profile.focus()
     await page.keyboard.press('Tab')
-    await expect(page.getByRole('button', { name: `Открыть карточку клиента ${names[target]}` })).toBeFocused()
-    await page.keyboard.press('Shift+Tab')
     await expect(selected).toBeFocused()
+    await page.keyboard.press('Shift+Tab')
+    await expect(profile).toBeFocused()
+    await page.keyboard.press('Tab')
     expect(postMarks).toHaveLength(0)
     await page.keyboard.press('ArrowRight')
   }

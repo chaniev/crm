@@ -27,7 +27,7 @@ function buildRow(saveState: AttendanceClientRowState['saveState']): AttendanceC
 }
 
 describe('AttendanceClientRow profile action', () => {
-  test('keeps attendance controls first and opens the exact client once', () => {
+  test('opens the exact client from their visible name before the status group', () => {
     const onOpenClient = vi.fn()
     renderWithProviders(
       <AttendanceClientRow
@@ -51,8 +51,10 @@ describe('AttendanceClientRow profile action', () => {
       card.querySelectorAll<HTMLElement>('button, input, [role="button"], [role="radio"]'),
     )
 
-    expect(interactive.indexOf(within(card).getByRole('radio', { name: 'Не отмечено' })))
-      .toBeLessThan(interactive.indexOf(action))
+    expect(action).toHaveTextContent('Иван Иванов')
+    expect(interactive.indexOf(action)).toBeLessThan(
+      interactive.indexOf(within(group).getByRole('radio', { name: 'Не отмечено' })),
+    )
     expect(within(card).getAllByRole('button', { name: /Открыть карточку клиента/ }))
       .toHaveLength(1)
     expect(card).not.toHaveAttribute('role', 'button')

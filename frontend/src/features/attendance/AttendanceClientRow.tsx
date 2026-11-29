@@ -1,5 +1,4 @@
-import { Badge, Button, Group, Paper, Stack, Text } from '@mantine/core'
-import { IconUserCircle } from '@tabler/icons-react'
+import { Badge, Group, Paper, Text, UnstyledButton } from '@mantine/core'
 import { buildClientPhotoUrl, type AttendanceState } from '../../lib/api'
 import { ClientAvatar } from '../shared/ux'
 import { AttendanceSaveStatus } from './AttendanceSaveStatus'
@@ -45,29 +44,47 @@ export function AttendanceClientRow({
       withBorder
     >
       <div className="attendance-client-row">
-        <Group align="flex-start" className="attendance-client-identity" gap="md" wrap="nowrap">
-          <ClientAvatar
-            className="attendance-client-avatar"
-            name={client.fullName}
-            radius="xl"
-            size={48}
-            src={photoUrl}
-          />
-          <Stack className="attendance-client-main" gap={6}>
-            <div>
-              <Text fw={700} id={nameId}>{client.fullName}</Text>
-              {client.isProfessional ? (
-                <Text c="var(--crm-status-neutral-fg)" size="sm">{fe4AttendanceText.attendanceClientRow_string_81ee659f}</Text>
-              ) : null}
-            </div>
-            {client.isProfessional ? (
+        <div className="attendance-client-identity">
+          <Group align="center" gap="xs" wrap="nowrap">
+            <ClientAvatar
+              className="attendance-client-avatar"
+              name={client.fullName}
+              radius="xl"
+              size={48}
+              src={photoUrl}
+            />
+            {onOpenClient ? (
+              <UnstyledButton
+                aria-label={fe4AttendanceText.attendanceClientRow_template_a4942e1b(client.fullName)}
+                aria-describedby={row.saveState === 'pending' ? pendingReasonId : undefined}
+                aria-disabled={row.saveState === 'pending'}
+                className="attendance-client-profile-action"
+                data-client-profile-action-id={client.id}
+                onClick={() => {
+                  if (row.saveState !== 'pending') onOpenClient(client.id)
+                }}
+              >
+                <span id={nameId}>{client.fullName}</span>
+              </UnstyledButton>
+            ) : (
+              <Text className="attendance-client-name" fw={700} id={nameId}>{client.fullName}</Text>
+            )}
+          </Group>
+          {onOpenClient && row.saveState === 'pending' && (
+            <Text className="visually-hidden" id={pendingReasonId}>
+              {fe4AttendanceText.attendanceClientRow_jsxText_15d9dcc3}
+            </Text>
+          )}
+          {client.isProfessional && (
+            <Group gap="xs">
+              <Text c="var(--crm-status-neutral-fg)" size="sm">{fe4AttendanceText.attendanceClientRow_string_81ee659f}</Text>
               <Badge color="blue" variant="light">{fe4AttendanceText.attendanceClientRow_jsxText_76fc7876}</Badge>
-            ) : null}
-            {client.membershipWarning ? (
-              <Text c="var(--crm-status-warning-fg)" className="attendance-client-warning">{membershipWarning}</Text>
-            ) : null}
-          </Stack>
-        </Group>
+            </Group>
+          )}
+          {client.membershipWarning && (
+            <Text c="var(--crm-status-warning-fg)" className="attendance-client-warning">{membershipWarning}</Text>
+          )}
+        </div>
 
         <div className="attendance-client-actions">
           <AttendanceStateControl
@@ -82,38 +99,11 @@ export function AttendanceClientRow({
               {disabledReason}
             </Text>
           ) : null}
-          {onOpenClient ? (
-            <>
-              <Button
-                aria-label={fe4AttendanceText.attendanceClientRow_template_a4942e1b(client.fullName)}
-                aria-describedby={row.saveState === 'pending' ? pendingReasonId : undefined}
-                aria-disabled={row.saveState === 'pending'}
-                className="attendance-client-profile-action"
-                data-client-profile-action-id={client.id}
-                leftSection={<IconUserCircle size={18} />}
-                onClick={() => {
-                  if (row.saveState === 'pending') return
-                  onOpenClient(client.id)
-                }}
-                type="button"
-                variant="light"
-              >
-                <span className="attendance-client-profile-action__label">
-                  {fe4AttendanceText.attendanceClientRow_jsxText_a912ec86}</span>
-              </Button>
-              {row.saveState === 'pending' ? (
-                <Text className="visually-hidden" id={pendingReasonId}>
-                  {fe4AttendanceText.attendanceClientRow_jsxText_15d9dcc3}</Text>
-              ) : null}
-            </>
-          ) : null}
-          {(row.saveState !== 'idle' || row.persistedState === 'Unmarked') && (
-            <AttendanceSaveStatus
-              errorMessage={row.errorMessage}
-              onRetry={onRetry}
-              saveState={row.saveState}
-            />
-          )}
+          <AttendanceSaveStatus
+            errorMessage={row.errorMessage}
+            onRetry={onRetry}
+            saveState={row.saveState}
+          />
         </div>
       </div>
     </Paper>
