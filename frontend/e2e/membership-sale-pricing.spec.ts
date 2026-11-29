@@ -359,7 +359,7 @@ test.describe('TASK-078 membership write regressions', () => {
 
     await page.goto('/clients/client-1')
     await page.getByRole('tab', { name: 'Абонементы' }).click()
-    await expect(page.getByText(/· Куплен/)).toBeVisible()
+    await expect(page.getByText(/Оформлен /)).toBeVisible()
     await expect(page.getByText(/22.*июн.*2026|22\.06\.2026/).first()).toBeVisible()
     await expect(page.getByRole('switch', { name: 'Оплачен' })).toHaveCount(0)
     await expect(page.getByText('Не оплачен')).toHaveCount(0)
