@@ -1,5 +1,6 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test, type Locator, type Page, type Route } from '@playwright/test'
 import { checkMixedRosterFilter } from './support/attendance-roster'
+import { expectReadableText } from './support/readable-text'
 import { lesson } from './support/schedule-lesson'
 
 const TODAY = '2026-04-18'
@@ -172,6 +173,108 @@ test('a copied link retries from the keyboard and returns locally in its own tab
   await expect(page.getByTestId(`attendance-today-row-${OCCURRENCE_ID}`)).toBeVisible()
 })
 
+test('coach sees the server membership conflict and can recover from a rejected mark', async ({ page, hasTouch }) => {
+  const conflict = 'Найдено несколько подходящих абонементов. Обновите карточку клиента или обратитесь к администратору.'
+  await mockToday(page, { eveningMarked: false, detailsUnavailable: false })
+  const roster = attendanceRoster()
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}/clients?*`, route => fulfillJson(route, {
+    ...roster,
+    clients: [{ ...roster.clients[0], hasMembershipWarning: true, membershipWarning: conflict }],
+  }))
+  let writes = 0
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}?*`, route => {
+    expect(route.request().method()).toBe('POST')
+    expect(route.request().postDataJSON().AttendanceMarks).toEqual([{ ClientId: CLIENT_ID, State: 'Present' }])
+    writes += 1
+    if (writes === 1) return route.fulfill({ status: 400, json: { errors: { attendanceMarks: [conflict] } } })
+    return route.fulfill({ status: 403, json: { title: 'Доступ изменился' } })
+  })
+  await page.goto(`/attendance/${OCCURRENCE_ID}?lessonDate=${TODAY}`)
+  const row = page.getByTestId(`attendance-client-card-${CLIENT_ID}`)
+  await expect(row.getByText('Иван Иванов', { exact: true })).toBeVisible()
+  await expect(row.getByText(conflict, { exact: true })).toBeVisible()
+  await expect(row.getByText(/абонемент/i)).toHaveCount(1)
+  await expect(row).not.toContainText(/посещение можно отметить|₽|оплата/i)
+  const mark = row.getByRole('radio', { name: 'Был', exact: true })
+  if (hasTouch) await mark.tap()
+  else await mark.press('Space')
+  await expect(row.getByText(/Не сохранено/)).toBeVisible()
+  await expect(page.getByText('Сохранено', { exact: true })).toHaveCount(0)
+  await row.getByRole('button', { name: 'Повторить' }).click()
+  await expect(page.getByText('Занятие недоступно', { exact: true })).toBeVisible()
+  await expect(row).toHaveCount(0)
+  expect(writes).toBe(2)
+})
+
+for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
+  test('attendance text contrast in ' + themeId, async ({ page, browserName }) => {
+    const state = { eveningMarked: false, detailsUnavailable: false }
+    await mockToday(page, state)
+    await page.route('**/api/config', route => fulfillJson(route, {
+      clubName: 'Iron Club', themeId, authBackgroundImageId: 'k4pro-login-v1',
+    }))
+    const warning = 'У клиента нет текущего абонемента, но отметка посещения доступна.'
+    const roster = attendanceRoster()
+    let readOnly = false
+    await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}/clients?*`, route => fulfillJson(route, {
+      ...roster,
+      canEditAttendance: { allowed: !readOnly, reason: readOnly ? 'read-only' : null },
+      clients: [
+        { ...roster.clients[0], state: state.eveningMarked ? 'Present' : 'Unmarked',
+          hasMembershipWarning: true, membershipWarning: warning },
+        { ...roster.clients[0], id: 'client-2', fullName: 'Анна Петрова' },
+      ],
+    }))
+    const sizes = browserName === 'chromium'
+      ? [{ width: 390, height: 844 }, { width: 1440, height: 1200 }]
+      : [page.viewportSize()!]
+    for (const size of sizes) {
+      readOnly = false
+      state.eveningMarked = false
+      await page.setViewportSize(size)
+      await page.goto('/attendance')
+      const sample = (node: Locator, label: string) =>
+        expectReadableText(node, `${size.width}-${label}`)
+      const lessonRow = page.getByTestId(`attendance-today-row-${OCCURRENCE_ID}`)
+      await sample(lessonRow.getByText('Алиса'), 'trainer')
+      await lessonRow.getByRole('button').click()
+      const filter = page.getByRole('group', { name: 'Показывать клиентов' })
+      await filter.getByText('Все', { exact: true }).click()
+      const row = page.getByTestId(`attendance-client-card-${CLIENT_ID}`)
+      await expect(page.getByTestId('attendance-client-card-client-2')).toBeVisible()
+      const explanation = row.getByText(warning, { exact: true })
+      await expect(row.getByText(/абонемент/i)).toHaveCount(1)
+      await sample(explanation, 'warning-reason')
+      expect.soft(await explanation.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14)
+      expect.soft(await explanation.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
+      await sample(row.getByText('Выберите состояние'), 'idle')
+      let resume!: () => void
+      const pending = new Promise<void>(resolve => { resume = resolve })
+      await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}?*`, async route => {
+        await pending
+        await route.fallback()
+      }, { times: 1 })
+      await row.getByRole('radio', { name: 'Был', exact: true }).click()
+      try {
+        await sample(row.getByText('Сохраняем…'), 'pending')
+      } finally {
+        resume()
+      }
+      await sample(page.locator('.attendance-confirmation [role=status]'), 'named-confirmation')
+      await sample(row.getByText('Сохранено', { exact: true }), 'saved')
+      await expect(row.getByRole('radio', { name: 'Был', exact: true })).toBeChecked()
+      readOnly = true
+      await page.reload()
+      await page.getByRole('group', { name: 'Показывать клиентов' }).getByText('Все', { exact: true }).click()
+      const denied = 'Занятие доступно только для просмотра.'
+      await expect(row.getByText(/отметка посещения доступна/)).toHaveCount(0)
+      await sample(row.getByText('Есть предупреждение по абонементу', { exact: true }), 'denied-warning')
+      await sample(row.getByText(denied), 'denied-client')
+      await sample(page.locator('.attendance-roster-section').getByText(denied).first(), 'denied-lesson')
+    }
+  })
+}
+
 async function mockToday(page: Page, state: { eveningMarked: boolean; detailsUnavailable: boolean }) {
   const filler = Array.from({ length: 24 }, (_, index) => ({
     ...morning, lessonOccurrenceId: `occ-${index}`, groupName: `Группа ${index}`,
@@ -256,3 +359,85 @@ async function expectNoHorizontalScroll(page: Page) {
     document.documentElement.scrollWidth <= document.documentElement.clientWidth
   ))).toBe(true)
 }
+
+test('TASK-232 confirms the exact client, keeps keyboard progress and opens the saved mark without writing', async ({ page, hasTouch }) => {
+  const names = [
+    'Алексеева Анна Александровна', 'Власов Игорь Павлович', 'Денисова Ольга Ивановна',
+    'Захарова Полина Константиновна', 'Орлов Александр Евгеньевич',
+    'Петров Максим Александрович', 'Петров Максим Дмитриевич', 'Смирнов Роман Александрович',
+  ]
+  const postMarks: Array<{ ClientId: string; State: string }> = []
+  const roster = attendanceRoster()
+  roster.clients = names.map((fullName, index) => ({
+    ...roster.clients[0], id: `client-${index + 1}`, fullName,
+    state: index < 5 ? 'Present' : 'Unmarked',
+  }))
+  await mockToday(page, { eveningMarked: false, detailsUnavailable: false })
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}/clients?**`, route => fulfillJson(route, roster))
+  let releaseSave!: () => void
+  const gate = new Promise<void>(resolve => { releaseSave = resolve })
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}?**`, async route => {
+    const [mark] = route.request().postDataJSON().AttendanceMarks
+    postMarks.push(mark)
+    await gate
+    roster.clients.find(client => client.id === mark.ClientId)!.state = mark.State
+    return fulfillJson(route, { ...roster, attendanceMarks: [{ clientId: mark.ClientId, state: mark.State }] })
+  })
+  await page.goto(`/attendance/${OCCURRENCE_ID}?lessonDate=${TODAY}`)
+  const group = (index: number) => page.getByRole('radiogroup', { name: names[index], exact: true })
+  const mark = (index: number, label: string) => group(index).getByRole('radio', { name: label, exact: true })
+  const target = 6
+  const selected = mark(target, 'Не отмечено')
+  const edit = page.getByRole('button', { name: 'Изменить', exact: true })
+  await expect(group(5)).toBeVisible()
+  if (hasTouch) {
+    await mark(target, 'Был').tap()
+  } else {
+    await selected.focus()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: `Открыть карточку клиента ${names[target]}` })).toBeFocused()
+    await page.keyboard.press('Shift+Tab')
+    await expect(selected).toBeFocused()
+    expect(postMarks).toHaveLength(0)
+    await page.keyboard.press('ArrowRight')
+  }
+  await expect.poll(() => postMarks).toEqual([{ ClientId: 'client-7', State: 'Present' }])
+  await expect(group(target).getByRole('radio', { name: 'Был', exact: true })).toBeDisabled()
+  await expect(edit).toHaveCount(0)
+  releaseSave()
+  await expect(group(target)).toHaveCount(0)
+  await expect(page.getByRole('status')).toHaveText(`${names[target]} — был`)
+  if (!hasTouch) await expect(mark(7, 'Не отмечено')).toBeFocused()
+  if (hasTouch) await edit.tap()
+  else await edit.press('Enter')
+  const present = mark(target, 'Был')
+  await expect(present).toBeChecked()
+  await expect(present).toBeFocused()
+  await expect(present).toBeInViewport()
+  const confirmation = page.getByRole('status')
+  await expect(confirmation).toBeInViewport()
+  const [headerBox, messageBox, focusedBox] = await Promise.all([
+    page.locator('.app-shell__header').boundingBox(), confirmation.boundingBox(), present.boundingBox(),
+  ])
+  expect(messageBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 1)
+  expect(focusedBox!.y).toBeGreaterThanOrEqual(messageBox!.y + messageBox!.height)
+  expect(postMarks).toHaveLength(1)
+  if (hasTouch) await mark(target, 'Не был').tap()
+  else await present.press('ArrowRight')
+  await expect(page.getByRole('status')).toHaveText(`${names[target]} — не был`)
+  expect(postMarks[1]).toEqual({ ClientId: 'client-7', State: 'Absent' })
+
+  await page.reload()
+  await expect(edit).toHaveCount(0)
+  await page.getByTestId('attendance-roster-view-control').getByText('Все', { exact: true }).click()
+  await expect(mark(target, 'Не был')).toBeChecked()
+  expect(postMarks).toHaveLength(2)
+  if (!hasTouch) {
+    await page.getByTestId('attendance-roster-view-control').getByText('Не отмечено', { exact: true }).click()
+    await mark(7, 'Не отмечено').press('ArrowRight')
+    await expect(mark(5, 'Не отмечено')).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await expect(edit).toBeFocused()
+    expect(postMarks).toHaveLength(4)
+  }
+})

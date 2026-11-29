@@ -24,6 +24,7 @@ export function AttendanceClientRow({
   onRetry,
 }: AttendanceClientRowProps) {
   const { client } = row
+  const nameId = `attendance-client-name-${client.id}`
   const pendingReasonId = `attendance-client-profile-pending-${client.id}`
   const photoUrl = client.photo
     ? buildClientPhotoUrl(
@@ -31,17 +32,14 @@ export function AttendanceClientRow({
         client.photo.uploadedAt ?? client.photo.path ?? 'attendance',
       )
     : null
-  const statusLabel = client.isProfessional
-    ? fe4AttendanceText.attendanceClientRow_string_81ee659f
-    : client.membershipWarning
-      ? fe4AttendanceText.attendanceClientRow_string_56e8a553
-      : !client.hasActiveMembership
-        ? fe4AttendanceText.attendanceClientRow_string_64add130
-        : null
+  const membershipWarning = disabledReason
+    ? fe4AttendanceText.attendanceClientRow_string_56e8a553
+    : client.membershipWarningMessage || fe4AttendanceText.membershipWarningEditable
 
   return (
     <Paper
       className="attendance-client-card"
+      data-attendance-client={client.id}
       data-testid={`attendance-client-card-${client.id}`}
       radius="lg"
       withBorder
@@ -57,30 +55,30 @@ export function AttendanceClientRow({
           />
           <Stack className="attendance-client-main" gap={6}>
             <div>
-              <Text fw={700}>{client.fullName}</Text>
-              {statusLabel ? <Text c="dimmed" size="sm">{statusLabel}</Text> : null}
-            </div>
-            <Group gap="xs" wrap="wrap">
-              {client.isProfessional ? <Badge color="blue" variant="light">{fe4AttendanceText.attendanceClientRow_jsxText_76fc7876}</Badge> : null}
-              {client.membershipWarning ? (
-                <Badge color="yellow" variant="light">{fe4AttendanceText.attendanceClientRow_jsxText_7730c85c}</Badge>
+              <Text fw={700} id={nameId}>{client.fullName}</Text>
+              {client.isProfessional ? (
+                <Text c="var(--crm-status-neutral-fg)" size="sm">{fe4AttendanceText.attendanceClientRow_string_81ee659f}</Text>
               ) : null}
-            </Group>
-            {client.membershipWarningMessage ? (
-              <Text c="var(--crm-status-warning)" size="sm">{client.membershipWarningMessage}</Text>
+            </div>
+            {client.isProfessional ? (
+              <Badge color="blue" variant="light">{fe4AttendanceText.attendanceClientRow_jsxText_76fc7876}</Badge>
+            ) : null}
+            {client.membershipWarning ? (
+              <Text c="var(--crm-status-warning-fg)" className="attendance-client-warning">{membershipWarning}</Text>
             ) : null}
           </Stack>
         </Group>
 
         <div className="attendance-client-actions">
           <AttendanceStateControl
-            clientName={client.fullName}
-            disabled={row.saveState === 'pending' || Boolean(disabledReason)}
+            nameId={nameId}
+            disabled={Boolean(disabledReason)}
+            pending={row.saveState === 'pending'}
             onChange={onChange}
             value={row.displayedState}
           />
           {disabledReason ? (
-            <Text c="dimmed" size="sm">
+            <Text c="var(--crm-status-neutral-fg)" size="sm">
               {disabledReason}
             </Text>
           ) : null}
@@ -109,11 +107,13 @@ export function AttendanceClientRow({
               ) : null}
             </>
           ) : null}
-          <AttendanceSaveStatus
-            errorMessage={row.errorMessage}
-            onRetry={onRetry}
-            saveState={row.saveState}
-          />
+          {(row.saveState !== 'idle' || row.persistedState === 'Unmarked') && (
+            <AttendanceSaveStatus
+              errorMessage={row.errorMessage}
+              onRetry={onRetry}
+              saveState={row.saveState}
+            />
+          )}
         </div>
       </div>
     </Paper>

@@ -15,6 +15,7 @@ import { ResponsiveButtonGroup } from '../../shared/ux'
 import {
   formatCurrencyValue,
   formatDateValue,
+  formatMembershipPeriod,
 } from '../ClientManagement.formatting'
 import type {
   MembershipActionSubmission,
@@ -180,13 +181,15 @@ export function MembershipCorrectionPanel({
     <Paper className="hint-card" radius="8px" withBorder>
       <form noValidate onSubmit={form.onSubmit((values) => void submit(values))}>
         <Stack gap="md">
-          <div>
+          <Stack gap={4} className="membership-payment-summary">
             <Text fw={700}>{currentMembership.membershipName}</Text>
-            <Text c="dimmed" size="sm">{fe7ClientMembershipText.saleFacts(
+            <Text fw={600}>{fe7ClientMembershipText.salePayment(
               formatCurrencyValue(currentMembership.grossAmount),
-              formatDateValue(currentMembership.purchaseDate),
+              formatDateValue(currentMembership.paymentDate),
             )}</Text>
-          </div>
+            <Text size="sm">{fe7ClientMembershipText.salePeriod(formatMembershipPeriod(currentMembership))}</Text>
+            <Text size="sm">{fe7ClientMembershipText.saleIssued(formatDateValue(currentMembership.purchaseDate))}</Text>
+          </Stack>
           {formError && <Alert color="red">{formError}</Alert>}
           <SimpleGrid cols={{ base: 1, md: 2 }}>
             <PaymentDateInput

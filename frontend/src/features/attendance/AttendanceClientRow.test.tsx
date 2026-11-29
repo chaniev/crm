@@ -39,6 +39,11 @@ describe('AttendanceClientRow profile action', () => {
     )
 
     const card = screen.getByTestId('attendance-client-card-client-1')
+    const group = within(card).getByRole('radiogroup', { name: 'Иван Иванов' })
+    const radios = within(group).getAllByRole('radio')
+    expect(radios.every((radio) => radio.matches('input[type="radio"]'))).toBe(true)
+    expect(new Set(radios.map((radio) => radio.getAttribute('name'))).size).toBe(1)
+    expect(radios[0]).toBeChecked()
     const action = within(card).getByRole('button', {
       name: 'Открыть карточку клиента Иван Иванов',
     })
@@ -103,5 +108,36 @@ describe('AttendanceClientRow profile action', () => {
     expect(buttons.indexOf(action)).toBeLessThan(buttons.indexOf(retry))
     fireEvent.click(action)
     expect(onOpenClient).toHaveBeenCalledWith('client-1')
+  })
+})
+
+describe('attendance membership warnings', () => {
+  const reason = 'У клиента нет текущего абонемента, но отметка посещения доступна.'
+  const conflict = 'Найдено несколько подходящих абонементов. Обновите карточку клиента или обратитесь к администратору.'
+  const generic = 'Есть предупреждение по абонементу'
+  test.each([
+    [true, reason, null, reason],
+    [true, conflict, null, conflict],
+    [true, undefined, null, generic + '. Посещение можно отметить'],
+    [true, reason, 'Будущее занятие доступно только для просмотра.', generic],
+    [true, reason, 'Отмененное занятие доступно только для просмотра.', generic],
+    [true, reason, 'Редактирование посещаемости недоступно.', generic],
+    [false, reason, null, null],
+  ] as const)('renders one permitted explanation for %j / %j / %j', (flag, message, disabledReason, expected) => {
+    const row = buildRow('idle')
+    row.client.membershipWarning = flag
+    row.client.membershipWarningMessage = message
+    row.client.hasActiveMembership = false
+    renderWithProviders(
+      <AttendanceClientRow disabledReason={disabledReason} onChange={vi.fn()} onRetry={vi.fn()} row={row} />,
+    )
+    const card = screen.getByTestId('attendance-client-card-client-1')
+    expect(within(card).getByText(row.client.fullName)).toBeVisible()
+    const warnings = within(card).queryAllByText(/абонемент/i)
+    expect(warnings.map(node => node.textContent)).toEqual(expected ? [expected] : [])
+    if (disabledReason) {
+      expect(within(card).getByText(disabledReason)).toBeVisible()
+      expect(within(card).getByRole('radio', { name: 'Был' })).toBeDisabled()
+    }
   })
 })

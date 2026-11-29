@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "task_id": "TASK-232",
+  "expected_branch": "fix/TASK-232-attendance-named-save-feedback",
+  "areas": ["frontend"],
+  "playwright": [
+    {
+      "id": "frontend.attendance-mark-feedback",
+      "spec": "e2e/attendance-today-worklist.spec.ts",
+      "projects": ["chromium", "iphone-air-webkit", "iphone-17-pro-max-webkit"]
+    }
+  ]
+}
