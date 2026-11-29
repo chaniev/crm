@@ -240,6 +240,7 @@ test('TASK-235 keeps the full profile name and radio options together in an eigh
     await info.attach(`roster-${viewport.width}.json`, {
       body: JSON.stringify({ viewport, rowHeights, nameGap, optionGap, swipes }), contentType: 'application/json',
     })
+    expect(await profile.evaluate(node => getComputedStyle(node).textDecorationLine)).toBe('underline')
     expect.soft(profileText.trim()).toBe(names[6])
     expect.soft(optionGap).toBeGreaterThanOrEqual(8)
     const imagePath = info.outputPath(`roster-${viewport.width}.png`)

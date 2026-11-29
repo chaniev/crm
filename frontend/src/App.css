@@ -4683,11 +4683,9 @@
   font: inherit;
   font-weight: 700;
   text-align: left;
-  color: var(--crm-text-heading);
-}
-
-.attendance-client-profile-action:hover {
+  color: var(--crm-accent-1-fg);
   text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .attendance-client-profile-action:focus-visible {
