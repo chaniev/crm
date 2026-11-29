@@ -214,7 +214,7 @@ function AttendanceTodayRow({
       </Text>
       <div className="attendance-today-row__details">
         <Text size="sm">{lesson.branchName} {fe4AttendanceText.attendanceTodayWorklist_jsxText_a137f17a}{lesson.hallName}</Text>
-        <Text c="dimmed" size="sm">{trainers}</Text>
+        <Text c="var(--crm-status-neutral-fg)" size="sm">{trainers}</Text>
       </div>
       <Text className="attendance-today-row__count" fw={700} size="sm">
         {resources.attendance.today.unmarkedCount} {lesson.unmarkedClientCount}

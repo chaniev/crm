@@ -60,16 +60,16 @@ export function AttendanceClientRow({
           <Stack className="attendance-client-main" gap={6}>
             <div>
               <Text fw={700} id={nameId}>{client.fullName}</Text>
-              {statusLabel ? <Text c="dimmed" size="sm">{statusLabel}</Text> : null}
+              {statusLabel ? <Text c="var(--crm-status-neutral-fg)" size="sm">{statusLabel}</Text> : null}
             </div>
             <Group gap="xs" wrap="wrap">
               {client.isProfessional ? <Badge color="blue" variant="light">{fe4AttendanceText.attendanceClientRow_jsxText_76fc7876}</Badge> : null}
               {client.membershipWarning ? (
-                <Badge color="yellow" variant="light">{fe4AttendanceText.attendanceClientRow_jsxText_7730c85c}</Badge>
+                <Text c="var(--crm-text-primary)" className="attendance-client-warning" fw={700}>{fe4AttendanceText.attendanceClientRow_jsxText_7730c85c}</Text>
               ) : null}
             </Group>
             {client.membershipWarningMessage ? (
-              <Text c="var(--crm-status-warning)" size="sm">{client.membershipWarningMessage}</Text>
+              <Text c="var(--crm-status-warning-fg)" className="attendance-client-warning">{client.membershipWarningMessage}</Text>
             ) : null}
           </Stack>
         </Group>
@@ -83,7 +83,7 @@ export function AttendanceClientRow({
             value={row.displayedState}
           />
           {disabledReason ? (
-            <Text c="dimmed" size="sm">
+            <Text c="var(--crm-status-neutral-fg)" size="sm">
               {disabledReason}
             </Text>
           ) : null}

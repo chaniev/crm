@@ -1,5 +1,6 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test, type Locator, type Page, type Route } from '@playwright/test'
 import { checkMixedRosterFilter } from './support/attendance-roster'
+import { expectReadableText } from './support/readable-text'
 import { lesson } from './support/schedule-lesson'
 
 const TODAY = '2026-04-18'
@@ -171,6 +172,75 @@ test('a copied link retries from the keyboard and returns locally in its own tab
   await expect(direct.getByTestId(`attendance-today-row-${OCCURRENCE_ID}`)).toBeVisible()
   await expect(page.getByTestId(`attendance-today-row-${OCCURRENCE_ID}`)).toBeVisible()
 })
+
+for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
+  test('attendance text contrast in ' + themeId, async ({ page, browserName }) => {
+    const state = { eveningMarked: false, detailsUnavailable: false }
+    await mockToday(page, state)
+    await page.route('**/api/config', route => fulfillJson(route, {
+      clubName: 'Iron Club', themeId, authBackgroundImageId: 'k4pro-login-v1',
+    }))
+    const warning = 'У клиента закончился абонемент. Посещение всё равно можно отметить.'
+    const roster = attendanceRoster()
+    let readOnly = false
+    await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}/clients?*`, route => fulfillJson(route, {
+      ...roster,
+      canEditAttendance: { allowed: !readOnly, reason: readOnly ? 'read-only' : null },
+      clients: [
+        { ...roster.clients[0], state: state.eveningMarked ? 'Present' : 'Unmarked',
+          membershipWarning: true, membershipWarningMessage: warning },
+        { ...roster.clients[0], id: 'client-2', fullName: 'Анна Петрова' },
+      ],
+    }))
+    const sizes = browserName === 'chromium'
+      ? [{ width: 390, height: 844 }, { width: 1440, height: 1200 }]
+      : [page.viewportSize()!]
+    for (const size of sizes) {
+      readOnly = false
+      state.eveningMarked = false
+      await page.setViewportSize(size)
+      await page.goto('/attendance')
+      const sample = (node: Locator, label: string) =>
+        expectReadableText(node, `${size.width}-${label}`)
+      const lessonRow = page.getByTestId(`attendance-today-row-${OCCURRENCE_ID}`)
+      await sample(lessonRow.getByText('Алиса'), 'trainer')
+      await lessonRow.getByRole('button').click()
+      const filter = page.getByRole('group', { name: 'Показывать клиентов' })
+      await filter.getByText('Все', { exact: true }).click()
+      const row = page.getByTestId(`attendance-client-card-${CLIENT_ID}`)
+      await expect(page.getByTestId('attendance-client-card-client-2')).toBeVisible()
+      await sample(row.getByText('Есть предупреждение по абонементу'), 'participant-hint')
+      const badge = row.getByText('Проблема с абонементом')
+      await sample(badge, 'warning-label')
+      expect.soft(await badge.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14)
+      const explanation = row.getByText(warning)
+      await sample(explanation, 'warning-reason')
+      expect.soft(await explanation.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
+      await sample(row.getByText('Выберите состояние'), 'idle')
+      let resume!: () => void
+      const pending = new Promise<void>(resolve => { resume = resolve })
+      await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}?*`, async route => {
+        await pending
+        await route.fallback()
+      }, { times: 1 })
+      await row.getByRole('radio', { name: 'Был', exact: true }).click()
+      try {
+        await sample(row.getByText('Сохраняем…'), 'pending')
+      } finally {
+        resume()
+      }
+      await sample(page.locator('.attendance-confirmation [role=status]'), 'named-confirmation')
+      await sample(row.getByText('Сохранено', { exact: true }), 'saved')
+      await expect(row.getByRole('radio', { name: 'Был', exact: true })).toBeChecked()
+      readOnly = true
+      await page.reload()
+      await page.getByRole('group', { name: 'Показывать клиентов' }).getByText('Все', { exact: true }).click()
+      const denied = 'Занятие доступно только для просмотра.'
+      await sample(row.getByText(denied), 'denied-client')
+      await sample(page.locator('.attendance-roster-section').getByText(denied).first(), 'denied-lesson')
+    }
+  })
+}
 
 async function mockToday(page: Page, state: { eveningMarked: boolean; detailsUnavailable: boolean }) {
   const filler = Array.from({ length: 24 }, (_, index) => ({
