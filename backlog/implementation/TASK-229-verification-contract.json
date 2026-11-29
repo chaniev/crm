@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "task_id": "TASK-229",
+  "expected_branch": "feature/TASK-229-membership-payment-summary",
+  "areas": ["frontend"],
+  "playwright": [
+    {
+      "id": "frontend.membership-payment-summary",
+      "spec": "e2e/membership-payment-summary.spec.ts",
+      "projects": ["chromium", "iphone-air-webkit", "iphone-17-pro-max-webkit"],
+      "timeout_seconds": 600
+    },
+    {
+      "id": "frontend.membership-sale-pricing",
+      "spec": "e2e/membership-sale-pricing.spec.ts",
+      "projects": ["chromium"],
+      "timeout_seconds": 900
+    }
+  ]
+}

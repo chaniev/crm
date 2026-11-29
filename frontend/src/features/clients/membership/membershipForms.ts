@@ -10,6 +10,7 @@ import type {
   MembershipCorrectionFormValues,
   MembershipRenewFormValues,
 } from '../ClientManagement.types'
+import { membershipPeriodStart } from '../ClientManagement.formatting'
 import { mapMembershipTargetsToGroupIds } from './membershipTargetGroups'
 import { fe7ClientMembershipText } from '../../../resources/fe-7-client-membership'
 
@@ -51,7 +52,7 @@ export function createMembershipCorrectionInitialValues(
   currentMembership: ClientMembership,
 ): MembershipCorrectionFormValues {
   return {
-    validFrom: currentMembership.individualValidFrom ?? currentMembership.purchaseDate,
+    validFrom: membershipPeriodStart(currentMembership),
     validTo: currentMembership.expirationDate ?? '',
     paymentDate: currentMembership.paymentDate,
     targetGroupIds: mapMembershipTargetsToGroupIds(currentMembership.targetGroups),

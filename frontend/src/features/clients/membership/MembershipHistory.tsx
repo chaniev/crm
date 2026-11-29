@@ -5,7 +5,7 @@ import {
   compareMembershipHistory,
   formatCurrencyValue,
   formatDateValue,
-  formatExpirationValue,
+  formatMembershipPeriod,
   formatMembershipChangeReason,
   formatMembershipPricingProvenance,
   formatMembershipVersionDate,
@@ -61,18 +61,13 @@ export function MembershipHistory({
                         {fe7ClientMembershipText.membershipHistory_jsxText_fb305b47}</Badge>
                     )}
                   </Group>
-                  <Text c="dimmed" size="sm">
-                    {formatDateValue(membership.purchaseDate)} {fe7ClientMembershipText.membershipHistory_jsxText_3973e022}{' '}
-                    {formatExpirationValue(
-                      membership.behaviorKind,
-                      membership.expirationDate,
-                    )}
-                  </Text>
+                  <Text fw={600} size="sm">{fe7ClientMembershipText.salePayment(
+                    formatCurrencyValue(membership.grossAmount),
+                    formatDateValue(membership.paymentDate),
+                  )}</Text>
+                  <Text size="sm">{fe7ClientMembershipText.salePeriod(formatMembershipPeriod(membership))}</Text>
+                  <Text size="sm">{fe7ClientMembershipText.saleRecorded(formatPaymentRecordingValue(membership))}</Text>
                   <TargetGroupsLine membership={membership} />
-                  <Text size="sm">{formatCurrencyValue(membership.grossAmount)}</Text>
-                  <Text c="dimmed" size="xs">
-                    {formatDateValue(membership.paymentDate)} {fe7ClientMembershipText.membershipHistory_jsxText_a137f17a}{formatPaymentRecordingValue(membership)}
-                  </Text>
                   <Text c="dimmed" size="xs">
                     {fe7ClientMembershipText.membershipHistory_jsxText_81f1186d}{formatMembershipVersionDate(membership)}
                   </Text>
@@ -115,11 +110,7 @@ export function MembershipHistory({
                     </Table.Td>
                     <Table.Td>
                       <Text c="dimmed" size="sm">
-                        {formatDateValue(membership.purchaseDate)} {fe7ClientMembershipText.membershipHistory_jsxText_3973e022}{' '}
-                        {formatExpirationValue(
-                          membership.behaviorKind,
-                          membership.expirationDate,
-                        )}
+                        {formatMembershipPeriod(membership)}
                       </Text>
                     </Table.Td>
                     <Table.Td>
