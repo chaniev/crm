@@ -4658,6 +4658,12 @@
   min-width: 0;
 }
 
+.attendance-client-main .attendance-client-warning {
+  font-size: var(--crm-type-body-compact-size);
+  line-height: var(--crm-type-body-compact-line-height);
+  overflow-wrap: anywhere;
+}
+
 .attendance-client-identity {
   min-width: 0;
 }

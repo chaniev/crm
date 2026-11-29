@@ -576,7 +576,7 @@ function AttendanceRosterWorkspace({
         <PageSection className="attendance-roster-section" variant="plain">
           <Stack gap="lg">
             {attendanceEditDeniedReason ? (
-              <Text c="dimmed" fw={600} size="sm">
+              <Text c="var(--crm-status-neutral-fg)" fw={600} size="sm">
                 {attendanceEditDeniedReason}
               </Text>
             ) : null}
