@@ -4855,7 +4855,7 @@
 .attention-client-row-card[data-mobile] {
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--crm-space-1) / 2);
-  padding: calc(var(--crm-space-3) / 2) calc(var(--crm-space-5) / 2);
+  padding: var(--crm-space-1) calc(var(--crm-space-5) / 2);
   overflow-wrap: anywhere;
 }
 
@@ -4890,6 +4890,46 @@
   overflow: visible;
   overflow-wrap: anywhere;
   white-space: normal;
+}
+
+.attention-sale-link {
+  color: inherit;
+  text-decoration: underline;
+  scroll-margin-block: 4rem calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+.attention-client-row-card[data-mobile] .attention-sale-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.attention-client-row-card[data-mobile] .attention-client-row__reasons[data-multiple-sales] {
+  row-gap: var(--crm-space-2);
+}
+
+.attention-client-row__content[data-sale-beside-reason] {
+  grid-template-columns: minmax(0, 1fr) fit-content(30%);
+}
+
+.attention-client-row__content[data-sale-beside-reason] > .attention-client-row__name {
+  grid-column: 1 / -1;
+}
+
+.attention-client-row__content[data-sale-beside-reason] > .attention-sale-link {
+  grid-column: 2;
+  grid-row: 2;
+  margin-inline-start: var(--crm-space-1);
+  align-self: start;
+}
+
+.attention-client-row-card[data-mobile]:has([data-sale-beside-reason]) {
+  row-gap: var(--crm-space-2);
+}
+
+.attention-client-row__content[data-sale-beside-reason] > .attention-client-row__details {
+  grid-column: 1 / -1;
 }
 
 .attention-client-row__details {

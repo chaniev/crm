@@ -52,6 +52,7 @@ export type PendingClientProfileReturn = {
 
 export type NavigateOptions = {
   replace?: boolean
+  preventScroll?: boolean
   state?: unknown
 }
 
@@ -109,7 +110,9 @@ export function useAppRoute() {
       const nextState =
         options.state ?? stripAppReturnSnapshotsFromHistoryState(window.history.state)
 
-      if (nextPath === pathname) {
+      const currentPath = normalizePathname(window.location.pathname + window.location.search)
+      const currentHash = nextPath.includes('#') ? window.location.hash : ''
+      if (nextPath === currentPath + currentHash) {
         return
       }
 
@@ -119,17 +122,17 @@ export function useAppRoute() {
         window.history.pushState(nextState, '', nextPath)
       }
 
-      setPathname(nextPath)
-      window.scrollTo({ top: 0 })
+      setPathname(normalizePathname(window.location.pathname + window.location.search))
+      if (!options.preventScroll) window.scrollTo({ top: 0 })
     },
-    [pathname],
+    [],
   )
 
   const clearCurrentReturnSnapshots = useCallback(() => {
     window.history.replaceState(
       stripAppReturnSnapshotsFromHistoryState(window.history.state),
       '',
-      `${window.location.pathname}${window.location.search}`,
+      window.location.href,
     )
   }, [])
 

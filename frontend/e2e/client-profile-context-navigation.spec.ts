@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { checkClientViewports, expectNoHorizontalOverflow, expectReachableActions } from './support/client-action-layout'
+import { attentionCard, HEAD_COACH_SESSION, membershipReason, mockAttentionApi } from './support/attention'
 import { lesson } from './support/schedule-lesson'
 
 const APP_CONFIG = {
@@ -1076,3 +1077,95 @@ test.describe('TASK-018 · карточка и формы клиента', () =>
     await expect(surname).toHaveValue('Черновик')
   })
 })
+
+for (const width of [390, 1440]) {
+  test(`TASK-228 restores the exact attention sale at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1200 })
+    const cards = Array.from({ length: 8 }, (_, index) => attentionCard(index + 1))
+    const client = cards[3]
+    client.reasons.push(membershipReason(12))
+    let visibleCards = cards
+    await mockAttentionApi(page, { onAttentionItems: route => fulfillJson(route, 200, visibleCards) })
+    const sales = [4, 12].map(index => ({
+      ...membershipReason(index), id: `version-${index}`, pricingMode: 'AmountOnly',
+      grossAmount: 100 * index, coverageKind: 'AllGroups', entitlementState: 'Active',
+      purchaseDate: `2026-07-${String(index).padStart(2, '0')}`, paymentDate: '2026-07-10',
+    }))
+    let availableSales = sales
+    await page.route('**/api/clients/client-4', route => fulfillJson(route, 200, {
+      ...CLIENT_DETAILS_RESPONSE, id: client.clientId, fullName: client.fullName,
+      currentMemberships: availableSales,
+    }))
+    await page.route('**/clients/client-4?*', route => route.request().isNavigationRequest()
+      ? route.continue() : route.fallback())
+    await page.goto('/attention')
+    const row = page.getByTestId('attention-client-card-client-4')
+    const link = row.getByRole('link', { name: 'Месяц', exact: true }).nth(1)
+    const selector = page.getByRole('combobox', { name: 'Абонемент', exact: true })
+    await expect(row.locator('a[href^="tel:"]').first()).toHaveAttribute('href', `tel:${client.phone}`)
+    await expect(link).toHaveAttribute('href', '/clients/client-4?saleId=sale-12#memberships')
+    if (width === 390 && test.info().project.use.hasTouch) {
+      await link.tap()
+    } else {
+      await link.focus()
+      await page.keyboard.press('Enter')
+    }
+    await expect(selector).toHaveValue('sale-12')
+    await page.reload()
+    await expect(selector).toHaveValue('sale-12')
+    const payment = page.getByLabel('Дата оплаты', { exact: true })
+    await payment.fill('2026-07-09')
+    page.once('dialog', dialog => dialog.dismiss())
+    await selector.selectOption('sale-4')
+    await expect(selector).toHaveValue('sale-12')
+    await expect(payment).toHaveValue('2026-07-09')
+    page.once('dialog', dialog => dialog.accept())
+    await selector.selectOption('sale-4')
+    await expect(page).toHaveURL(/saleId=sale-4#memberships$/)
+    visibleCards = [...cards].reverse()
+    await page.getByRole('button', { name: 'К списку внимания' }).click()
+    await expect(link).toBeFocused()
+    const nav = page.getByRole('navigation', { name: 'Мобильная навигация' })
+    if (await nav.isVisible()) {
+      expect((await link.boundingBox())!.y + (await link.boundingBox())!.height)
+        .toBeLessThanOrEqual((await nav.boundingBox())!.y)
+    }
+    availableSales = [sales[0]]
+    await link.click()
+    await expect(page.getByText('Выбранная продажа недоступна.')).toBeVisible()
+    await expect(selector).toHaveCount(0)
+    await page.goBack()
+    await expect(link).toBeFocused()
+    await link.click()
+    visibleCards = cards.filter(card => card !== client)
+    await page.goBack()
+    await expect(page.getByRole('heading', { name: 'Список клиентов' })).toBeFocused()
+  })
+}
+
+for (const denial of [403, 404, 'read-only'] as const) {
+  test(`TASK-228 keeps a return path for unavailable sale (${denial})`, async ({ page }) => {
+    await mockAttentionApi(page, { attentionItems: [attentionCard()] })
+    if (denial === 'read-only') {
+      await page.route('**/api/auth/session', route => fulfillJson(route, 200, {
+        ...HEAD_COACH_SESSION, user: { ...HEAD_COACH_SESSION.user, permissions: {
+          ...HEAD_COACH_SESSION.user.permissions, canManageClients: false,
+        } },
+      }))
+    }
+    await page.route('**/api/clients/client-1', route => denial === 'read-only'
+      ? fulfillJson(route, 200, CLIENT_DETAILS_RESPONSE)
+      : fulfillJson(route, denial, { title: 'Клиент недоступен' }))
+    await page.goto('/attention')
+    const link = page.getByRole('link', { name: 'Месяц', exact: true })
+    await link.click()
+    if (denial === 'read-only') {
+      await expect(page.getByText('Выбранная продажа недоступна.')).toBeVisible()
+      await expect(page.getByRole('tab', { name: 'Абонементы' })).toHaveCount(0)
+    } else {
+      await expect(page.getByRole('alert').first()).toBeVisible()
+    }
+    await page.getByRole('button', { name: 'К списку внимания' }).click()
+    await expect(link).toBeFocused()
+  })
+}

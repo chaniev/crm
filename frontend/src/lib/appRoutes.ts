@@ -20,7 +20,7 @@ export type AppRoute =
   }
   | { kind: 'clientCreate' }
   | { kind: 'clientPreview'; clientId: string }
-  | { kind: 'clientDetails'; clientId: string }
+  | { kind: 'clientDetails'; clientId: string; saleId?: string }
   | { kind: 'clientEdit'; clientId: string }
   | { kind: 'groupCreate' }
   | { kind: 'groupEdit'; groupId: string }
@@ -364,7 +364,8 @@ export function getRoutePath(route: AppRoute) {
     case 'clientPreview':
       return `/clients/${encodeURIComponent(route.clientId)}/preview`
     case 'clientDetails':
-      return `/clients/${encodeURIComponent(route.clientId)}`
+      return `/clients/${encodeURIComponent(route.clientId)}` +
+        (route.saleId === undefined ? '' : `?saleId=${encodeURIComponent(route.saleId)}#memberships`)
     case 'clientEdit':
       return `/clients/${encodeURIComponent(route.clientId)}/edit`
     case 'groupCreate':
@@ -381,7 +382,7 @@ export function getRoutePath(route: AppRoute) {
 }
 
 export function parseRoute(pathname: string): ParsedRoute {
-  const { requestedPath, routePathname } = splitRequestedPath(pathname)
+  const { requestedPath, routePathname } = splitRequestedPath(pathname.split('#', 1)[0])
   const normalizedPathname = normalizePathname(routePathname)
   const normalizedRequestedPath = splitRequestedPath(normalizedPathname).routePathname
 
@@ -535,7 +536,9 @@ export function parseRoute(pathname: string): ParsedRoute {
 
   const clientDetailsMatch = normalizedRequestedPath.match(CLIENT_DETAILS_ROUTE_PATTERN)
   if (clientDetailsMatch) {
+    const saleId = getQueryValue(requestedPath, 'saleId')
     return {
+      ...(saleId === null ? {} : { saleId }),
       kind: 'clientDetails',
       clientId: safeDecodePathComponent(clientDetailsMatch[1]),
     }

@@ -1,3 +1,5 @@
+import type { ClientProfileAttentionOrigin } from '../clients/clientProfileReturnState'
+import { getRoutePath } from '../../lib/appRoutes'
 import { useEffect, useRef, useState } from 'react'
 import { useMediaQuery } from '@mantine/hooks'
 import { Badge, Button as MantineButton, Menu, Paper, Stack, Text } from '@mantine/core'
@@ -31,9 +33,12 @@ import {
 import { fe9AttentionText } from '../../resources/fe-9-attention'
 
 
-type AttentionPanelProps = { focusOnReturn?: boolean; onOpenClient?: (clientId: string) => void }
+type AttentionPanelProps = {
+  returnOrigin?: ClientProfileAttentionOrigin
+  onOpenClient?: (clientId: string, saleId?: string) => void
+}
 
-export function AttentionPanel({ onOpenClient, focusOnReturn }: AttentionPanelProps) {
+export function AttentionPanel({ onOpenClient, returnOrigin }: AttentionPanelProps) {
   const mobile = useMediaQuery('(max-width: 47.99em)')
   const [clients, setClients] = useState<ClientAttentionItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -44,6 +49,7 @@ export function AttentionPanel({ onOpenClient, focusOnReturn }: AttentionPanelPr
   const [actionErrors, setActionErrors] = useState<Record<string, string>>({})
   const [lastSuccessfulCheck, setLastSuccessfulCheck] = useState<Date | null>(null)
   const loaded = useRef(false)
+  const restored = useRef(false)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -70,8 +76,16 @@ export function AttentionPanel({ onOpenClient, focusOnReturn }: AttentionPanelPr
   }, [reloadKey])
 
   useEffect(() => {
-    if (focusOnReturn && !loading) headingRef.current?.focus()
-  }, [focusOnReturn, loading])
+    if (!returnOrigin || restored.current || loading) return
+    restored.current = true
+    const target = returnOrigin.saleId
+      ? document.getElementById(saleLinkId(returnOrigin.anchorClientId, returnOrigin.saleId))
+      : null
+    if (target && returnOrigin.scrollY !== undefined) window.scrollTo({ top: returnOrigin.scrollY })
+    const focusTarget = target ?? headingRef.current
+    focusTarget?.focus({ preventScroll: true })
+    focusTarget?.scrollIntoView({ block: 'nearest' })
+  }, [returnOrigin, loading])
 
   async function contacted(client: ClientAttentionItem) {
     setPendingClientIds((current) => [...current, client.clientId])
@@ -187,7 +201,7 @@ type AttentionClientRowProps = {
   actionError?: string
   client: ClientAttentionItem
   onContacted: () => void
-  onOpenClient?: (clientId: string) => void
+  onOpenClient?: AttentionPanelProps['onOpenClient']
   pending: boolean
 }
 
@@ -203,6 +217,21 @@ function AttentionClientRow({
   const memberships = client.reasons.filter((reason) => reason.type !== 'missedTraining')
   const multipleSales = memberships.length > 1
   const membership = memberships[0]
+  const mobileSale = mobile && !multipleSales ? membership : undefined
+  const saleBesideReason = hasMissedTraining && mobileSale
+  function saleLink(reason: ClientAttentionMembershipReason) {
+    const href = getRoutePath({ kind: 'clientDetails', clientId: client.clientId, saleId: reason.saleId })
+    return (
+      <a className="attention-sale-link" href={href} id={saleLinkId(client.clientId, reason.saleId)}
+        onClick={event => {
+          if (!onOpenClient || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          event.preventDefault()
+          onOpenClient(client.clientId, reason.saleId)
+        }}>
+        {membershipLabel(reason)}
+      </a>
+    )
+  }
   const primaryKind: AttentionPrimaryKind = hasMissedTraining
     ? 'contacted'
     : client.phone
@@ -222,10 +251,11 @@ function AttentionClientRow({
       tabIndex={0}
       withBorder
     >
-      <div className="attention-client-row__content">
+      <div className="attention-client-row__content" data-sale-beside-reason={saleBesideReason ? true : undefined}>
         <Text className="attention-client-row__name" fw={800} title={client.fullName}>
           {client.fullName}
         </Text>
+        {saleBesideReason && saleLink(saleBesideReason)}
         <div
           aria-label={fe9AttentionText.attentionPanel_ariaLabel_93096e67}
           className="attention-client-row__reasons"
@@ -237,15 +267,15 @@ function AttentionClientRow({
                   key={reason.type === 'missedTraining' ? reason.type : `${reason.membershipId}:${reason.saleId}`}
                   reason={reason}
                   mobile={mobile}
-                  showSale={multipleSales}
+                  saleLink={multipleSales && reason.type !== 'missedTraining' ? saleLink(reason) : undefined}
                 />
               ))
             : <Text component="span">{fe9AttentionText.attentionPanel_jsxText_bffdeff3}</Text>}
         </div>
         {mobile ? (
           <div className="attention-client-row__details">
+            {!membership && <>{membershipLabel()} · </>}
             {[
-              multipleSales ? null : membershipLabel(membership),
               multipleSales ? null : targetLabel(membership, true),
               client.notes || fe9AttentionText.attentionPanel_string_20df618a,
               client.phone ? null : fe9AttentionText.noPhone,
@@ -255,12 +285,14 @@ function AttentionClientRow({
           <div className="attention-client-row__metadata">
             {!multipleSales ? (
               <>
-                <Text component="span" title={membershipLabel(membership)}>{membershipLabel(membership)}</Text>
+                <Text component="span" title={membershipLabel(membership)}>{membership ? saleLink(membership) : membershipLabel()}</Text>
                 <Text component="span" title={targetLabel(membership, false)}>{targetLabel(membership, false)}</Text>
               </>
             ) : null}
             <Text component="span" title={client.phone ?? fe9AttentionText.attentionPanel_string_1fc40e1a}>
-              {client.phone ?? fe9AttentionText.attentionPanel_string_1fc40e1a}
+              {client.phone && primaryKind !== 'phone'
+                ? <a href={`tel:${client.phone}`}>{client.phone}</a>
+                : client.phone ?? fe9AttentionText.attentionPanel_string_1fc40e1a}
             </Text>
             <Text component="span" title={client.notes || fe9AttentionText.attentionPanel_string_20df618a}>
               {client.notes || fe9AttentionText.attentionPanel_string_20df618a}
@@ -269,6 +301,7 @@ function AttentionClientRow({
         )}
       </div>
       <div className="attention-client-row__actions">
+        {mobileSale && !hasMissedTraining && saleLink(mobileSale)}
         {mobile && primaryKind === 'contacted' && client.phone ? (
           <a
             aria-label={fe9AttentionText.callNumber(client.fullName, client.phone)}
@@ -418,6 +451,10 @@ function AttentionActionsMenu({
   )
 }
 
+function saleLinkId(clientId: string, saleId: string) {
+  return `attention-sale:${encodeURIComponent(clientId)}:${encodeURIComponent(saleId)}`
+}
+
 function membershipLabel(membership?: ClientAttentionMembershipReason) {
   return membership
     ? membership.membershipName || resources.common.membership.typeLabels[membership.behaviorKind]
@@ -445,17 +482,15 @@ function mobileReasonLabel(reason: ClientAttentionReason) {
     : fe9AttentionText.expiresInDays(days, dayWord(days))
 }
 
-function ReasonSummary({ reason, mobile, showSale }: {
+function ReasonSummary({ reason, mobile, saleLink }: {
   reason: ClientAttentionReason
   mobile: boolean
-  showSale: boolean
+  saleLink?: React.ReactNode
 }) {
   if (mobile) {
     const label = mobileReasonLabel(reason)
-    const text = showSale && reason.type !== 'missedTraining'
-      ? [label, membershipLabel(reason), targetLabel(reason, true)].join(' · ')
-      : label
-    return <span>{text}</span>
+    return <span>{label}{saleLink && reason.type !== 'missedTraining' &&
+      <> · {saleLink} · {targetLabel(reason, true)}</>}</span>
   }
 
   if (reason.type === 'missedTraining') {
@@ -479,15 +514,15 @@ function ReasonSummary({ reason, mobile, showSale }: {
 
   return (
     <span
-      aria-label={showSale ? undefined : fe9AttentionText.attentionPanel_template_f3d8e459(expired ? fe9AttentionText.attentionPanel_string_53217635 : fe9AttentionText.attentionPanel_string_92e9102e, detail)}
+      aria-label={saleLink ? undefined : fe9AttentionText.attentionPanel_template_f3d8e459(expired ? fe9AttentionText.attentionPanel_string_53217635 : fe9AttentionText.attentionPanel_string_92e9102e, detail)}
       className="attention-client-row__reason"
       title={detail}
     >
       <Badge variant="light">{expired ? fe9AttentionText.attentionPanel_string_53217635 : fe9AttentionText.attentionPanel_string_92e9102e}</Badge>
       <Text component="span">{detail}</Text>
-      {showSale ? (
+      {saleLink ? (
         <>
-          <Text component="span">{membershipLabel(reason)}</Text>
+          {saleLink}
           <Text component="span">{targetLabel(reason, false)}</Text>
         </>
       ) : null}

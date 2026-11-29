@@ -65,6 +65,8 @@ const membershipFields = [
 ] as const
 
 type ClientDetailScreenProps = {
+  targetSaleId?: string
+  onSelectSale?: (saleId?: string) => void
   backLabel?: string
   clientId: string
   canManage: boolean
@@ -74,6 +76,8 @@ type ClientDetailScreenProps = {
 }
 
 export function ClientDetailScreen({
+  targetSaleId,
+  onSelectSale,
   backLabel = fe6ClientProfileText.clientDetailScreen_string_fde25c93,
   clientId,
   canManage,
@@ -544,6 +548,7 @@ export function ClientDetailScreen({
               {canManage && <Badge color={client.status === 'Active' ? 'teal' : 'gray'} variant="light">{statusLabelMap[client.status]}</Badge>}
             </div>
           </Group>
+          {targetSaleId !== undefined && !canManage && <Alert>{clientDetailText.saleUnavailable}</Alert>}
           <ClientDetailTabs
             info={canManage ? (
               <ClientProfileEditor client={client} onSaved={updated => applySavedFields(updated, profileFields)} onDirtyChange={draftChanges.profile} actions={profileActions}
@@ -554,6 +559,7 @@ export function ClientDetailScreen({
                 <ClientNotesSection client={client} /></>
             )}
             memberships={canManage && <ClientMembershipSection
+              targetSaleId={targetSaleId} onSelectSale={onSelectSale}
               client={client} pending={actionPending} onClientChange={updated => applySavedFields(updated, [...membershipFields, ...groupFields])}
               onDirtyChange={draftChanges.memberships} onSubmit={handleMembershipAction}
               onMembershipCommentChange={handleMembershipCommentChange}

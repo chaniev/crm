@@ -66,6 +66,7 @@ type RouteViewportProps = {
     groupId: string,
     returnSnapshot?: GroupListReturnSnapshot | null,
   ) => void
+  onSelectSale?: (clientId: string, saleId?: string) => void
   onCreateClient: () => void
   clientListReturnSnapshot: ClientListReturnSnapshot | null
   clientProfileReturnContext: ClientProfileReturnContext | null
@@ -103,6 +104,7 @@ export function RouteViewport({
   clientProfileReturnLabel,
   groupListReturnSnapshot,
   onCreateClient,
+  onSelectSale,
   onOpenClient,
   onOpenAttendanceLesson,
   onOpenAttendanceTodayLesson,
@@ -166,6 +168,8 @@ export function RouteViewport({
   if (route.kind === 'clientDetails') {
     return (
       <ClientDetailScreen
+        targetSaleId={route.saleId}
+        onSelectSale={saleId => onSelectSale?.(route.clientId, saleId)}
         key={[currentUserId, route.clientId, user.branchId, user.permissions.canManageClients, user.permissions.canViewClientMessenger].join(':')}
         canManage={user.permissions.canManageClients}
         canViewClientMessenger={user.permissions.canViewClientMessenger}
@@ -370,7 +374,7 @@ export function RouteViewport({
   if (route.section === 'Attention') {
     return (
       <AttentionDashboard
-        focusOnReturn={clientProfileReturnContext?.origin.kind === 'attention'}
+        returnOrigin={clientProfileReturnContext?.origin.kind === 'attention' ? clientProfileReturnContext.origin : undefined}
         onOpenClient={onOpenClient}
       />
     )

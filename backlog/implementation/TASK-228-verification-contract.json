@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "task_id": "TASK-228",
+  "expected_branch": "feature/TASK-228-attention-open-specific-sale",
+  "areas": [
+    "frontend"
+  ],
+  "playwright": [
+    {
+      "id": "frontend.attention-dashboard",
+      "spec": "e2e/attention-dashboard.spec.ts",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "frontend.attention-profile-return",
+      "spec": "e2e/client-profile-context-navigation.spec.ts",
+      "projects": [
+        "chromium",
+        "iphone-air-webkit",
+        "iphone-17-pro-max-webkit"
+      ]
+    }
+  ]
+}

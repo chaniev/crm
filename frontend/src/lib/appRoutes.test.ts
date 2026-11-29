@@ -588,3 +588,11 @@ describe('Administrator coach management from backend session', () => {
     expect(resolveRouteAccess(user, { kind: 'section', section: 'Users' }).kind).toBe('allowed')
   })
 })
+
+test('preserves the exact sale target independently of the membership version', () => {
+  const path = '/clients/client-4?saleId=sale%2F2#memberships'
+  const route = parseRoute(path)
+  expect(route).toEqual({ kind: 'clientDetails', clientId: 'client-4', saleId: 'sale/2' })
+  expect(getRoutePath(route as AppRoute)).toBe(path)
+  expect(parseRoute('/clients/client-4')).toEqual({ kind: 'clientDetails', clientId: 'client-4' })
+})
