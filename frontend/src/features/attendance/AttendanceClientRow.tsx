@@ -31,13 +31,9 @@ export function AttendanceClientRow({
         client.photo.uploadedAt ?? client.photo.path ?? 'attendance',
       )
     : null
-  const statusLabel = client.isProfessional
-    ? fe4AttendanceText.attendanceClientRow_string_81ee659f
-    : client.membershipWarning
-      ? fe4AttendanceText.attendanceClientRow_string_56e8a553
-      : !client.hasActiveMembership
-        ? fe4AttendanceText.attendanceClientRow_string_64add130
-        : null
+  const membershipWarning = disabledReason
+    ? fe4AttendanceText.attendanceClientRow_string_56e8a553
+    : client.membershipWarningMessage || fe4AttendanceText.membershipWarningEditable
 
   return (
     <Paper
@@ -58,16 +54,15 @@ export function AttendanceClientRow({
           <Stack className="attendance-client-main" gap={6}>
             <div>
               <Text fw={700}>{client.fullName}</Text>
-              {statusLabel ? <Text c="var(--crm-status-neutral-fg)" size="sm">{statusLabel}</Text> : null}
-            </div>
-            <Group gap="xs" wrap="wrap">
-              {client.isProfessional ? <Badge color="blue" variant="light">{fe4AttendanceText.attendanceClientRow_jsxText_76fc7876}</Badge> : null}
-              {client.membershipWarning ? (
-                <Text c="var(--crm-text-primary)" className="attendance-client-warning" fw={700}>{fe4AttendanceText.attendanceClientRow_jsxText_7730c85c}</Text>
+              {client.isProfessional ? (
+                <Text c="var(--crm-status-neutral-fg)" size="sm">{fe4AttendanceText.attendanceClientRow_string_81ee659f}</Text>
               ) : null}
-            </Group>
-            {client.membershipWarningMessage ? (
-              <Text c="var(--crm-status-warning-fg)" className="attendance-client-warning">{client.membershipWarningMessage}</Text>
+            </div>
+            {client.isProfessional ? (
+              <Badge color="blue" variant="light">{fe4AttendanceText.attendanceClientRow_jsxText_76fc7876}</Badge>
+            ) : null}
+            {client.membershipWarning ? (
+              <Text c="var(--crm-status-warning-fg)" className="attendance-client-warning">{membershipWarning}</Text>
             ) : null}
           </Stack>
         </Group>

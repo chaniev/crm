@@ -864,8 +864,8 @@ describe('AttendanceWorkspace', () => {
 
     expect(within(professionalCard).getByText('Профессиональный статус')).toBeVisible()
     expect(within(professionalCard).getByText('Профессионал')).toBeVisible()
-    expect(within(inactiveCard).getByText('Нужна проверка статуса абонемента')).toBeVisible()
-    expect(within(warningCard).getByText('Есть предупреждение по абонементу')).toBeVisible()
+    expect(within(inactiveCard).queryByText(/абонемент/i)).not.toBeInTheDocument()
+    expect(within(warningCard).getAllByText(/абонемент/i)).toHaveLength(1)
     expect(within(warningCard).getByText('Абонемент просрочен, отметка посещения доступна.')).toBeVisible()
   })
 

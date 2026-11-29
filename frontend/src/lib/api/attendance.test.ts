@@ -161,6 +161,23 @@ describe('attendance API', () => {
     expect(currentMemberships[0]).not.toHaveProperty('isPaid')
   })
 
+  test.each([
+    [{ hasMembershipWarning: true, membershipWarning: 'Причина сервера' }, true, 'Причина сервера'],
+    [{ HasMembershipWarning: true, MembershipWarning: 'Причина сервера' }, true, 'Причина сервера'],
+    [{ hasMembershipWarning: true, membershipWarning: null }, true, undefined],
+    [{ membershipWarning: true, membershipWarningMessage: 'Старая причина' }, true, 'Старая причина'],
+    [{ hasWarning: false, warningMessage: 'Старая причина' }, false, 'Старая причина'],
+    [{ membershipWarning: true, hasMembershipWarning: false }, false, undefined],
+    [{}, false, undefined],
+  ] as const)('maps attendance warning fields %j', async (fields, flag, message) => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse({
+      groupId: 'group-1', trainingDate: '2026-07-11', today: '2026-07-12', maxTrainingDate: '2026-07-12',
+      clients: [{ id: 'client-1', state: 'Unmarked', ...fields }],
+    })))
+    const roster = await getAttendanceLessonClients('lesson-1', '2026-07-11')
+    expect(roster.clients[0]).toMatchObject({ membershipWarning: flag, membershipWarningMessage: message })
+  })
+
   test('maps groups envelope with backend-owned calendar bounds', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse({
       groups: [{ id: 'group-1', name: 'Вечерняя' }],

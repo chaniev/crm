@@ -173,6 +173,39 @@ test('a copied link retries from the keyboard and returns locally in its own tab
   await expect(page.getByTestId(`attendance-today-row-${OCCURRENCE_ID}`)).toBeVisible()
 })
 
+test('coach sees the server membership conflict and can recover from a rejected mark', async ({ page, hasTouch }) => {
+  const conflict = 'Найдено несколько подходящих абонементов. Обновите карточку клиента или обратитесь к администратору.'
+  await mockToday(page, { eveningMarked: false, detailsUnavailable: false })
+  const roster = attendanceRoster()
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}/clients?*`, route => fulfillJson(route, {
+    ...roster,
+    clients: [{ ...roster.clients[0], hasMembershipWarning: true, membershipWarning: conflict }],
+  }))
+  let writes = 0
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}?*`, route => {
+    expect(route.request().method()).toBe('POST')
+    expect(route.request().postDataJSON().AttendanceMarks).toEqual([{ ClientId: CLIENT_ID, State: 'Present' }])
+    writes += 1
+    if (writes === 1) return route.fulfill({ status: 400, json: { errors: { attendanceMarks: [conflict] } } })
+    return route.fulfill({ status: 403, json: { title: 'Доступ изменился' } })
+  })
+  await page.goto(`/attendance/${OCCURRENCE_ID}?lessonDate=${TODAY}`)
+  const row = page.getByTestId(`attendance-client-card-${CLIENT_ID}`)
+  await expect(row.getByText('Иван Иванов', { exact: true })).toBeVisible()
+  await expect(row.getByText(conflict, { exact: true })).toBeVisible()
+  await expect(row.getByText(/абонемент/i)).toHaveCount(1)
+  await expect(row).not.toContainText(/посещение можно отметить|₽|оплата/i)
+  const mark = row.getByRole('radio', { name: 'Был', exact: true })
+  if (hasTouch) await mark.tap()
+  else await mark.press('Space')
+  await expect(row.getByText(/Не сохранено/)).toBeVisible()
+  await expect(page.getByText('Сохранено', { exact: true })).toHaveCount(0)
+  await row.getByRole('button', { name: 'Повторить' }).click()
+  await expect(page.getByText('Занятие недоступно', { exact: true })).toBeVisible()
+  await expect(row).toHaveCount(0)
+  expect(writes).toBe(2)
+})
+
 for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
   test('attendance text contrast in ' + themeId, async ({ page, browserName }) => {
     const state = { eveningMarked: false, detailsUnavailable: false }
@@ -180,7 +213,7 @@ for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
     await page.route('**/api/config', route => fulfillJson(route, {
       clubName: 'Iron Club', themeId, authBackgroundImageId: 'k4pro-login-v1',
     }))
-    const warning = 'У клиента закончился абонемент. Посещение всё равно можно отметить.'
+    const warning = 'У клиента нет текущего абонемента, но отметка посещения доступна.'
     const roster = attendanceRoster()
     let readOnly = false
     await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}/clients?*`, route => fulfillJson(route, {
@@ -188,7 +221,7 @@ for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
       canEditAttendance: { allowed: !readOnly, reason: readOnly ? 'read-only' : null },
       clients: [
         { ...roster.clients[0], state: state.eveningMarked ? 'Present' : 'Unmarked',
-          membershipWarning: true, membershipWarningMessage: warning },
+          hasMembershipWarning: true, membershipWarning: warning },
         { ...roster.clients[0], id: 'client-2', fullName: 'Анна Петрова' },
       ],
     }))
@@ -209,12 +242,10 @@ for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
       await filter.getByText('Все', { exact: true }).click()
       const row = page.getByTestId(`attendance-client-card-${CLIENT_ID}`)
       await expect(page.getByTestId('attendance-client-card-client-2')).toBeVisible()
-      await sample(row.getByText('Есть предупреждение по абонементу'), 'participant-hint')
-      const badge = row.getByText('Проблема с абонементом')
-      await sample(badge, 'warning-label')
-      expect.soft(await badge.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14)
-      const explanation = row.getByText(warning)
+      const explanation = row.getByText(warning, { exact: true })
+      await expect(row.getByText(/абонемент/i)).toHaveCount(1)
       await sample(explanation, 'warning-reason')
+      expect.soft(await explanation.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14)
       expect.soft(await explanation.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
       await sample(row.getByText('Выберите состояние'), 'idle')
       let resume!: () => void
@@ -235,6 +266,8 @@ for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
       await page.reload()
       await page.getByRole('group', { name: 'Показывать клиентов' }).getByText('Все', { exact: true }).click()
       const denied = 'Занятие доступно только для просмотра.'
+      await expect(row.getByText(/отметка посещения доступна/)).toHaveCount(0)
+      await sample(row.getByText('Есть предупреждение по абонементу', { exact: true }), 'denied-warning')
       await sample(row.getByText(denied), 'denied-client')
       await sample(page.locator('.attendance-roster-section').getByText(denied).first(), 'denied-lesson')
     }

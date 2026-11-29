@@ -1,10 +1,9 @@
 export const fe4AttendanceText = {
   attendanceClientRow_jsxText_15d9dcc3: "Сначала дождитесь сохранения посещения ",
   attendanceClientRow_jsxText_76fc7876: "Профессионал",
-  attendanceClientRow_jsxText_7730c85c: "Проблема с абонементом",
   attendanceClientRow_jsxText_a912ec86: "Карточка клиента ",
   attendanceClientRow_string_56e8a553: "Есть предупреждение по абонементу",
-  attendanceClientRow_string_64add130: "Нужна проверка статуса абонемента",
+  membershipWarningEditable: "Есть предупреждение по абонементу. Посещение можно отметить",
   attendanceClientRow_string_81ee659f: "Профессиональный статус",
   attendanceClientRow_template_a4942e1b: (value0: unknown) => "Открыть карточку клиента " + String(value0) + "",
   attendanceContextControls_ariaLabel_47cce16a: "Следующая дата",

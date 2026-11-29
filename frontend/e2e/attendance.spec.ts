@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { lesson } from './support/schedule-lesson'
 
 const APP_CONFIG = {
   clubName: 'Iron Club',
@@ -72,14 +73,13 @@ const coachWithoutAssignmentSession = {
   },
 } as const
 
-const assignedGroup = {
-  id: GROUP_ID,
-  name: 'Группа 7: вечер',
-  trainingStartTime: '19:00',
-  durationMinutes: 60,
-  weekdays: [2, 4],
-  clientCount: 3,
+const assignedLesson = lesson({
+  groupId: GROUP_ID, groupName: 'Группа 7: вечер', lessonDate: FIXED_TRAINING_DATE,
+})
+const todayLesson = {
+  ...assignedLesson, openAttendance: assignedLesson.allowedActions.viewAttendance, unmarkedClientCount: 2,
 }
+const marksPath = `/api/attendance/lessons/${assignedLesson.lessonOccurrenceId}`
 
 test.describe('Мобильный сценарий посещений тренера', () => {
   test.use({
@@ -113,30 +113,19 @@ test.describe('Мобильный сценарий посещений трене
         return true
       }
 
-      if (pathname === '/api/attendance/groups' && method === 'GET') {
-        await fulfillJson(route, 200, {
-          groups: [assignedGroup],
-          today: FIXED_TRAINING_DATE,
-          maxTrainingDate: FIXED_TRAINING_DATE,
-        })
+      if (pathname === '/api/attendance/lessons/today' && method === 'GET') {
+        await fulfillJson(route, 200, { items: [todayLesson], today: FIXED_TRAINING_DATE })
         return true
       }
 
-      if (
-        pathname === `/api/attendance/groups/${GROUP_ID}/clients` &&
-        method === 'GET'
-      ) {
-        const requestedTrainingDate =
-          searchParams.get('trainingDate') ?? FIXED_TRAINING_DATE
-
-        await fulfillJson(route, 200, buildRosterPayload(requestedTrainingDate, attendanceState))
+      if (pathname === marksPath + '/clients' && method === 'GET') {
+        expect(searchParams.get('lessonDate')).toBe(FIXED_TRAINING_DATE)
+        await fulfillJson(route, 200, buildRosterPayload(attendanceState))
         return true
       }
 
-      if (
-        pathname === `/api/attendance/groups/${GROUP_ID}` &&
-        method === 'POST'
-      ) {
+      if (pathname === marksPath && method === 'POST') {
+        expect(searchParams.get('lessonDate')).toBe(FIXED_TRAINING_DATE)
         expect(route.request().headers()['x-csrf-token']).toBe(
           coachSession.csrfToken,
         )
@@ -197,11 +186,12 @@ test.describe('Мобильный сценарий посещений трене
     ).toHaveCount(0)
 
     await expect(page.getByTestId('attendance-screen')).toBeVisible()
-    await expect(page.getByRole('heading', { name: assignedGroup.name })).toHaveCount(0)
+    await page.getByRole('button', { name: /Открыть:/ }).click()
+    await expect(page.getByRole('heading', { name: assignedLesson.groupName })).toBeVisible()
     await expect(page.getByText('Показывать клиентов')).toBeVisible()
     await expect(page.getByText(CLIENT_FULL_NAME)).toBeVisible()
     await expect(page.getByText(ABSENT_CLIENT_FULL_NAME)).toHaveCount(0)
-    await expect(page.getByText('Проблема с абонементом')).toBeVisible()
+    await expect(page.getByText(/абонемент/i)).toHaveCount(1)
     await expect(page.getByText('Не оплачено')).toHaveCount(0)
     await expect(
       page.getByText('Абонемент просрочен, отметка посещения доступна.'),
@@ -212,95 +202,13 @@ test.describe('Мобильный сценарий посещений трене
     await expect(professionalCard).toContainText('Профессиональный статус')
     await expect(professionalCard).toContainText('Профессионал')
     await expect(professionalCard).not.toContainText('Не оплачено')
-    await expect(professionalCard).not.toContainText('Проблема с абонементом')
+    await expect(professionalCard).not.toContainText(/абонемент/i)
 
-    const trainingDateInput = page.getByLabel('Дата тренировки')
-    await expect(trainingDateInput).toBeVisible()
-    await trainingDateInput.fill(FIXED_TRAINING_DATE)
-
+    await expect(page.getByText('18 апреля 2026', { exact: true })).toBeVisible()
     const clientCard = page.getByTestId(`attendance-client-card-${CLIENT_ID}`)
-
-    const dateInput = page.getByTestId('attendance-date-input')
-    const dateInputBox = await dateInput.boundingBox()
-    expect(dateInputBox).not.toBeNull()
-    expect(dateInputBox!.width).toBeGreaterThanOrEqual(176)
-    expect(await dateInput.evaluate((element) => (element as HTMLInputElement).value)).toBe(
-      FIXED_TRAINING_DATE,
-    )
-    const dateInputOverflow = await dateInput.evaluate((element) => ({
-      clientWidth: (element as HTMLElement).clientWidth,
-      scrollWidth: (element as HTMLElement).scrollWidth,
-    }))
-    expect(dateInputOverflow.scrollWidth).toBeLessThanOrEqual(dateInputOverflow.clientWidth)
-
-    const groupSelect = page.getByTestId('attendance-group-select')
-    const datePrevious = page.getByRole('button', { name: 'Предыдущая дата' })
-    const dateToday = page.getByRole('button', { name: 'Сегодня' })
-    const dateNext = page.getByRole('button', { name: 'Следующая дата' })
-
-    await trainingDateInput.fill('2026-04-17')
-    await expect(trainingDateInput).toHaveValue('2026-04-17')
-    await expect(clientCard).toBeVisible()
-
-    await groupSelect.focus()
-    await expect(groupSelect).toBeFocused()
-    await page.keyboard.press('Tab')
-    await expect(trainingDateInput).toBeFocused()
-    await pressTabUntilFocused(page, datePrevious)
-    await page.keyboard.press('Tab')
-    await expect(dateToday).toBeFocused()
-    await page.keyboard.press('Tab')
-    await expect(dateNext).toBeFocused()
-    await page.keyboard.press('Tab')
-    await expect(
-      page.getByTestId('attendance-roster-view-control').getByRole('radio', {
-        name: 'Не отмечено',
-        exact: true,
-      }),
-    ).toBeFocused()
-    await page.keyboard.press('Tab')
-    await expect(page.getByRole('button', { name: 'Обновить список' })).toBeFocused()
-    await page.keyboard.press('Tab')
-    await expect(
-      clientCard.getByRole('radio', { name: 'Не отмечено', exact: true }),
-    ).toBeFocused()
-
-    await trainingDateInput.fill(FIXED_TRAINING_DATE)
-    await expect(trainingDateInput).toHaveValue(FIXED_TRAINING_DATE)
-    await expect(clientCard).toBeVisible()
-
-    for (const control of [groupSelect, dateInput, datePrevious, dateToday, dateNext]) {
-      const box = await control.boundingBox()
-      expect(box).not.toBeNull()
-      expect(box!.height).toBeGreaterThanOrEqual(44)
-    }
-
-    const [groupBox, previousBox, todayBox, nextBox] = await Promise.all([
-      groupSelect.boundingBox(),
-      datePrevious.boundingBox(),
-      dateToday.boundingBox(),
-      dateNext.boundingBox(),
-    ])
-
-    expect(groupBox).not.toBeNull()
-    expect(previousBox).not.toBeNull()
-    expect(todayBox).not.toBeNull()
-    expect(nextBox).not.toBeNull()
-
-    const isDateControlsRow =
-      Math.abs((previousBox!.y - todayBox!.y)) < 3 &&
-      Math.abs((todayBox!.y - nextBox!.y)) < 3
-
-    if (isDateControlsRow) {
-      expect(todayBox!.x - (previousBox!.x + previousBox!.width)).toBeGreaterThanOrEqual(8)
-      expect(nextBox!.x - (todayBox!.x + todayBox!.width)).toBeGreaterThanOrEqual(8)
-    } else {
-      expect(todayBox!.y - (previousBox!.y + previousBox!.height)).toBeGreaterThanOrEqual(8)
-      expect(nextBox!.y - (todayBox!.y + todayBox!.height)).toBeGreaterThanOrEqual(8)
-    }
-
     const firstAction = clientCard.getByRole('radio', { exact: true, name: 'Был' })
     await expect(firstAction).toBeVisible()
+    await firstAction.evaluate(node => node.scrollIntoView({ block: 'center' }))
     const firstActionBox = await firstAction.boundingBox()
     const navigation = page.getByRole('navigation', { name: 'Мобильная навигация' })
     const navigationBox = await navigation.boundingBox()
@@ -324,7 +232,7 @@ test.describe('Мобильный сценарий посещений трене
     await expect
       .poll(() => savedAttendancePayload)
       .toEqual({
-        TrainingDate: FIXED_TRAINING_DATE,
+        LessonDate: FIXED_TRAINING_DATE,
         AttendanceMarks: [
           {
             ClientId: CLIENT_ID,
@@ -334,9 +242,6 @@ test.describe('Мобильный сценарий посещений трене
       })
 
     await expect(clientCard).toHaveCount(0)
-    await expect(page.getByText('Отмечено 2 из 3')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Следующая дата' })).toBeDisabled()
-    await expect(page.getByRole('button', { name: 'Следующая дата' })).toHaveAttribute('title', 'Будущие даты недоступны')
 
     const rosterViewControl = page.getByTestId('attendance-roster-view-control')
     await rosterViewControl.getByText('Все', { exact: true }).click()
@@ -356,7 +261,6 @@ test.describe('Мобильный сценарий посещений трене
       AttendanceMarks: [{ ClientId: CLIENT_ID, State: 'Unmarked' }],
     })
     await expect(savedClientCard.getByRole('radio', { name: 'Не отмечено' })).toBeChecked()
-    await expect(page.getByText('Отмечено 1 из 3')).toBeVisible()
     await rosterViewControl.getByText('Не отмечено', { exact: true }).click()
     await expect(page.getByText(CLIENT_FULL_NAME)).toBeVisible()
     await expect(page.getByText(ABSENT_CLIENT_FULL_NAME)).toHaveCount(0)
@@ -367,16 +271,17 @@ test.describe('TASK-111 attendance role and scope regression', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
   test('Administrator consumes the backend-issued attendance group grant', async ({ page }) => {
-    await mockAttendanceWorkspace(
+    await mockAttendanceWorklist(
       page,
       administratorAttendanceSession,
-      [assignedGroup],
+      [todayLesson],
     )
 
     await page.goto('/attendance')
 
     await expect(page.getByTestId('attendance-screen')).toBeVisible()
-    await expect(page.getByTestId('attendance-group-select')).toHaveValue(assignedGroup.name)
+    await page.getByRole('button', { name: /Открыть:/ }).click()
+    await expect(page.getByRole('heading', { name: assignedLesson.groupName })).toBeVisible()
     await expect(page.getByTestId(`attendance-client-card-${CLIENT_ID}`)).toBeVisible()
     await expect(page.getByText(CLIENT_FULL_NAME)).toBeVisible()
   })
@@ -385,26 +290,27 @@ test.describe('TASK-111 attendance role and scope regression', () => {
     page,
   }) => {
     let rosterRequests = 0
-    await mockAttendanceWorkspace(page, coachWithoutAssignmentSession, [], () => {
+    await mockAttendanceWorklist(page, coachWithoutAssignmentSession, [], () => {
       rosterRequests += 1
     })
 
     await page.goto('/attendance')
 
     await expect(page.getByTestId('attendance-screen')).toBeVisible()
-    await expect(page.getByText('Назначенные группы отсутствуют')).toBeVisible()
-    await expect(page.getByText(
-      'Когда вам назначат группу, экран посещений автоматически покажет рабочий список.',
-    )).toBeVisible()
+    await expect(page.getByText('На сегодня всё отмечено')).toBeVisible()
+    await expect(page.getByRole('button', { name: /Открыть:/ })).toHaveCount(0)
     await expect(page.getByTestId('attendance-roster')).toHaveCount(0)
     expect(rosterRequests).toBe(0)
   })
 })
 
-function buildRosterPayload(trainingDate: string, state: string) {
+function buildRosterPayload(state: string) {
   return {
     groupId: GROUP_ID,
-    trainingDate,
+    trainingDate: FIXED_TRAINING_DATE,
+    lessonDate: FIXED_TRAINING_DATE,
+    lessonOccurrenceId: assignedLesson.lessonOccurrenceId,
+    canEditAttendance: assignedLesson.allowedActions.editAttendance,
     today: FIXED_TRAINING_DATE,
     maxTrainingDate: FIXED_TRAINING_DATE,
     clients: [
@@ -413,13 +319,13 @@ function buildRosterPayload(trainingDate: string, state: string) {
         fullName: CLIENT_FULL_NAME,
         state,
         hasActiveMembership: false,
-        membershipWarning: true,
-        membershipWarningMessage:
+        hasMembershipWarning: true,
+        membershipWarning:
           'Абонемент просрочен, отметка посещения доступна.',
         groups: [
           {
             id: GROUP_ID,
-            name: assignedGroup.name,
+            name: assignedLesson.groupName,
             isActive: true,
           },
         ],
@@ -435,7 +341,7 @@ function buildRosterPayload(trainingDate: string, state: string) {
         groups: [
           {
             id: GROUP_ID,
-            name: assignedGroup.name,
+            name: assignedLesson.groupName,
             isActive: true,
           },
         ],
@@ -449,7 +355,7 @@ function buildRosterPayload(trainingDate: string, state: string) {
         groups: [
           {
             id: GROUP_ID,
-            name: assignedGroup.name,
+            name: assignedLesson.groupName,
             isActive: true,
           },
         ],
@@ -458,10 +364,10 @@ function buildRosterPayload(trainingDate: string, state: string) {
   }
 }
 
-async function mockAttendanceWorkspace(
+async function mockAttendanceWorklist(
   page: Page,
   session: typeof administratorAttendanceSession | typeof coachWithoutAssignmentSession,
-  groups: readonly (typeof assignedGroup)[],
+  items: readonly (typeof todayLesson)[],
   onRosterRequest?: () => void,
 ) {
   await mockApi(page, async ({ method, pathname, route, searchParams }) => {
@@ -470,31 +376,16 @@ async function mockAttendanceWorkspace(
       return true
     }
 
-    if (pathname === '/api/attendance/groups' && method === 'GET') {
-      await fulfillJson(route, 200, {
-        groups,
-        today: FIXED_TRAINING_DATE,
-        maxTrainingDate: FIXED_TRAINING_DATE,
-      })
+    if (pathname === '/api/attendance/lessons/today' && method === 'GET') {
+      await fulfillJson(route, 200, { items, today: FIXED_TRAINING_DATE })
       return true
     }
-
-    if (
-      pathname === `/api/attendance/groups/${GROUP_ID}/clients`
-      && method === 'GET'
-    ) {
+    if (pathname === marksPath + '/clients' && method === 'GET') {
       onRosterRequest?.()
-      await fulfillJson(
-        route,
-        200,
-        buildRosterPayload(
-          searchParams.get('trainingDate') ?? FIXED_TRAINING_DATE,
-          'Unmarked',
-        ),
-      )
+      expect(searchParams.get('lessonDate')).toBe(FIXED_TRAINING_DATE)
+      await fulfillJson(route, 200, buildRosterPayload('Unmarked'))
       return true
     }
-
     return false
   })
 }
@@ -519,6 +410,12 @@ async function mockApi(
 
     if (requestUrl.pathname === '/api/config' && route.request().method() === 'GET') {
       await fulfillJson(route, 200, APP_CONFIG)
+      return
+    }
+
+    if (requestUrl.pathname === `/api/schedule/lessons/${assignedLesson.lessonOccurrenceId}`) {
+      expect(requestUrl.searchParams.get('lessonDate')).toBe(FIXED_TRAINING_DATE)
+      await fulfillJson(route, 200, assignedLesson)
       return
     }
 
@@ -547,17 +444,4 @@ async function fulfillJson(
     contentType: 'application/json; charset=utf-8',
     body: JSON.stringify(payload),
   })
-}
-
-async function pressTabUntilFocused(
-  page: Page,
-  target: ReturnType<Page['locator']>,
-  maxPresses = 4,
-) {
-  for (let press = 0; press < maxPresses; press += 1) {
-    await page.keyboard.press('Tab')
-    if (await target.evaluate((element) => element === document.activeElement)) return
-  }
-
-  await expect(target).toBeFocused()
 }
