@@ -34,5 +34,5 @@ export function AttendanceSaveStatus({
     return <Group gap={6}><IconCheck aria-hidden="true" size={16} /><Text c="var(--crm-status-neutral-fg)" size="sm">{fe4AttendanceText.attendanceSaveStatus_jsxText_2fe8f2fd}</Text></Group>
   }
 
-  return <Text c="var(--crm-status-neutral-fg)" size="sm">{fe4AttendanceText.attendanceSaveStatus_jsxText_90777d97}</Text>
+  return null
 }

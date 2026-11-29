@@ -1,5 +1,9 @@
 label.attendance-state-option {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--crm-space-1);
   border-radius: var(--mantine-radius-md);
   box-shadow: inset 0 0 0 1px var(--crm-border-default);
   font-size: var(--mantine-font-size-sm);
@@ -9,6 +13,19 @@ label.attendance-state-option {
 
 label.attendance-state-option[data-checked] {
   box-shadow: inset 0 0 0 2px var(--crm-action-primary);
+}
+
+.attendance-state-option::before {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.attendance-state-option[data-checked]::before {
+  border-width: 5px;
 }
 
 .attendance-state-option input {

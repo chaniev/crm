@@ -173,6 +173,88 @@ test('a copied link retries from the keyboard and returns locally in its own tab
   await expect(page.getByTestId(`attendance-today-row-${OCCURRENCE_ID}`)).toBeVisible()
 })
 
+test('TASK-235 keeps the full profile name and radio options together in an eight-client roster', async ({ page, browserName }, info) => {
+  const names = [
+    'Алексеева Анна Александровна', 'Власов Игорь Павлович', 'Денисова Ольга Ивановна',
+    'Захарова Полина Константиновна', 'Орлов Александр Евгеньевич',
+    'Петров Максим Александрович', 'Петров Максим Дмитриевич', 'Смирнов Роман Александрович',
+  ]
+  const roster = attendanceRoster()
+  roster.clients = names.map((fullName, index) => ({
+    ...roster.clients[0], id: `client-${index + 1}`, fullName,
+    membershipWarning: index === 4 || index === 6,
+  }))
+  await mockToday(page, { eveningMarked: false, detailsUnavailable: false })
+  await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}/clients?**`, route => fulfillJson(route, roster))
+  const sizes = browserName === 'chromium' ? [{ width: 390, height: 844 }, { width: 1440, height: 1200 }]
+    : [page.viewportSize()!]
+  for (const viewport of sizes) {
+    await page.setViewportSize(viewport)
+    await page.goto(`/attendance/${OCCURRENCE_ID}?lessonDate=${TODAY}`)
+    const cards = page.locator('.attendance-client-card')
+    await expect(cards).toHaveCount(8)
+    await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0, 0) })
+    const target = cards.nth(6)
+    const name = target.getByText(names[6], { exact: true })
+    const profile = target.getByRole('button', { name: `Открыть карточку клиента ${names[6]}` })
+    const action = target.getByRole('radio', { name: 'Был', exact: true })
+    const rowHeights = await cards.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().height))
+    const profileText = await profile.innerText()
+    const nameBox = (await name.boundingBox())!
+    const optionBoxes = await target.getByRole('radio').evaluateAll(radios => radios.map(radio => radio.getBoundingClientRect().toJSON()))
+    const actionBox = (await action.boundingBox())!
+    const nameGap = actionBox.x - nameBox.x - nameBox.width
+    const optionGap = optionBoxes[2].x - optionBoxes[1].right
+    const boxes = [await profile.evaluate(node => node.getBoundingClientRect().toJSON()), ...optionBoxes]
+    for (const [index, box] of boxes.entries()) {
+      expect(box.height).toBeGreaterThanOrEqual(44)
+      expect(box.width).toBeGreaterThanOrEqual(44)
+      for (const sibling of boxes.slice(index + 1)) {
+        const gap = Math.max(sibling.left - box.right, box.left - sibling.right, sibling.top - box.bottom, box.top - sibling.bottom)
+        expect(gap).toBeGreaterThanOrEqual(8)
+      }
+    }
+    // The selected marker remains distinguishable in grayscale.
+    const indicatorWidth = (selector: string) => target.locator(selector).first()
+      .evaluate(label => parseFloat(getComputedStyle(label, '::before').borderTopWidth))
+    expect(await indicatorWidth('label[data-checked]')).toBeGreaterThan(await indicatorWidth('label:not([data-checked])'))
+    let swipes: number | undefined
+    if (browserName === 'chromium' && viewport.width === 390) {
+      // The same slow 555 px gesture as the initial audit, with no fling after release.
+      const cdp = await page.context().newCDPSession(page)
+      await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true })
+      const navTop = (await page.getByRole('navigation', { name: 'Мобильная навигация' }).boundingBox())!.y
+      swipes = 0
+      while (swipes < 6 && (await action.boundingBox())!.y + actionBox.height > navTop) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 190, y: 710 }] })
+        for (let step = 1; step <= 10; step++) {
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 190, y: 710 - 55.5 * step }] })
+        }
+        await page.waitForTimeout(180)
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        await page.waitForTimeout(80)
+        swipes++
+      }
+      await cdp.detach()
+    }
+    await info.attach(`roster-${viewport.width}.json`, {
+      body: JSON.stringify({ viewport, rowHeights, nameGap, optionGap, swipes }), contentType: 'application/json',
+    })
+    expect(await profile.evaluate(node => getComputedStyle(node).textDecorationLine)).toBe('underline')
+    expect.soft(profileText.trim()).toBe(names[6])
+    expect.soft(optionGap).toBeGreaterThanOrEqual(8)
+    const imagePath = info.outputPath(`roster-${viewport.width}.png`)
+    await target.screenshot({ path: imagePath })
+    await info.attach(`roster-${viewport.width}`, { path: imagePath, contentType: 'image/png' })
+    const longName = cards.nth(3).getByRole('button')
+    await expect(longName).toHaveText(names[3])
+    expect(await longName.evaluate(node => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight + 1)).toBe(true)
+    if (swipes !== undefined) expect.soft(swipes).toBeLessThan(3)
+    if (viewport.width === 1440) expect.soft(nameGap).toBeLessThan(300)
+    await expect.soft(target.getByText('Выберите состояние', { exact: true })).toHaveCount(0)
+  }
+})
+
 test('coach sees the server membership conflict and can recover from a rejected mark', async ({ page, hasTouch }) => {
   const conflict = 'Найдено несколько подходящих абонементов. Обновите карточку клиента или обратитесь к администратору.'
   await mockToday(page, { eveningMarked: false, detailsUnavailable: false })
@@ -247,7 +329,7 @@ for (const themeId of ['default-green-v1', 'test-blue-coral-v1']) {
       await sample(explanation, 'warning-reason')
       expect.soft(await explanation.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14)
       expect.soft(await explanation.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true)
-      await sample(row.getByText('Выберите состояние'), 'idle')
+      await sample(row.getByText('Не отмечено', { exact: true }), 'idle-choice')
       let resume!: () => void
       const pending = new Promise<void>(resolve => { resume = resolve })
       await page.route(`**/api/attendance/lessons/${OCCURRENCE_ID}?*`, async route => {
@@ -393,11 +475,13 @@ test('TASK-232 confirms the exact client, keeps keyboard progress and opens the 
   if (hasTouch) {
     await mark(target, 'Был').tap()
   } else {
-    await selected.focus()
+    const profile = page.getByRole('button', { name: `Открыть карточку клиента ${names[target]}` })
+    await profile.focus()
     await page.keyboard.press('Tab')
-    await expect(page.getByRole('button', { name: `Открыть карточку клиента ${names[target]}` })).toBeFocused()
-    await page.keyboard.press('Shift+Tab')
     await expect(selected).toBeFocused()
+    await page.keyboard.press('Shift+Tab')
+    await expect(profile).toBeFocused()
+    await page.keyboard.press('Tab')
     expect(postMarks).toHaveLength(0)
     await page.keyboard.press('ArrowRight')
   }

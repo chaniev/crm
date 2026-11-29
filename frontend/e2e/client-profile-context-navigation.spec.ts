@@ -535,7 +535,7 @@ async function fulfillJson(route: RouteMockContext['route'], status: number, pay
 
 test.describe('TASK-116: контекст возврата в карточку клиента', () => {
   test('Возврат из карточки отмеченного клиента восстанавливает режим «Все» и фокус в его строке', async ({
-    page, browserName,
+    page, browserName, hasTouch,
   }) => {
     const attendanceSaveState = createAttendanceSaveState()
     const groupPersistState = createGroupPersistState()
@@ -569,9 +569,9 @@ test.describe('TASK-116: контекст возврата в карточку �
 
     const clientAction = markedCard.getByRole('button', { name: `Открыть карточку клиента ${CLIENT_FULL_NAME}` })
 
-    await expect(clientAction).toBeVisible()
-    await clientAction.focus()
-    await page.keyboard.press('Enter')
+    await expect(clientAction).toHaveText(CLIENT_FULL_NAME)
+    if (hasTouch) await clientAction.tap()
+    else await clientAction.press('Enter')
 
     await expect(page).toHaveURL(new RegExp(`/clients/${CLIENT_ID}(?:/|$)`))
     await expect(page.getByRole('button', { name: 'К посещениям' })).toBeVisible()
@@ -585,6 +585,8 @@ test.describe('TASK-116: контекст возврата в карточку �
     await expect(page.getByTestId('attendance-screen')).toBeVisible()
     await expect(all).toBeChecked()
     await expect(clientAction).toBeFocused()
+    await expect(clientAction).toBeInViewport()
+    expect(attendanceSaveState.postCount).toBe(0)
     await expect(page.getByRole('heading', { name: ATTENDANCE_GROUP.name })).toBeVisible()
     await page.getByRole('button', { name: 'К занятиям на сегодня' }).press('Enter')
     await expect(page).toHaveURL('/attendance')
