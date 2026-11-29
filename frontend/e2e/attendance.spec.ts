@@ -283,7 +283,7 @@ test.describe('TASK-111 attendance role and scope regression', () => {
     await page.getByRole('button', { name: /Открыть:/ }).click()
     await expect(page.getByRole('heading', { name: assignedLesson.groupName })).toBeVisible()
     await expect(page.getByTestId(`attendance-client-card-${CLIENT_ID}`)).toBeVisible()
-    await expect(page.getByText(CLIENT_FULL_NAME)).toBeVisible()
+    await expect(savedClientCard.getByRole('radiogroup', { name: CLIENT_FULL_NAME, exact: true })).toBeVisible()
   })
 
   test('Coach without an assigned backend scope gets the restricted empty state', async ({
