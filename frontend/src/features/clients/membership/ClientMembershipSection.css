@@ -22,7 +22,26 @@
   display: none;
 }
 
+.membership-history-card-list {
+  display: none;
+  padding: var(--page-card-padding-compact);
+}
+
+.membership-payment-summary {
+  color: var(--crm-text-primary);
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 48em) {
+  .membership-history-card-list {
+    display: grid;
+    gap: var(--crm-space-3);
+  }
+
+  .membership-history-table-wrap {
+    display: none;
+  }
+
   .membership-editor .membership-target-group-row {
     grid-template-columns: 2rem minmax(0, 1fr) 44px;
   }

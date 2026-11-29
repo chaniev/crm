@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "task_id": "TASK-236",
+  "expected_branch": "fix/TASK-236-attendance-membership-warning-meaning",
+  "areas": ["frontend"],
+  "playwright": [
+    {
+      "id": "frontend.attendance-membership-warning",
+      "spec": "e2e/attendance-today-worklist.spec.ts",
+      "projects": ["chromium", "iphone-air-webkit", "iphone-17-pro-max-webkit"],
+      "timeout_seconds": 1200
+    },
+    {
+      "id": "frontend.attendance-marking",
+      "spec": "e2e/attendance.spec.ts",
+      "projects": ["chromium"],
+      "timeout_seconds": 1200
+    }
+  ]
+}

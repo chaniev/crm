@@ -3424,15 +3424,6 @@
     display: contents;
   }
 
-  .membership-history-card-list {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  .membership-history-table-wrap {
-    display: none;
-  }
-
   .filter-toolbar {
     padding: 0.85rem;
   }
@@ -3856,11 +3847,6 @@
 
 .membership-history-table {
   min-width: 46rem;
-}
-
-.membership-history-card-list {
-  display: none;
-  padding: 0.85rem 1rem 1rem;
 }
 
 .clients-v7-screen {
@@ -4670,6 +4656,12 @@
 
 .attendance-client-main {
   min-width: 0;
+}
+
+.attendance-client-main .attendance-client-warning {
+  font-size: var(--crm-type-body-compact-size);
+  line-height: var(--crm-type-body-compact-line-height);
+  overflow-wrap: anywhere;
 }
 
 .attendance-client-identity {

@@ -464,6 +464,8 @@ function mapAttendanceClient(payload: AttendanceClientPayload): AttendanceClient
     readString(payload, ['professionalComment', 'ProfessionalComment']) ?? null
   const warningMessage =
     readString(payload, [
+      'membershipWarning',
+      'MembershipWarning',
       'warning',
       'Warning',
       'warningMessage',
@@ -472,7 +474,7 @@ function mapAttendanceClient(payload: AttendanceClientPayload): AttendanceClient
       'MembershipWarningMessage',
       'membershipStatusMessage',
       'MembershipStatusMessage',
-    ]) ?? undefined
+    ])
   const hasActiveMembership =
     readBoolean(payload, [
       'hasActiveMembership',
@@ -480,12 +482,12 @@ function mapAttendanceClient(payload: AttendanceClientPayload): AttendanceClient
     ]) ?? false
   const membershipWarning =
     readBoolean(payload, [
+      'hasMembershipWarning',
+      'HasMembershipWarning',
       'hasWarning',
       'HasWarning',
       'membershipWarning',
       'MembershipWarning',
-      'hasMembershipWarning',
-      'HasMembershipWarning',
       'membershipWarningVisible',
       'MembershipWarningVisible',
       'hasMembershipIssue',

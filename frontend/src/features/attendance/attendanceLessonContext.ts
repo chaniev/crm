@@ -13,7 +13,7 @@ export function isLessonUnavailable(error: unknown) {
   return error instanceof ApiError && (error.status === 403 || error.status === 404)
 }
 
-export function matchesLessonRoster(lesson: ScheduleLesson, roster: AttendanceRosterResponse) {
+export function matchesLessonRoster(lesson: ScheduleLesson, roster: Pick<AttendanceRosterResponse, 'groupId' | 'trainingDate' | 'lessonDate' | 'lessonOccurrenceId'>) {
   return roster.groupId === lesson.groupId &&
     roster.trainingDate === lesson.lessonDate &&
     (roster.lessonDate === undefined || roster.lessonDate === lesson.lessonDate) &&
