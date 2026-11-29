@@ -24,6 +24,7 @@ export function AttendanceClientRow({
   onRetry,
 }: AttendanceClientRowProps) {
   const { client } = row
+  const nameId = `attendance-client-name-${client.id}`
   const pendingReasonId = `attendance-client-profile-pending-${client.id}`
   const photoUrl = client.photo
     ? buildClientPhotoUrl(
@@ -38,6 +39,7 @@ export function AttendanceClientRow({
   return (
     <Paper
       className="attendance-client-card"
+      data-attendance-client={client.id}
       data-testid={`attendance-client-card-${client.id}`}
       radius="lg"
       withBorder
@@ -53,7 +55,7 @@ export function AttendanceClientRow({
           />
           <Stack className="attendance-client-main" gap={6}>
             <div>
-              <Text fw={700}>{client.fullName}</Text>
+              <Text fw={700} id={nameId}>{client.fullName}</Text>
               {client.isProfessional ? (
                 <Text c="var(--crm-status-neutral-fg)" size="sm">{fe4AttendanceText.attendanceClientRow_string_81ee659f}</Text>
               ) : null}
@@ -69,8 +71,9 @@ export function AttendanceClientRow({
 
         <div className="attendance-client-actions">
           <AttendanceStateControl
-            clientName={client.fullName}
-            disabled={row.saveState === 'pending' || Boolean(disabledReason)}
+            nameId={nameId}
+            disabled={Boolean(disabledReason)}
+            pending={row.saveState === 'pending'}
             onChange={onChange}
             value={row.displayedState}
           />
@@ -104,11 +107,13 @@ export function AttendanceClientRow({
               ) : null}
             </>
           ) : null}
-          <AttendanceSaveStatus
-            errorMessage={row.errorMessage}
-            onRetry={onRetry}
-            saveState={row.saveState}
-          />
+          {(row.saveState !== 'idle' || row.persistedState === 'Unmarked') && (
+            <AttendanceSaveStatus
+              errorMessage={row.errorMessage}
+              onRetry={onRetry}
+              saveState={row.saveState}
+            />
+          )}
         </div>
       </div>
     </Paper>

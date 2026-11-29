@@ -1457,6 +1457,29 @@ describe('ClientDetailScreen membership history pricing provenance', () => {
 })
 
 describe('ClientDetailScreen membership correction form', () => {
+  test('shows saved payment and entitlement dates independently of the selected editor draft', async () => {
+    const first = { ...buildMembership(), behaviorKind: 'SingleVisit' as const, expirationDate: null }
+    const second = {
+      ...buildMembership(), saleId: 'sale-second', id: 'second-current', grossAmount: 6000,
+      paymentDate: '2026-10-25', purchaseDate: '2026-10-26',
+      individualValidFrom: '2026-10-27', expirationDate: '2026-11-25',
+    }
+    getClientMock.mockResolvedValue(buildClientDetails({
+      currentMemberships: [first, second],
+      membershipHistory: [],
+    }))
+    renderClientDetails()
+    await openMemberships()
+    expect(screen.getByText(/Период действия 21 июл.*По факту использования/)).toBeVisible()
+    fireEvent.change(screen.getByRole('combobox', { name: 'Абонемент' }), { target: { value: second.saleId } })
+    fireEvent.change(screen.getByLabelText('Дата оплаты'), { target: { value: '2026-10-24' } })
+    expect(screen.getByText(/Оплата 6 000 ₽ · 25 окт/)).toBeVisible()
+    expect(screen.getByText(/Период действия 27 окт.*25 нояб/)).toBeVisible()
+    expect(screen.getByText(/Оформлен 26 окт/)).toBeVisible()
+    fireEvent.click(screen.getByText('История абонементов'))
+    expect(await screen.findByText(/История появится после первого действия/)).toBeVisible()
+  })
+
   test('opens the selected sale with its payment date and corrects only that sale', async () => {
     const first = buildMembership()
     const second = {
@@ -1513,7 +1536,7 @@ describe('ClientDetailScreen membership correction form', () => {
     expect(screen.queryByRole('combobox', { name: 'Тип абонемента' })).not.toBeInTheDocument()
     expect(screen.queryByRole('spinbutton', { name: 'Сумма оплаты' })).not.toBeInTheDocument()
     expect(screen.getAllByText('Месяц')).not.toHaveLength(0)
-    expect(screen.getByText(/3 000 ₽ · Куплен/)).toBeVisible()
+    expect(screen.getByText(/Оплата 3 000 ₽ · 21 июл/)).toBeVisible()
   })
 
   test('sends addressed correction with payment date and preserves draft ProblemDetails errors', async () => {
@@ -1540,7 +1563,7 @@ describe('ClientDetailScreen membership correction form', () => {
     renderClientDetails()
     await openMemberships()
 
-    expect(screen.getByText(/· Куплен/)).toBeInTheDocument()
+    expect(screen.getByText(/Оформлен /)).toBeInTheDocument()
     expect(screen.getAllByText(/июл.*2026|01\.07\.2026/)).not.toHaveLength(0)
     expect(screen.queryByRole('switch', { name: 'Оплачен' })).not.toBeInTheDocument()
     expect(screen.queryByText('Не оплачен')).not.toBeInTheDocument()

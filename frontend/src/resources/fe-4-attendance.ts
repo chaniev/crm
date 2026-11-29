@@ -1,4 +1,6 @@
 export const fe4AttendanceText = {
+  editConfirmedMark: "Изменить",
+  confirmedMark: (fullName: string, state: string) => `${fullName} — ${state.toLowerCase()}`,
   attendanceClientRow_jsxText_15d9dcc3: "Сначала дождитесь сохранения посещения ",
   attendanceClientRow_jsxText_76fc7876: "Профессионал",
   attendanceClientRow_jsxText_a912ec86: "Карточка клиента ",

@@ -118,6 +118,16 @@ export function formatExpirationValue(
   return expirationDate ? formatDateValue(expirationDate) : fe6ClientProfileText.clientManagementFormatting_string_f16cbd32
 }
 
+export function membershipPeriodStart(membership: ClientMembership) {
+  return membership.individualValidFrom ?? membership.purchaseDate
+}
+
+export function formatMembershipPeriod(membership: ClientMembership) {
+  const start = formatDateValue(membershipPeriodStart(membership))
+  const end = formatExpirationValue(membership.behaviorKind, membership.expirationDate)
+  return `${start} — ${end}`
+}
+
 export function formatCurrencyValue(value: number) {
   return new Intl.NumberFormat('ru-RU', {
     style: 'currency',
