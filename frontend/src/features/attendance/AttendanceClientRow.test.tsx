@@ -132,7 +132,7 @@ describe('attendance membership warnings', () => {
     expect(warnings.map(node => node.textContent)).toEqual(expected ? [expected] : [])
     if (disabledReason) {
       expect(within(card).getByText(disabledReason)).toBeVisible()
-      expect(within(card).getByRole('radio', { name: 'Был', exact: true })).toBeDisabled()
+      expect(within(card).getByRole('radio', { name: 'Был' })).toBeDisabled()
     }
   })
 })
