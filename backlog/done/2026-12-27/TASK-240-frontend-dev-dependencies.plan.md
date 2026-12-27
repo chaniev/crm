@@ -2,7 +2,7 @@
 
 ## Metadata
 
-- source_task: /backlog/implementation/TASK-240-frontend-dev-dependencies.md
+- source_task: /backlog/done/2026-12-27/TASK-240-frontend-dev-dependencies.md
 - branch: fix/TASK-240-frontend-dev-dependencies
 - readiness: yes
 - requirements: none — сохраняются поведение CRM и состав рабочих зависимостей.
@@ -17,10 +17,14 @@
 
 ## Decision evidence
 
-[Карточка и границы работ](/backlog/implementation/TASK-240-frontend-dev-dependencies.md). 27.12.2026 владелец согласовал совместимое обновление зависимостей и выпуск проверенной версии в текущем запросе.
+[Карточка и границы работ](/backlog/done/2026-12-27/TASK-240-frontend-dev-dependencies.md). 27.12.2026 владелец согласовал совместимое обновление зависимостей и выпуск проверенной версии в текущем запросе.
 
 ## Проверки
 
 1. Зафиксировать полный аудит и аудит без dev-зависимостей до обновления.
 2. Выбрать только исправленные версии с совместимыми диапазонами, проверить изменения lock-файла.
 3. Повторить оба аудита и штатный harness с чистой установкой, тестами и сборкой. Прогнать затронутые браузерные сценарии выпуска и проверить образ.
+
+## Итог
+
+Выполнено 27.12.2026. Результаты проверок приведены в [карточке](TASK-240-frontend-dev-dependencies.md).
