@@ -36,7 +36,7 @@ done
 ## Processing notes
 - Created at: 2026-12-13 22:30
 - Created by skill: codex-backlog-skill
-- Duplicate check: Проверены активные задачи, планы и архив. [TASK-120](../done/2026-08-22/TASK-120-engineering-standards-baseline.md) ввела проверки. Здесь разбираются декабрьские результаты npm. Лимит входа и зависимости бота выделены в TASK-239 и TASK-241.
+- Duplicate check: Проверены активные задачи, планы и архив. [TASK-120](../2026-08-22/TASK-120-engineering-standards-baseline.md) ввела проверки. Здесь разбираются декабрьские результаты npm. Лимит входа и зависимости бота выделены в TASK-239 и TASK-241.
 
 
 ## Результат
