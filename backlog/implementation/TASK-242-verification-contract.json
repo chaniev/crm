@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task_id": "TASK-242",
+  "expected_branch": "fix/TASK-242-client-import-http",
+  "areas": ["frontend"],
+  "playwright": [
+    {
+      "id": "frontend.e2e.client-import",
+      "spec": "e2e/settings-client-import.spec.ts",
+      "projects": ["chromium", "iphone-air-webkit", "iphone-17-pro-max-webkit"],
+      "timeout_seconds": 1800
+    }
+  ]
+}

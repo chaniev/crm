@@ -71,6 +71,9 @@ export function ClientImportPanel({ user, model }: { user: AuthenticatedUser; mo
           <TextInput ref={groupField} label={text.group} description={text.groupHelp} value={model.groupName} onChange={event => model.setGroupName(event.currentTarget.value)} disabled={model.locked} error={fieldError('groupName')} />
           <FileInput label={text.file} description={text.fileHelp} placeholder={text.selectFile} accept=".xlsx" value={model.file} onChange={model.setFile} disabled={model.locked} error={fieldError('file')} styles={{ input: { height: 'auto', minHeight: '2.75rem', whiteSpace: 'normal', overflowWrap: 'anywhere' } }} />
           <Text c="dimmed">{text.warning}</Text>
+          {model.state.kind === 'ready' && model.state.startFailed && (
+            <Alert {...getSemanticToneComponentProps('danger')} role="alert">{text.startFailed}</Alert>
+          )}
           <Button type="submit" loading={model.state.kind === 'pending'} disabled={model.locked || !model.file || !model.groupName.trim() || !selectedBranch || !branchName || failed}>{text.submit}</Button>
         </Stack>
       </form>

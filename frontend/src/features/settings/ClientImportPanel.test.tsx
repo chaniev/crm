@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react'
-import { beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { renderWithProviders } from '../../test/render'
 import { getBranches, importClients, type AuthenticatedUser } from '../../lib/api'
 import { SettingsScreen } from './SettingsScreen'
@@ -18,6 +18,8 @@ beforeEach(() => {
   vi.mocked(importClients).mockReset()
   vi.mocked(getBranches).mockResolvedValue([{ id: branchId, name: 'Own branch', isArchived: false } as Awaited<ReturnType<typeof getBranches>>[number]])
 })
+
+afterEach(() => vi.unstubAllGlobals())
 
 async function prepare() {
   fireEvent.click(screen.getByRole('tab', { name: 'Импорт' }))
@@ -83,4 +85,45 @@ test('pending guard waits for explicit leave and revoked scope keeps recovery nu
   fireEvent.click(await screen.findByRole('button', { name: 'Уйти со страницы' }))
   expect(leave).toHaveBeenCalledOnce()
   expect(importClients).toHaveBeenCalledOnce()
+})
+
+test('without randomUUID each manual import sends a new canonical UUID v4', async () => {
+  let seed = 0
+  vi.stubGlobal('crypto', { getRandomValues: (bytes: Uint8Array) => bytes.fill(seed++ ? 0xff : 0) })
+  vi.mocked(importClients).mockImplementation(async ({ operationId }) => ({ operationId, createdCount: 3 }))
+  renderWithProviders(<SettingsScreen user={user} />)
+  await prepare()
+  const submit = screen.getByRole('button', { name: 'Импортировать' })
+  fireEvent.click(submit)
+  expect(await screen.findByText('Создано 3 клиентов')).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'Новый импорт' }))
+  fireEvent.change(document.querySelector('input[type=file]')!, { target: { files: [new File(['xlsx'], 'next.xlsx')] } })
+  fireEvent.click(submit)
+  expect(await screen.findByText('Создано 3 клиентов')).toBeVisible()
+  expect(vi.mocked(importClients).mock.calls.map(([input]) => input.operationId)).toEqual([
+    '00000000-0000-4000-8000-000000000000',
+    'ffffffff-ffff-4fff-bfff-ffffffffffff',
+  ])
+})
+
+test('an unavailable operation number preserves the form for manual retry without sending', async () => {
+  const getRandomValues = vi.fn()
+    .mockImplementationOnce(() => { throw new Error('Unavailable') })
+    .mockImplementation((bytes: Uint8Array) => bytes.fill(1))
+  vi.stubGlobal('crypto', { getRandomValues })
+  vi.mocked(importClients).mockImplementation(async ({ operationId }) => ({ operationId, createdCount: 3 }))
+  renderWithProviders(<SettingsScreen user={user} />)
+  await prepare()
+  const submit = screen.getByRole('button', { name: 'Импортировать' })
+  fireEvent.click(submit)
+  expect(await screen.findByText(/Не удалось создать номер операции/)).toBeVisible()
+  expect(screen.queryByText('Номер операции')).not.toBeInTheDocument()
+  expect(screen.getByLabelText('Название группы')).toHaveValue('Group')
+  expect(screen.getByText('test.xlsx')).toBeVisible()
+  expect(importClients).not.toHaveBeenCalled()
+  expect(submit).toBeEnabled()
+  fireEvent.click(submit)
+  expect(await screen.findByText('Создано 3 клиентов')).toBeVisible()
+  expect(screen.queryByText(/Не удалось создать номер операции/)).not.toBeInTheDocument()
+  expect(importClients).toHaveBeenCalledTimes(1)
 })

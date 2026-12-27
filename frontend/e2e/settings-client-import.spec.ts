@@ -39,6 +39,18 @@ async function phoneFixtureClients(page: Page, marker: string): Promise<{ id: st
   return (await response.json()).items
 }
 
+test('import reaches file validation without crypto.randomUUID', async ({ page }, info) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window.crypto, 'randomUUID', { value: undefined })
+  })
+  const state = await login(page, 'Administrator')
+  await fill(page, 'Administrator', `nonblank-invalid-phone-${info.project.name}`)
+  await page.getByRole('button', { name: 'Импортировать', exact: true }).click()
+  await expect(page.getByText(/Строка 4 · Телефон/)).toBeVisible()
+  await expect(page.locator('code')).toHaveText(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+  expect(state.posts).toBe(1)
+})
+
 for (const role of ['SuperAdministrator', 'Administrator']) {
   test(`${role}: blank phones get defaults, nonblank invalid phone rejects the whole file`, async ({ page }, info) => {
     test.setTimeout(120_000)
