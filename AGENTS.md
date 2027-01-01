@@ -2,248 +2,185 @@
 
 ## Scope and routing
 
-This file always applies. A nested `AGENTS.md` adds scoped rules and overrides
-this file only when the two conflict.
+These rules apply throughout the repository. A nested `AGENTS.md` adds rules
+for its scope and takes precedence there in case of conflict.
 
-- Work affecting `backend/` -> read `backend/AGENTS.md`
-- Work affecting `frontend/` -> read `frontend/AGENTS.md`
-- Work affecting `bot/` -> read `bot/AGENTS.md`
-- Work affecting `deploy/` -> read `deploy/AGENTS.md`
-- Work affecting `backlog/` -> read `backlog/AGENTS.md`
+Read the instructions for every affected area. A shared contract change
+includes the backend that owns it and every affected consumer.
 
-Read every nested file applicable to affected producers and consumers, not
-only the directory where editing starts. A shared-contract change applies to
-the owning backend scope and every affected consumer scope. Paths without a
-nested file use these repository-wide rules.
+| Affected area | Instructions |
+|---|---|
+| Backend | `backend/AGENTS.md` |
+| Frontend | `frontend/AGENTS.md` |
+| Telegram bot | `bot/AGENTS.md` |
+| Deployment and runtime | `deploy/AGENTS.md` |
+| Backlog | `backlog/AGENTS.md` |
 
-Before editing code, read the code style guide named in each affected stack's
-instructions. Apply it to new and modified code. During review, check the
-documented conventions that tools cannot enforce and use the verification
-harness for automated checks. Update the guide alongside changes to its rules.
-
----
+Before editing code, read the style guide named by each affected stack.
+New and modified code follows that guide. The harness checks automated rules,
+and review covers conventions the tools cannot enforce. Changes to conventions
+include the corresponding guide update.
 
 ## Terminology and task scope
 
-- **User request**: the current conversational request; it is not automatically
-  a backlog artifact.
-- **Backlog task/card**: a `TASK-NNN` Markdown artifact under `backlog/`.
-- **Implementation task**: authorized project changes performed on a dedicated
-  task branch and worktree, normally linked to a backlog card.
-- **Implementation plan**: a reviewable plan artifact; it does not authorize or
-  imply implementation by itself.
-
----
+- A **user request** is the current request in chat. It does not automatically
+  create a backlog entry.
+- A **backlog card** is a `TASK-NNN` Markdown file under `backlog/`.
+- An **implementation task** is authorized project work on a dedicated branch
+  and worktree, normally linked to a backlog card.
+- An **implementation plan** describes work for review. Its existence alone
+  grants no permission to start implementation.
 
 ## Product requirements registry
 
-`docs/requirements/**` is the source of truth for desired product behavior.
-Every behavior-changing backlog task references an existing requirement ID
-(`REQ-*`) or adds a requirement card in the same task. Updating affected cards
-and `docs/requirements/CHANGELOG.md` is part of its definition of done.
+`docs/requirements/` is the source of truth for desired product behavior.
+`docs/requirements/README.md` defines the format, statuses and change process.
 
-Every active backlog card and unfinished implementation plan contains
-requirements metadata. Behavior-preserving work may use `none` with a concrete
-reason. An unresolved product decision may use `pending` only in
-`backlog/needs-clarification`. Behavior-changing work is not ready for
-implementation until every referenced requirement has decision `принято`;
-`предложено` never authorizes implementation. Registry format, status model,
-and change process are defined in `docs/requirements/README.md`.
-
----
+- Every active card and unfinished plan contains requirements metadata.
+- Each behavior-changing task references an existing `REQ-*` or adds one.
+  The same task updates affected cards and `docs/requirements/CHANGELOG.md`.
+- Implementation requires decision `принято` for every referenced requirement.
+  A decision of `предложено` leaves the work unapproved.
+- `none` requires a concrete reason why behavior is preserved. `pending` is
+  valid only in `backlog/needs-clarification` for an unresolved product decision.
 
 ## Evidence and instruction precedence
 
-For desired behavior and product decisions, use this order:
+For desired behavior, the following sources apply in descending priority.
 
-1. An explicit user decision in the current request. Record behavior changes
-   in the requirements registry in the same task.
-2. Accepted `REQ-*` cards and the accepted backlog task or implementation plan
-   that relates the work to them.
-3. Approved UX or architecture contracts consistent with accepted requirements.
-4. Applicable root and nested `AGENTS.md` process and engineering invariants.
+1. Explicit user decisions in the current request, recorded in the registry
+   in the same task when behavior changes.
+2. Accepted requirements and the accepted card or plan linking them to the work.
+3. Approved UX or architecture contracts consistent with those requirements.
+4. Applicable root and nested `AGENTS.md` process and engineering rules.
 
-For current behavior, prefer executable evidence:
+For current behavior, evidence ranks from tests and public contracts or types,
+through runtime and build configuration, to source code. Documentation provides
+supporting context. An intentional behavior change includes updated validation.
 
-1. Tests and public types/contracts
-2. Runtime and build configuration
-3. Source code
-4. `docs/*` as supporting context
-
-If sources at the same level conflict, or the requested outcome conflicts with
-an architecture, security, data-retention, or deployment invariant, surface
-the conflict before changing it. Documentation does not override executable
-current behavior unless the task explicitly updates that behavior and its
-validation.
-
----
+Raise conflicts between sources of equal priority before making changes.
+The same applies if a request conflicts with architecture, security, data
+retention or deployment invariants.
 
 ## Plan decision readiness
 
-Finish all in-scope product and material technical decisions during planning,
-including UX direction selection, required reviews, contracts, migration and
-rollback strategy. An executable plan contains only agreed decisions with
-approval provenance; accepted requirements alone do not prove plan readiness.
-Use the readiness contract and preflight in `docs/HARNESS.md` before changing
-project code. Planning drafts use `readiness: no` and never authorize execution.
+Before changing project code, run the plan preflight in `docs/HARNESS.md`.
+Execution requires `readiness: yes` and a passing preflight. A ready plan
+records approval sources for all in-scope product and material technical
+decisions, including UX direction, reviews, contracts, migration and rollback.
 
-If new evidence requires a product or material technical choice during execution,
-stop the affected plan, mark it non-ready and return it to planning. Record the
-owner's decision and update the plan/REQ/ADR before repeating preflight. Do not
-choose a default, silently expand scope, or request approval only after coding
-the dependent behavior. Independent ready plans may continue. Routine local
-implementation details within agreed contracts remain executor-owned.
+A new product or material technical choice stops the affected plan. It returns
+to planning with `readiness: no` until the owner's decision is recorded, the
+plan and applicable REQ or ADR are updated, and preflight passes again.
+Independent ready plans may continue. Routine local details within agreed
+contracts remain the executor's responsibility.
 
 ## Architecture invariants
 
-Backend owns CRM business logic, including:
-
-- roles, permissions, and access scope
-- memberships and attendance
-- audit and validation semantics
-- persistence consistency
-- public and internal API contracts
-- ProblemDetails contracts
-
-Frontend and bot consume backend decisions. They must not independently derive
-or duplicate CRM domain rules.
+Backend owns CRM business logic, including roles, permissions, access scope,
+memberships, attendance, audit and validation. It also owns persistence
+consistency, public and internal API contracts, and ProblemDetails.
+Frontend and bot present these decisions without deriving CRM rules independently.
 
 ## Architecture decision workflow
 
-Use `.agents/skills/architecture-decision/SKILL.md` before implementing a
-significant, costly-to-reverse technical choice involving layer ownership,
-shared contracts, data or migration strategy, security boundaries, deployment
-topology, foundational technology, or a broad structural refactor. Routine
-local choices that follow existing contracts do not require an ADR.
+`.agents/skills/architecture-decision/SKILL.md` applies before implementing
+a significant, costly-to-reverse decision about layer ownership, shared contracts,
+data or migrations, security boundaries, deployment topology, foundational
+technology or a broad structural refactor. Routine local choices within existing
+contracts need no ADR.
 
-Product behavior is decided through accepted `REQ-*` cards, not ADRs. An agent
-may draft a `Proposed` ADR, but only an explicit user decision or named human
-owner may mark it `Accepted`. Record decisions under `docs/architecture/adr/`
-and link an applicable ADR from the implementation plan rather than duplicating
-its contents.
-
-For a cross-layer decision, obtain evidence from every affected producer and
-consumer scope. Broad structural refactors also require an explicit
-refactoring review; use `refactoring-specialist` when that capability is
-available.
-
----
+- Accepted `REQ-*` cards define product behavior. ADRs document technical choices
+  in `docs/architecture/adr/`. Plans link to applicable ADRs.
+- Agents may draft a `Proposed` ADR. Only an explicit user decision or a named
+  human owner can make it `Accepted`.
+- Cross-layer decisions require evidence from every affected producer and consumer.
+- Broad structural refactors require explicit review by `refactoring-specialist`
+  when available, or another qualified reviewer as described in `docs/AGENT_ROUTING.md`.
 
 ## Cross-layer change impact
 
+A shared contract change includes updates and validation for all affected
+consumers in the same task or an explicitly approved coordinated dependency.
+Runtime and infrastructure changes require validation of every affected service.
+
 | Change | Required synchronization |
 |---|---|
-| Staff API contract | Update `frontend/src/lib/api/**`, its facade exports, affected UI, and consumer tests |
-| Internal Bot API contract | Update `bot/src/gym_crm_bot/crm/**` and backend/bot contract tests |
-| Permission or domain semantics | Add backend authorization/domain coverage; consumers render backend decisions |
-| ProblemDetails or validation contract | Update backend contract tests and affected frontend/bot error mapping |
-| Runtime variable | Update service binding, both Compose files, `deploy/.env.example`, and operational docs |
-| Database schema | Follow `backend/AGENTS.md`; validate clean bootstrap and every retained-database upgrade path |
-
-Runtime or infrastructure changes must validate every affected service. Do not
-change a shared contract without updating and validating all consumers in the
-same task or an explicitly approved coordinated dependency.
-
----
+| Staff API | `frontend/src/lib/api/**`, facade exports in `frontend/src/lib/api.ts`, affected UI and consumer tests |
+| Internal Bot API | `bot/src/gym_crm_bot/crm/**` plus contract tests in backend and bot |
+| Permissions or domain semantics | Backend authorization and domain coverage, consumers displaying backend decisions |
+| ProblemDetails or validation | Backend contract tests and affected frontend and bot error mapping |
+| Runtime variable | Service binding, both Compose files, `deploy/.env.example` and operational docs |
+| Database schema | Migration policy in `backend/AGENTS.md`, clean bootstrap and every retained-database upgrade path |
 
 ## Capability and skill routing
 
-- Новые экраны и существенные изменения сценариев следуют `frontend/AGENTS.md`
-  и `docs/DESIGN_PROCESS.md`: бриф и взаимодействие через
-  `.agents/skills/crm-product-ux/SKILL.md`, проверенный прототип через
-  `.agents/skills/crm-interface-design/SKILL.md`, открытый визуальный выбор через
-  `.agents/skills/crm-visual-direction/SKILL.md`. Число вариантов зависит от
-  неопределённости; основной выбор владельца проходит на проверенном прототипе
-  до рабочих изменений. Реализация следует
-  `.agents/skills/crm-react-implementation/SKILL.md` и порядку тестов в плане;
-  приёмка включает сравнение с прототипом и отдельный проход через
-  `.agents/skills/crm-interface-audit/SKILL.md`. Архив навыков не является
-  источником действующих инструкций.
-- Broad structural refactors require an explicit refactoring review; use
-  `refactoring-specialist` when that capability is available.
-- Layer-specific preferred capabilities and skills are defined in every
-  applicable nested `AGENTS.md`.
-- Generic skill guidance never overrides applicable repository instructions,
-  executable contracts, or backend-owned CRM rules.
-
----
+Scoped instructions define the active skills and preferred roles.
+`frontend/AGENTS.md` routes UI work by task. `docs/DESIGN_PROCESS.md` governs
+prototype approval, implementation and acceptance. Archived skills are historical
+references only. Repository rules, executable contracts and backend-owned CRM
+decisions take precedence over generic skill guidance.
 
 ## Backlog capture
 
-When the user writes `зафиксируй`, create
-`backlog/inbox/YYYY-MM-DD.md` for the current date if it does not exist, then
-append everything after the first `зафиксируй`. Treat `зафикчируй` as the same
-trigger. Follow `backlog/AGENTS.md` for all other backlog workflow rules.
-
----
+The first `зафиксируй` or `зафикчируй` in a user request triggers capture.
+Append everything after that trigger to `backlog/inbox/YYYY-MM-DD.md` for the
+current date, creating the file if needed. Other backlog work follows
+`backlog/AGENTS.md`.
 
 ## Git task workspace policy
 
-Every implementation task uses an isolated task workspace:
-
-- one task -> one dedicated branch
-- one task -> one dedicated Git worktree
-- one running stack -> one isolated Docker Compose project
-
-Before starting, resuming, or cleaning up implementation work, read and follow
+The coordinator owns workspace setup, integration and cleanup. Before starting,
+resuming or cleaning up implementation work, read and follow
 `.agents/skills/task-worktree/SKILL.md`.
 
-Keep the primary repository on `main` for coordination only. Use the
-plan-declared branch verbatim; otherwise start from current `origin/main`. Stop
-on ambiguous branch, worktree, base, change ownership, or dependency. The
-coordinating agent owns workspace, integration, and cleanup lifecycle.
-
----
+- The primary repository stays on `main` for coordination only.
+- Each implementation task has one dedicated branch and one dedicated worktree.
+  The plan's branch name is used verbatim. Otherwise work starts from current
+  `origin/main`.
+- Each running stack has an isolated Docker Compose project.
+- Any ambiguity about the branch, worktree, base, ownership of changes or
+  dependencies blocks the affected work until resolved.
 
 ## Validation policy
 
-Run verification from the repository root. `scripts/harness/commands.py` is the
-single source of canonical command definitions; `.github/workflows/quality.yml`
-invokes that matrix through the harness. Scoped `AGENTS.md` files define
-required outcomes and additional scenario coverage, not duplicate shell
-commands.
+Run verification from the repository root. `scripts/harness/commands.py` owns
+the command matrix used by `.github/workflows/quality.yml`. Scoped instructions
+define outcomes and additional scenarios without duplicating commands.
 
-Descriptive documentation, requirements, backlog, and Markdown agent/skill
-instructions use the knowledge checks selected by the harness, without installing
-or testing unchanged applications. Mixed changes take the union of affected
-areas. Executable resources, runtime configuration, shared contracts, explicit
-task-contract additions, and unknown paths retain their required checks.
-Changes to selectors or knowledge validators also run harness regression tests.
+```sh
+python3 scripts/harness/verify_change.py --base origin/main
+```
 
-Use `python3 scripts/harness/verify_change.py --base origin/main --task-id
-TASK-NNN` as the default local entry point when the task has a verification
-contract; otherwise omit `--task-id`. Use `--dry-run` to inspect the selected
-areas and commands. `docs/HARNESS.md` defines contract discovery, evidence,
-managed runtime lifecycle, and the safe full-baseline fallback.
+For a task with a verification contract, add `--task-id TASK-NNN` for discovery.
+The diagnostic alternative `--task-contract` takes an explicit path. The two
+options are mutually exclusive. `--dry-run` previews selected areas and commands.
+`docs/HARNESS.md` defines evidence, managed runtime and full-baseline fallback.
 
-`--task-id` discovers the task contract. `--task-contract` is an explicit-path
-diagnostic alternative; the two options are mutually exclusive. A contract may
-add task-specific Playwright, runtime smoke, and manual checks but never reduce
-the diff-selected baseline. Confirm a manual check only after it was performed.
+- Descriptive docs, requirements, backlog and Markdown agent or skill instructions
+  use the selected knowledge checks without installing or testing unchanged apps.
+- Mixed changes combine all affected areas. Executable resources, runtime config,
+  shared contracts and unknown paths retain their required checks. Selector or
+  knowledge validator changes also require harness regression tests.
+- Task contracts can extend the diff-selected baseline with Playwright,
+  runtime smoke or manual checks. Confirm only manual checks actually performed.
 
-- Backend changes -> formatting, Release build, dependency audit, and tests
-- Frontend changes -> install/audit/check baseline plus affected Playwright flows
-- Bot changes -> locked dependency sync, lint/format, typing, and tests
-- Deploy/runtime changes -> both Compose configurations and affected behavior
-- Contract changes -> all affected producers and consumers
-- Instruction or CI changes -> verify paths, command syntax, and the affected validation entry points
+| Change | Required outcomes |
+|---|---|
+| Backend | Formatting, Release build, dependency audit and tests |
+| Frontend | Install, audit, check and affected Playwright flows |
+| Bot | Locked dependency sync, lint, format, typing and tests |
+| Deploy or runtime | Both Compose configurations and affected behavior |
+| Instructions or CI | Valid paths, command syntax and affected validation entry points |
 
-Report checks that could not run and the exact environment dependency that
-remains unverified. Do not suppress security or dependency audit failures to
-make validation green.
-
----
+Security and dependency audit failures must remain visible. Reports identify
+skipped or blocked checks and the exact environment dependency still unverified.
 
 ## Code review rules
 
-Prioritize behavior, security, data, authorization, audit, contract, and
-operability defects. Leave formatting and mechanical lint enforcement to CI.
-
-Flag:
-
-- CRM rules duplicated outside backend
-- transport, UI, persistence, and domain responsibilities mixed together
-- hidden cross-layer coupling or unsynchronized contract changes
-- validation, authorization, idempotency, or audit semantics bypassed
-- destructive data/runtime changes without an explicit migration or rollback path
-- unrelated refactoring included in a scoped feature or fix
+A finding identifies the violated contract, the failure path and its impact
+on behavior, security, data or operations. Review covers duplicated CRM rules,
+mixed layer responsibilities, hidden coupling, contract drift, bypassed
+authorization, validation, idempotency or audit, destructive changes without
+migration or rollback, and unrelated refactoring. CI handles formatting and
+mechanical lint checks.
