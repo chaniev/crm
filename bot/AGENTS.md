@@ -79,8 +79,8 @@ Flag:
 - backend ProblemDetails flattened into misleading user messages
 - logs or fixtures exposing tokens, proxy secrets, session material, or user PII
 
-Prefer fixes at the adapter/client boundary and behavior assertions over private
-implementation coupling.
+Tests at the adapter or client boundary verify the user-visible response,
+dialog state or actual request sent to CRM.
 
 ---
 

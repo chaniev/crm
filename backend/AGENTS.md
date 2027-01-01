@@ -67,19 +67,12 @@ the same task.
 
 ## Structural rules
 
-Prefer:
-
-- one file -> one top-level type
-- small focused services and endpoint modules
-- explicit typed contracts
-- observable domain and authorization decisions
-
-Avoid:
-
-- oversized endpoint files
-- nested helper types without a demonstrated locality benefit
-- hidden shared state
-- inline persistence or external-service logic in transport handlers
+- File layout and naming follow `backend/CODE_STYLE.md`.
+- Each service or endpoint module has a defined responsibility within its layer.
+  Transport handlers delegate persistence and external calls to the owning layer.
+- Typed contracts expose domain and authorization outcomes to callers.
+- Nested helpers stay local to their owner and expose no separate public contract.
+- Mutable state has an identifiable owner, lifetime and concurrency policy.
 
 ---
 
@@ -143,8 +136,8 @@ Flag:
 - ProblemDetails, DTO, or endpoint changes without consumer impact coverage
 - edits to migrations already applied to a retained database
 
-Prefer the smallest safe fix and point to the existing boundary that should own
-the behavior. Leave formatting and analyzer enforcement to required validation.
+A fix addresses the confirmed failure at the owning boundary and preserves
+behavior outside the task.
 
 ---
 

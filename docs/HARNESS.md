@@ -15,7 +15,9 @@ definitions. `AGENTS.md` files describe required outcomes and additional
 scenario coverage without duplicating those commands. The requirements area
 runs `scripts/harness/validate_agent_instructions.py` for every change to
 validate instruction routing, repository references, command ownership,
-task-contract guidance, and instruction-chain size.
+task-contract guidance, and instruction-chain size. Repository paths in backticks
+in `.codex/agents/*.toml` profiles are checked for existence using the same
+root-relative or file-relative lookup as `AGENTS.md`.
 It also runs `scripts/harness/validate_architecture_decisions.py` to validate
 ADR naming, required sections, status and approval syntax, supersession
 targets, and links to known `REQ-*` cards.

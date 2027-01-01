@@ -59,6 +59,33 @@ class AgentInstructionValidationTests(unittest.TestCase):
             errors = validate_repository(root)
             self.assertTrue(any("referenced path does not exist" in error for error in errors))
 
+    def test_agent_profile_checks_skill_and_reference_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.create_repository(root)
+            profile = root / ".codex/agents/ui-designer.toml"
+            profile.parent.mkdir(parents=True)
+            skill = ".agents/skills/crm-interface-design/SKILL.md"
+            reference = ".agents/skills/crm-interface-design/references/mobile-acceptance.md"
+            profile.write_text(
+                f'developer_instructions = "Read `{skill}` and `{reference}`."\n',
+                encoding="utf-8",
+            )
+            for target in (skill, reference):
+                path = root / target
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            self.assertEqual([], validate_repository(root))
+
+            for target in (skill, reference):
+                with self.subTest(target=target):
+                    (root / target).unlink()
+                    self.assertEqual(
+                        [f".codex/agents/ui-designer.toml: referenced path does not exist: {target}"],
+                        validate_repository(root),
+                    )
+                    (root / target).touch()
+
     def test_instruction_chain_budget_is_enforced(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

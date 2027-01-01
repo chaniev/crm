@@ -30,17 +30,10 @@ Governing sources:
 
 ## Product character
 
-Gym CRM is an operational tool for coaches and administrators. It should feel:
-
-- calm and trustworthy;
-- compact but not cramped;
-- direct rather than promotional;
-- visually ordered around the current task;
-- restrained enough for frequent daily use.
-
-Visual novelty is welcome only when it improves hierarchy, recognition,
-feedback, or spatial understanding. Decorative dashboards, generic hero copy,
-and effects that compete with operational data do not fit the product.
+Coaches and administrators can identify the record, find the primary action
+and see the result of the operation. Hierarchy, density, typography and color
+follow the approved prototype and CRM theme tokens. Grouping and accents help
+users recognize information, understand status or recover from an error.
 
 ## Typography
 

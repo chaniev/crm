@@ -1049,59 +1049,19 @@ Unknown route, session loading и restricted route являются разным
 
 ## 7. Responsive matrix
 
-### `360 x 780`
+Размеры экранов, минимальная ширина поиска, сенсорные цели и способ проверки
+для каждого устройства заданы в [критериях мобильной приёмки](../.agents/skills/crm-interface-design/references/mobile-acceptance.md).
+Ниже указаны требования к содержимому и компоновке в этих режимах.
 
-- narrow guardrail;
-- одна колонка и bottom navigation;
-- no horizontal page scroll;
-- chips переносятся, а не образуют обязательный horizontal rail;
-- primary locator, filter trigger и retained primary/frequent actions остаются
-  в одной non-wrapping строке; search сохраняет минимум `156px`, controls —
-  минимум `44px`, а secondary/rare action сворачивается первым.
-
-### `390 x 844`
-
-- основной design stress baseline;
-- первый viewport показывает header/context, locator и начало results;
-- client search-focused state с двумя active filters показывает минимум пять
-  полных cards `96px` и начало шестой;
-- groups показывают locator и начало первых 1–2 results без summary widgets.
-
-### `420 x 912`
-
-- target iPhone Air acceptance;
-- hierarchy не меняется только из-за дополнительной ширины;
-- client search-focused state показывает минимум шесть полных cards;
-- primary action остаётся достижим одной рукой, где это практично.
-
-### `440 x 956`
-
-- target iPhone 17 Pro Max acceptance;
-- допускается дополнительная secondary metadata line без смены action model;
-- проверяются длинные ФИО, branch и group names.
-
-### `768 x 1024`
-
-- two-column layout разрешён только при сохранении required decision data;
-- filters могут стать inline/popover;
-- preview split используется только без horizontal overflow;
-- иначе используется drill-down.
-
-### `1440 x 1200`
-
-- compact desktop toolbar и table-like rows;
-- optional split preview;
-- primary decision columns не требуют horizontal scroll;
-- `36–40px` controls допустимы только при fine pointer и normal height.
-
-### `912 x 420` и `956 x 440`
-
-- touch/coarse pointer получает compact mobile shell, а не тесный desktop shell;
-- temporary surfaces используют `dvh`/visual viewport, scrollable body и sticky
-  footer;
-- shell navigation и primary action достижимы;
-- нет nested scroll trap;
-- keyboard path сохраняет field, feedback и action.
+| Режим | Проверяемое поведение |
+|---|---|
+| Минимальная ширина | Одна колонка с нижней навигацией. Метки переносятся. Поиск, фильтры и основные действия помещаются в одну строку. Первыми сворачиваются редкие действия. |
+| Узкий проверочный экран | В первом окне видны контекст, поиск и начало результатов. В поиске клиентов с двумя активными фильтрами видны минимум пять полных карточек по 96 px и начало шестой. В группах видны поиск и начало первых одного-двух результатов без виджетов сводки. |
+| iPhone Air в портретной ориентации | В режиме поиска клиентов видны не менее шести полных карточек. Дополнительная ширина сохраняет иерархию действий. Доступность основной операции одной рукой проверяется на устройстве, где применимо. |
+| iPhone 17 Pro Max в портретной ориентации | Допустима дополнительная строка второстепенных сведений при той же модели действий. Проверяются длинные ФИО, названия филиалов и групп. |
+| Планшет | Фильтры могут быть встроенными или всплывающими. Две колонки допустимы при сохранении всех данных для решения и отсутствии горизонтального переполнения. Иначе подробности открываются отдельным переходом. |
+| Настольный экран | Компактная панель и табличные строки. Основные столбцы видны без горизонтальной прокрутки. Возможен просмотр подробностей рядом со списком. Элементы высотой 36–40 px допустимы только при точном указателе и обычной высоте. |
+| Малая высота на сенсорном устройстве | Компактная мобильная оболочка. Временные поверхности используют видимую высоту, прокручиваемое содержимое и закреплённую нижнюю панель. Доступны навигация, поле, обратная связь и основное действие без ловушек прокрутки. |
 
 ## 8. Safari, keyboard и safe areas
 
@@ -1201,13 +1161,10 @@ Normative representative-state matrix хранится в
 
 ### Responsive и device
 
-- [ ] Пройден `390 x 844` stress baseline.
-- [ ] Пройдены target portraits `420 x 912` и `440 x 956`.
-- [ ] `912 x 420` и `956 x 440` не включают desktop-only shell на touch.
-- [ ] Drawer/modal и bottom actions безопасны при Safari chrome, keyboard и
-      safe-area.
-- [ ] `768 x 1024` не использует split, если теряется decision data.
-- [ ] `1440 x 1200` не требует horizontal scroll для primary columns.
+- [ ] Для всех применимых режимов [мобильной матрицы](../.agents/skills/crm-interface-design/references/mobile-acceptance.md)
+      проверена компоновка из [раздела 7](#7-responsive-matrix).
+- [ ] Панели Safari, клавиатура и безопасные отступы учтены для Drawer, Modal и нижних действий.
+- [ ] В результатах отдельно указаны эмуляция и проверка на Simulator или физическом устройстве.
 
 ### States и accessibility
 
@@ -1241,18 +1198,11 @@ Normative representative-state matrix хранится в
 
 ### Required validation
 
-```text
-cd frontend && npm run lint
-cd frontend && npm run build
-cd frontend && npm run test:unit
-cd frontend && npm run test:e2e -- <affected-spec>
-cd frontend && npm run test:e2e:iphone
-dotnet test backend/tests/GymCrm.Tests/GymCrm.Tests.csproj
-```
-
-Backend tests обязательны при изменении `/config` и deployment theme contract.
-Отдельно фиксируются проверки, которые остаются для Safari Responsive Design
-Mode, iOS Simulator или physical device.
+Обязательные проверки определяет [harness](HARNESS.md) по изменениям и контракту
+задачи. В контракт входят затронутые сценарии Playwright и целевые проекты iPhone.
+При изменении `/config` или контракта темы развёртывания обязательны тесты backend.
+В отчёте отдельно указаны непроверенные условия Safari Responsive Design Mode,
+iOS Simulator и физического устройства.
 
 ## 12. Governance для новых UI-задач
 

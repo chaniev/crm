@@ -25,10 +25,9 @@ Deploy owns local and server-oriented runtime composition for the CRM stack.
   passwords, tokens, API credentials, cookies, private proxy access secrets, or
   MTProto session material.
 - Keep PostgreSQL internal unless an explicit requirement approves publication.
-- Keep backend as the source of CRM business rules.
-- Keep frontend as a proxy/UI consumer of backend APIs.
-- Keep bot as a thin adapter over backend internal Bot API.
-- Preserve healthchecks for services that other services depend on.
+- Service dependencies use health conditions. Named volumes, published ports
+  and shutdown behavior are explicit. Runtime defaults match `.env.example`
+  and require no undocumented host setup.
 - Do not change public ports, internal service names, or volume names without
   updating all consumers, migration/recovery instructions, and validation.
 
@@ -70,16 +69,6 @@ isolation rules.
 
 ---
 
-## Docker rules
-
-Use explicit health-conditioned dependencies, stable service names, named
-volumes, least necessary published ports, `.env.example`-aligned defaults, and
-explicit shutdown handling. Reject business rules or secrets in configuration,
-hidden host dependencies, default database publication, unexplained Compose
-drift, and cleanup with unresolved resource ownership.
-
----
-
 ## Required validation
 
 Use the root verification harness. Its canonical deploy area must validate both
@@ -106,7 +95,7 @@ Flag:
 - runtime variable changes missing service binding, example, consumer, or docs updates
 - deploy scripts that lose image provenance, rollback, or platform clarity
 
-Prefer the smallest operable fix with a clear validation and rollback path.
+Each operational change has a verification path and a compatible rollback or recovery path.
 
 ---
 

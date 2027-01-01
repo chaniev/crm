@@ -48,8 +48,8 @@ Backlog files are workflow artifacts, not project-code implementation.
   Search `done/` recursively for duplicates, task IDs, and contracts.
 - Preserve historical logs; append corrections or status updates instead of
   rewriting evidence that informed earlier decisions.
-- Do not change project code while performing capture, triage, reconciliation,
-  or planning unless the user separately authorizes implementation.
+- Capture, triage, reconciliation and planning cover backlog artifacts and
+  related requirements. Project code changes require separate authorization.
 
 The global `зафиксируй` and `зафикчируй` capture trigger is defined in the root
 `AGENTS.md` and applies before triage.
@@ -73,8 +73,5 @@ For backlog changes:
 
 ## Code review rules
 
-Flag lost source traceability, duplicate active tasks, status/directory drift,
-plans presented as active implementation, risky work missing review gates, and
-completed artifacts left in active directories. Also flag behavior-changing
-work without accepted requirements, `pending` outside `needs-clarification`,
-and `none` without a specific behavior-preserving reason.
+Review the changes against the [workflow invariants](#workflow-invariants)
+and [required validation](#required-validation) above.

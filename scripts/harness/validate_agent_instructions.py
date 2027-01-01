@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate repository AGENTS.md routing, references, and command ownership."""
+"""Validate AGENTS.md routing, command ownership and agent instruction paths."""
 
 from __future__ import annotations
 
@@ -73,21 +73,24 @@ def validate_repository(root: Path = ROOT) -> list[str]:
             f"{ROOT_AGENT}: task contract options must be documented as mutually exclusive"
         )
 
-    for path in files:
+    profiles = sorted((root / ".codex/agents").glob("*.toml"))
+    for path in [*files, *profiles]:
         text = path.read_text(encoding="utf-8")
         relative = path.relative_to(root).as_posix()
-
-        for label, pattern in FORBIDDEN_COMMANDS.items():
-            if pattern.search(text):
-                errors.append(
-                    f"{relative}: duplicates canonical {label} command from scripts/harness/commands.py"
-                )
 
         for token in BACKTICK_TOKEN.findall(text):
             if _looks_like_repository_path(token) and not _reference_exists(
                 root, path, token
             ):
                 errors.append(f"{relative}: referenced path does not exist: {token}")
+
+        if path.name != ROOT_AGENT:
+            continue
+        for label, pattern in FORBIDDEN_COMMANDS.items():
+            if pattern.search(text):
+                errors.append(
+                    f"{relative}: duplicates canonical {label} command from scripts/harness/commands.py"
+                )
 
     root_size = (root / ROOT_AGENT).stat().st_size
     for scoped in SCOPED_AGENTS:

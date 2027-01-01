@@ -23,59 +23,30 @@ For TypeScript and React implementation and review, follow `frontend/CODE_STYLE.
 
 ## UX priorities
 
-Optimize for fast, low-cognitive-load workflows for gym administrators and
-coaches. Preserve clear primary actions, scanability, operational efficiency,
-and narrow-screen usability.
+Administrators and coaches can find the primary action, identify the affected
+record, see the result and recover from errors without losing necessary context.
+These checks apply on narrow screens as well as desktop.
 
 ---
 
 ## Процесс дизайна и реализации
 
-Следовать `docs/DESIGN_PROCESS.md`. Для нового экрана или существенного
-изменения сценария:
+Для нового экрана и существенных изменений действует `docs/DESIGN_PROCESS.md`.
+До реализации есть бриф, проверенный прототип с состояниями и зафиксированный
+выбор владельца. Существенный выбор сценария согласуется до прототипа.
+Для однозначной локальной правки в принятых границах достаточно сравнения
+отрисованного интерфейса до и после.
 
-1. Изучить текущий интерфейс, `frontend/DESIGN.md` и возможности сервера.
-2. Через `.agents/skills/crm-product-ux/SKILL.md` подготовить короткий бриф,
-   путь пользователя, состав информации, каркасы и восстановление после ошибок.
-3. Через `.agents/skills/crm-interface-design/SKILL.md` подготовить прототип
-   на Mantine, Onest и общих компонентах CRM. При открытом выборе визуального
-   направления подключить `.agents/skills/crm-visual-direction/SKILL.md`.
-4. Проверить прототип: основную операцию, существенный сбой, применимое
-   ограничение доступа, длинные данные и мобильное/настольное представление.
-5. Зафиксировать выбор владельца на проверенном прототипе и описание состояний.
-   Значимый выбор рабочего процесса согласовать раньше; однозначная локальная
-   правка внутри принятых решений требует сравнения до/после без нового выбора.
-6. После готовности плана реализовать согласованный контракт через
-   `.agents/skills/crm-react-implementation/SKILL.md` с регрессионным покрытием
-   в заданном планом порядке «сначала тесты».
-7. Сравнить работающий интерфейс с прототипом и выполнить отдельный аудит
-   затронутого сценария через `.agents/skills/crm-interface-audit/SKILL.md`.
+Реализация следует готовому плану с регрессионными тестами до изменения
+поведения. Приёмка включает сравнение с прототипом и отдельную проверку
+взаимодействия и доступности. Результаты обоих проходов нужны и при работе
+одного исполнителя. Существенный конфликт возвращает план в подготовку
+по `docs/HARNESS.md`.
 
-Один прототип достаточен, когда решение следует из существующей системы.
-Несколько вариантов нужны для конкретного открытого вопроса, а не для
-формального количества. Готовый согласованный дизайн переиспользуется.
-Для палитр сохранять одинаковую композицию и данные; выбранные изменения
-вносить в общую тему вместе с `frontend/DESIGN.md`. Это не разрешает менять
-смысл статусов, брендирование, бизнес-правила или стек реализации.
-
-Мобильная матрица, безопасные отступы, малая высота, Safari, экранная клавиатура
-и рабочие состояния определены только в
-`.agents/skills/crm-interface-design/references/mobile-acceptance.md`.
-Каждый видимый элемент поддерживает определённую операцию. Основные действия
-остаются видимыми; горизонтальная прокрутка настольного содержимого не является
-мобильной адаптацией по умолчанию.
-
-Сохранять контекст возврата, идентификацию и безопасное восстановление.
-При упрощении показывать конкретные решения по информации и сопоставимое
-прохождение до/после. Различать дефекты, гипотезы улучшения и предпочтения.
-Существенный конфликт с выбранным взаимодействием возвращает план в подготовку
-по `docs/HARNESS.md`, а не разрешает молча изменить сценарий.
-
-Минимальные артефакты — бриф, согласованный прототип с описанием состояний и
-результаты проверки. Они могут быть частями одного документа задачи.
-Предпочтительны `ux-researcher`, `ui-designer`, `react-specialist` и
-`test-automator` в соответствующих ролях. Отдельные агенты не обязательны;
-при самостоятельном выполнении сохраняются те же результаты и границы ревью.
+При упрощении сравнение исходного и нового сценариев охватывает доступность
+данных, идентификацию записи, возврат и восстановление. При выборе палитры неизменны
+композиция, данные, смысл статусов и правила брендирования. Согласованное
+изменение общей темы отражается в `frontend/DESIGN.md`.
 
 ## Выбор навыка по узкому запросу
 
@@ -106,30 +77,22 @@ changes update the affected `src/lib/api/**` module, public facade exports in
 
 ## Structural rules
 
-Prefer:
-
-- feature-oriented structure
-- reusable CRM UX patterns
-- small focused components and hooks
-- typed API boundaries
-
-Avoid:
-
-- business logic inside `src/App.tsx`
-- oversized route components
-- duplicated UI patterns
-- global state without a demonstrated cross-feature need
-
-Preserve Mantine and Onest. Do not introduce a parallel design system.
+- A route component connects the feature view, state and data. CRM business
+  decisions stay in the backend, including when routing through `src/App.tsx`.
+- Components and hooks belong to their feature. Repeated interactions use
+  existing shared CRM patterns and typed API boundaries.
+- Shared state coordinates updates across multiple consumers. Global state
+  requires a cross-feature need.
+- Mantine and Onest are the project design system. A parallel system is out of scope.
 
 ---
 
 ## Required validation
 
 Use the root verification harness. Its canonical frontend area must perform a
-locked install, dependency audit, lint, type checking, raw-color checks, unit
-tests, and production build. Command definitions live only in
-`scripts/harness/commands.py`.
+locked install, dependency audit, lint, type checking, raw color, spacing and
+user-facing text checks, unit tests and production build. Commands are defined
+in `scripts/harness/commands.py`.
 
 If a flow or interface changed:
 
